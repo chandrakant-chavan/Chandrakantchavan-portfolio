@@ -1,0 +1,322 @@
+import React, { Suspense, lazy } from 'react';
+import { motion } from 'framer-motion';
+import {
+  User,
+  Heart,
+  Target,
+  Sparkles,
+  Award,
+  Terminal,
+  Cpu,
+  Layers,
+  Languages
+} from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
+
+const Timeline3D = lazy(() => import('./Timeline3D'));
+
+const experiences = [
+  {
+    icon: Cpu,
+    title: "Java Full Stack Intern — MTD, Mysuru",
+    description: "Developed full-stack web application modules using React.js, Spring Boot, and MongoDB, focusing on reusable components and structured application development. Integrated RESTful APIs to enable frontend-backend communication and database operations.",
+    year: "Jan 2026 – Feb 2026",
+    color: "#f59e0b"
+  },
+  {
+    icon: Brain,
+    title: "AI/ML & Edge AI Architect — NeuralEye 3D",
+    description: "Architected a hybrid Edge AI platform integrating YOLOv11, ONNX Runtime Web, WebAssembly SIMD, WebGPU, and multi-threaded Web Workers for real-time browser object detection achieving 35+ FPS and sub-30ms latency.",
+    year: "Nov 2026 – Present",
+    color: "#eab308"
+  },
+  {
+    icon: Layers,
+    title: "Full-Stack Project Developer & AI Creator",
+    description: "Built Campus Helpdesk System with role-based access, FitForge personal workout trainer with MySQL analytics, and CrazyBoy Creative AI Prompts with OpenAI image-to-prompt generation.",
+    year: "2025 – 2026",
+    color: "#f97316"
+  }
+];
+
+function Brain(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z" />
+      <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z" />
+    </svg>
+  );
+}
+
+const coreValues = [
+  {
+    icon: Heart,
+    title: "Passion-Driven",
+    description: "Every project is crafted with genuine enthusiasm, semantic elegance, and engineering dedication."
+  },
+  {
+    icon: Target,
+    title: "Detail-Oriented",
+    description: "Meticulous attention to every micro-interaction, animation curve, pixel alignment, and user workflow."
+  },
+  {
+    icon: Sparkles,
+    title: "Innovation-Focused",
+    description: "Relentlessly exploring emerging AI tools, full-stack frameworks, and high-performance paradigms."
+  }
+];
+
+export default function AboutSection() {
+  const portfolio = usePortfolio();
+  const rawStats = portfolio?.personalInfo?.stats;
+
+  const defaultStats = [
+    { number: "6+", label: "DEPLOYED PROJECTS", color: "#f59e0b", statClass: "stat-amber text-amber-500" },
+    { number: "2", label: "INTERNSHIPS COMPLETED", color: "#8b5cf6", statClass: "stat-purple text-purple-600" },
+    { number: "BCA", label: "GRADUATE 2023–2026", color: "#059669", statClass: "stat-green text-emerald-600" },
+    { number: "8+", label: "CERTIFICATIONS", color: "#f97316", statClass: "stat-orange text-orange-500" }
+  ];
+
+  const statsData = defaultStats.map((def, idx) => {
+    if (rawStats && rawStats[idx]) {
+      return {
+        ...def,
+        number: rawStats[idx].number || def.number,
+        label: rawStats[idx].label ? rawStats[idx].label.toUpperCase() : def.label
+      };
+    }
+    return def;
+  });
+
+  const languages = portfolio?.personalInfo?.languages || [
+    { name: "English", level: "Professional" },
+    { name: "Hindi", level: "Fluent" },
+    { name: "Kannada", level: "Basic / Working" },
+    { name: "Marathi", level: "Fluent / Conversational" }
+  ];
+
+  return (
+    <div className="relative w-full max-w-7xl mx-auto">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="text-center mb-10 md:mb-16"
+      >
+        <div className="inline-flex items-center gap-2 bg-amber-50/90 border border-amber-200/70 rounded-full px-5 py-2 mb-4 shadow-sm">
+          <User className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs sm:text-sm text-amber-800 font-semibold font-mono tracking-tight">
+            Biography & Background
+          </span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent tracking-tight">
+          About Me
+        </h2>
+        <p className="font-sans text-sm sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          An AI/ML-focused software engineer specializing in{" "}
+          <span className="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent font-semibold">
+            real-time computer vision & Edge AI
+          </span>{" "}
+          alongside modern full-stack web engineering.
+        </p>
+      </motion.div>
+
+      {/* Main Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
+        {/* Left Column: My Journey & Values */}
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="space-y-6"
+        >
+          {/* Card: My Journey */}
+          <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] relative overflow-hidden">
+            <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600" />
+            <h3 className="font-display text-xl font-bold text-gray-900 mb-6 tracking-tight">
+              My Journey
+            </h3>
+            <div className="space-y-5 text-gray-700 font-sans text-sm md:text-base">
+              <p className="leading-relaxed">
+                <span className="font-display bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent font-bold text-lg">
+                  Hi, I'm Chandrakant Chavan
+                </span>{" "}
+                — an AI/ML Engineer, Full-Stack Software Developer, and{" "}
+                <span className="font-semibold text-amber-700">
+                  BCA graduate (2026)
+                </span>{" "}
+                with hands-on experience in real-time computer vision (YOLOv11, PyTorch, ONNX Runtime Web, SAHI), Python/FastAPI, and modern frontend technologies.
+              </p>
+              <p className="leading-relaxed">
+                Graduated with a{" "}
+                <span className="font-semibold text-gray-900">
+                  Bachelor of Computer Applications (BCA)
+                </span>{" "}
+                from{" "}
+                <span className="font-semibold text-amber-700">
+                  Bansilal Vithaldas Darbar Degree College, Vijayapura
+                </span>{" "}
+                (affiliated with Rani Channamma University, Belagavi, RCUB, Karnataka) with an academic aggregate of{" "}
+                <span className="font-bold text-amber-600">7.94 CGPA</span>. My core foundation includes Data Structures & Algorithms, DBMS, Web Technologies, Software Engineering, OOP, and AI.
+              </p>
+              <p className="leading-relaxed">
+                Completed an internship as a{" "}
+                <span className="font-bold text-amber-600">
+                  Java Full Stack Intern at MTD, Mysuru
+                </span>
+                , developing full-stack web modules using React.js, Spring Boot, and MongoDB. Architected cutting-edge solutions including{" "}
+                <span className="font-bold text-yellow-600">
+                  NeuralEye 3D Intelligence
+                </span>{" "}
+                (35+ FPS Edge AI object detection), Campus Helpdesk System with role-based access, FitForge, and CrazyBoy Creative AI Prompts.
+              </p>
+            </div>
+          </div>
+
+          {/* Core Values */}
+          <div className="space-y-3.5">
+            <h3 className="font-display text-lg font-bold text-gray-900 tracking-tight">
+              Core Engineering Values
+            </h3>
+            {coreValues.map((val, idx) => {
+              const Icon = val.icon;
+              return (
+                <motion.div
+                  key={val.title}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 * idx }}
+                  whileHover={{ y: -3, scale: 1.01 }}
+                  className="flex items-start gap-4 p-4 sm:p-5 bg-white rounded-2xl border border-gray-100 shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] transition-all duration-300 group cursor-default"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Icon size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-display font-bold text-gray-900 text-sm sm:text-base group-hover:text-amber-600 transition-colors">
+                      {val.title}
+                    </h4>
+                    <p className="font-sans text-xs sm:text-sm text-gray-600 leading-relaxed mt-0.5">
+                      {val.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Right Column: Work Experience Highlight */}
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="space-y-6"
+        >
+          <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)]">
+            <h3 className="font-display text-xl font-bold text-gray-900 mb-6 tracking-tight flex items-center gap-2">
+              <Award className="w-5 h-5 text-amber-600" />
+              Verified Industry Experience
+            </h3>
+            <div className="space-y-4">
+              {experiences.map((exp, idx) => {
+                const Icon = exp.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-4 sm:p-5 rounded-2xl bg-gray-50/80 border border-gray-100/90 hover:border-amber-200/80 hover:bg-amber-50/30 transition-all duration-300"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
+                          <Icon size={18} />
+                        </div>
+                        <span className="font-mono text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60">
+                          {exp.year}
+                        </span>
+                      </div>
+                    </div>
+                    <h4 className="font-display font-bold text-sm sm:text-base text-gray-900 mb-1">
+                      {exp.title}
+                    </h4>
+                    <p className="font-sans text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      {exp.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4 Colorful Metric Cards matching exact user design */}
+          <div className="grid grid-cols-2 gap-4">
+            {statsData.map((stat, idx) => (
+              <motion.div
+                key={stat.label + idx}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 * idx }}
+                className="relative overflow-hidden bg-white rounded-2xl p-4 md:p-6 border border-gray-100 shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] hover:-translate-y-1 text-center transition-all duration-300 group before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-400 before:to-yellow-500 before:opacity-0 group-hover:before:opacity-100 before:transition-opacity"
+              >
+                <div
+                  className={`text-3xl md:text-4xl font-display font-extrabold tracking-tight mb-1.5 group-hover:scale-105 transition-transform duration-300 ${stat.statClass}`}
+                  style={{ color: stat.color }}
+                >
+                  {stat.number}
+                </div>
+                <div className="caption text-gray-600 font-semibold tracking-wide uppercase text-xs sm:text-[11px] font-sans">
+                  {stat.label}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Languages Known Card matching exact user screenshot */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="bg-white rounded-3xl p-5 md:p-6 border border-gray-100 shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] transition-all duration-300"
+          >
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600">
+                <Languages size={18} />
+              </div>
+              <h4 className="font-display text-lg font-bold text-gray-900">
+                Languages Known
+              </h4>
+            </div>
+
+            <div className="flex flex-wrap gap-2 md:gap-3">
+              {languages.map((lang) => (
+                <span
+                  key={lang.name}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 bg-gray-50/80 hover:bg-amber-50/70 border border-gray-200/70 hover:border-amber-300 rounded-xl text-sm font-semibold text-gray-800 hover:text-amber-800 shadow-sm transition-all duration-200 cursor-default"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                  <span>{lang.name}</span>
+                  <span className="text-[11px] font-mono font-normal text-gray-600 ml-0.5">
+                    ({lang.level})
+                  </span>
+                </span>
+              ))}
+            </div>
+
+            <p className="text-xs md:text-sm text-gray-600 mt-3 leading-relaxed">
+              Multilingual proficiency enabling seamless communication with international clients and multidisciplinary agile teams.
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* 3D Timeline Section */}
+      <Suspense fallback={<div className="h-40 flex items-center justify-center text-gray-400">Loading Journey...</div>}>
+        <Timeline3D />
+      </Suspense>
+    </div>
+  );
+}

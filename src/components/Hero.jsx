@@ -1,0 +1,292 @@
+import React from 'react';
+import Sparkles from './Sparkles';
+import Typewriter from './Typewriter';
+import useIsMobile from '../hooks/useIsMobile';
+import { usePortfolio } from '../context/PortfolioContext';
+import {
+  Code,
+  Layers,
+  ChevronRight,
+  Download
+} from 'lucide-react';
+
+export default function Hero() {
+  const isMobile = useIsMobile();
+  const portfolio = usePortfolio();
+  const showHeroBadges = portfolio?.showHeroBadges ?? false;
+
+  const personalInfo = portfolio?.personalInfo || {
+    name: "CHANDRAKANT",
+    lastName: "CHAVAN",
+    statusText: "Available for freelance & full-time",
+    bio: "AI/ML-focused Software Developer and BCA Graduate (2026) with hands-on experience in full-stack development and real-time computer vision applications. Experienced in building Edge AI solutions using YOLOv11, PyTorch, ONNX Runtime Web and FastAPI, with expertise in Python, React.js, Java, and modern backend technologies. Skilled in real-time object detection, browser-based AI inference, RESTful API development, database integration, and responsive web application development.",
+    profileImage: "/profile.webp",
+    resumeUrl: "/resume.pdf",
+    typewriterTexts: [
+      "AI/ML Engineer",
+      "Full-Stack Developer",
+      "UI/UX Designer",
+      "Creative Developer",
+      "Problem Solver"
+    ],
+    stats: [
+      { number: "6+", label: "Deployed Projects", color: "#f59e0b" },
+      { number: "2", label: "Internships Completed", color: "#8b5cf6" },
+      { number: "BCA", label: "Graduate 2023–2026", color: "#059669" },
+      { number: "8+", label: "Certifications", color: "#f97316" }
+    ]
+  };
+
+  const heroContent = (
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-14 md:pb-16 overflow-x-hidden max-w-[100vw] bg-gradient-to-br from-white via-amber-50/30 to-gray-50" style={{ overflowX: "clip", contain: "paint" }}>
+      {/* Background patterns and glowing orbs */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none">
+        <div className="absolute inset-0 opacity-[0.03]">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(245, 158, 11, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 158, 11, 0.3) 1px, transparent 1px)",
+              backgroundSize: "80px 80px"
+            }}
+          />
+        </div>
+
+        {!isMobile && (
+          <>
+            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-amber-200/30 rounded-full blur-[120px] hidden md:block animate-pulse-orb pointer-events-none" />
+            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-yellow-200/30 rounded-full blur-[120px] hidden md:block animate-pulse-orb-delayed pointer-events-none" />
+          </>
+        )}
+      </div>
+
+      {/* Main Grid */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-12 items-center lg:items-end">
+        {/* Profile Image (Right on desktop, top on mobile) */}
+        <div className="flex justify-center items-end relative order-1 lg:order-2 py-2 sm:py-4 lg:py-0 pb-1.5 sm:pb-2.5 lg:pb-3 w-full">
+          <div className="relative flex items-end justify-center transition-all duration-500 w-full max-w-[250px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] -translate-y-1 sm:-translate-y-2 lg:-translate-y-2.5">
+            {/* Glowing blur under profile */}
+            <div
+              aria-hidden="true"
+              className="absolute w-[92%] h-[92%] bg-gradient-to-tr from-amber-400/30 via-yellow-300/25 to-orange-300/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none -z-10 animate-pulse-orb"
+            />
+
+            {/* Float badges (Controllable via Atmospheric FX dropdown) */}
+            {showHeroBadges && (
+              <>
+                {/* Float badge 1 */}
+                <div className="absolute -top-1 sm:top-1 md:top-0 lg:top-4 -left-6 sm:-left-12 md:-left-16 lg:-left-14 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] animate-hero-float-1">
+                  <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center text-white shadow-sm">
+                    <Code size={13} />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-[10px] text-gray-600 font-medium leading-none">Engineering</span>
+                    <span className="text-xs font-bold text-gray-800 font-display">Edge AI & Full-Stack</span>
+                  </div>
+                </div>
+
+                {/* Float badge 2 */}
+                <div className="absolute bottom-6 sm:bottom-4 md:bottom-4 lg:bottom-12 -right-3 sm:-right-10 md:-right-16 lg:-right-8 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] animate-hero-float-2">
+                  <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white shadow-sm">
+                    <Layers size={13} />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-[10px] text-gray-600 font-medium leading-none">Track Record</span>
+                    <span className="text-xs font-bold text-gray-800 font-display">
+                      {personalInfo.stats?.[0]?.number || "4+"} Production Projects
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* Profile Image Picture Element */}
+            <picture>
+              <source type="image/webp" srcSet={personalInfo.profileImage || "/profile.webp"} />
+              <img
+                src={personalInfo.profileImage || "/profile.webp"}
+                alt={`${personalInfo.name} ${personalInfo.lastName} - Full Stack Developer`}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                width="720"
+                height="1127"
+                className="relative z-10 select-none w-full max-w-[250px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
+                style={{
+                  height: "auto",
+                  aspectRatio: "var(--hero-profile-ratio, 720 / 1127)",
+                  borderRadius: "var(--hero-profile-radius, 28px)",
+                  maxWidth: "var(--hero-profile-size, 450px)",
+                  filter: "drop-shadow(0 15px 25px rgba(245, 158, 11, 0.18)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08))",
+                  maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%)",
+                  transform: "translateZ(0)"
+                }}
+                onError={(e) => {
+                  e.target.src = "/profile.png";
+                }}
+              />
+            </picture>
+          </div>
+        </div>
+
+        {/* Text & CTAs (Left on desktop) */}
+        <div className="text-center lg:text-left order-2 lg:order-1 space-y-3 sm:space-y-4 md:space-y-5 py-1 sm:py-2 lg:py-4 relative">
+          {/* Status pill */}
+          <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md border border-amber-200/70 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] hover:shadow-md transition-all group cursor-default">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            </span>
+            <span className="text-xs sm:text-sm text-gray-700 font-semibold tracking-tight">
+              {personalInfo.statusText || "Available for freelance & full-time"}
+            </span>
+          </div>
+
+          {/* Heading (Ultra-impactful, large cinematic typography that NEVER splits or cuts off) */}
+          <div
+            className="relative z-10 w-full"
+            style={{
+              marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)"
+            }}
+          >
+            <h1
+              className="font-black text-center lg:text-left font-display uppercase select-none"
+              style={{
+                lineHeight: 1
+              }}
+            >
+              <span
+                className="block text-gray-950 font-black whitespace-nowrap"
+                style={{
+                  fontSize: "clamp(2.45rem, 6.2vw, 6.2rem)",
+                  lineHeight: 0.9,
+                  letterSpacing: "-0.035em"
+                }}
+              >
+                {personalInfo.name || "CHANDRAKANT"}
+              </span>
+              <span
+                className="block font-black text-transparent bg-clip-text whitespace-nowrap"
+                style={{
+                  fontSize: "clamp(3.1rem, 8.4vw, 8.0rem)",
+                  lineHeight: 0.9,
+                  letterSpacing: "-0.035em",
+                  marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)",
+                  background: "linear-gradient(90deg, #d97706 0%, #f59e0b 22%, #eab308 50%, #f59e0b 78%, #d97706 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent"
+                }}
+              >
+                {personalInfo.lastName || "CHAVAN"}
+              </span>
+            </h1>
+          </div>
+
+          {/* Typewriter role line */}
+          <div
+            className="text-base min-[380px]:text-lg sm:text-2xl md:text-3xl lg:text-4xl flex justify-center lg:justify-start items-center leading-none"
+            style={{
+              marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)"
+            }}
+          >
+            <span className="text-gray-600 mr-2 font-light">Digital</span>
+            <Typewriter
+              texts={personalInfo.typewriterTexts || [
+                "AI/ML Engineer",
+                "Full-Stack Developer",
+                "UI/UX Designer",
+                "Creative Developer",
+                "Problem Solver"
+              ]}
+              className="font-display font-bold bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent"
+              speed={100}
+              delay={2000}
+            />
+          </div>
+
+          {/* Bio text */}
+          <p className="text-xs min-[380px]:text-sm sm:text-base lg:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal px-1 sm:px-0">
+            BCA graduate specializing in{" "}
+            <span className="text-amber-600 font-semibold">
+              full-stack development
+            </span>{" "}
+            and{" "}
+            <span className="text-yellow-600 font-semibold">
+              AI/ML integration
+            </span>
+            . Proven expertise building{" "}
+            <span className="font-mono text-[11px] min-[380px]:text-xs sm:text-sm text-amber-700 bg-amber-50/90 border border-amber-200/60 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md font-semibold inline-block my-0.5 shadow-sm">
+              scalable web applications
+            </span>{" "}
+            with React, Node.js, and Flask, backed by 2+ internships and 6+ deployed projects.
+          </p>
+
+          {/* Action buttons (Exactly matching Image 4) */}
+          <div className="flex flex-col min-[400px]:flex-row gap-3 sm:gap-4 justify-center lg:justify-start pt-2">
+            <button
+              onClick={() => {
+                const elem = document.getElementById("work");
+                if (elem) {
+                  const offset = 80;
+                  const top = elem.getBoundingClientRect().top + window.scrollY - offset;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
+              }}
+              className="group relative px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-white rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:from-amber-600 hover:to-yellow-600 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/45 cursor-pointer w-full min-[400px]:w-auto"
+            >
+              <span>View My Work</span>
+              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+
+            <a
+              href={personalInfo.resumeUrl || "/resume.pdf"}
+              download="Chandrakant_Chavan_Resume.pdf"
+              className="group px-6 sm:px-8 py-3.5 sm:py-4 border border-gray-200/80 bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:border-amber-400 hover:bg-white hover:text-amber-600 hover:scale-[1.02] active:scale-[0.98] shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer w-full min-[400px]:w-auto"
+            >
+              <Download className="w-5 h-5 text-amber-500 group-hover:translate-y-0.5 group-hover:text-amber-600 transition-all" />
+              <span>Resume</span>
+            </a>
+          </div>
+
+          {/* Stats Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 lg:gap-4 pt-3 sm:pt-4">
+            {(personalInfo.stats || [
+              { number: "6+", label: "Deployed Projects" },
+              { number: "2", label: "Internships Completed" },
+              { number: "BCA", label: "Graduate 2023–2026" },
+              { number: "8+", label: "Certifications" }
+            ]).map((stat, sIdx) => (
+              <div
+                key={stat.label || sIdx}
+                className="group relative p-2.5 min-[380px]:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 border border-gray-100 shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.12)] hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 text-center lg:text-left overflow-hidden cursor-default"
+              >
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500 to-yellow-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="text-xl min-[380px]:text-2xl sm:text-3xl md:text-3xl font-black bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent mb-0.5 sm:mb-1 font-display tracking-tight group-hover:scale-105 transition-transform duration-300 origin-left">
+                  {stat.number}
+                </div>
+                <div className="text-[10px] min-[380px]:text-[11px] sm:text-xs text-gray-600 font-semibold leading-tight font-sans">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
+  return isMobile ? (
+    heroContent
+  ) : (
+    <Sparkles
+      sparkColor="#f59e0b"
+      sparkSize={12}
+      sparkRadius={25}
+      sparkCount={12}
+      duration={600}
+    >
+      {heroContent}
+    </Sparkles>
+  );
+}

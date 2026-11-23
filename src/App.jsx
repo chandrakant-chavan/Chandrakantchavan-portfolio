@@ -1,0 +1,254 @@
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
+import RainEffect from './components/RainEffect';
+import useIsMobile from './hooks/useIsMobile';
+import {
+  User,
+  Briefcase,
+  Code,
+  Award,
+  Layers,
+  Mail
+} from 'lucide-react';
+
+import ContactSection from './components/ContactSection';
+
+// Lazy loaded components with smooth fallbacks
+const AboutSection = lazy(() => import('./components/AboutSection'));
+const ProjectShowcase = lazy(() => import('./components/ProjectShowcase'));
+const SkillsVisualization = lazy(() => import('./components/SkillsVisualization'));
+const CertificationsSection = lazy(() => import('./components/CertificationsSection'));
+const ServicesSection = lazy(() => import('./components/ServicesSection'));
+
+const MouseFollower = lazy(() => import('./components/MouseFollower'));
+const ScrollProgress = lazy(() => import('./components/ScrollProgress'));
+const InteractiveBackground = lazy(() => import('./components/InteractiveBackground'));
+const ResumeChatbot = lazy(() => import('./components/ResumeChatbot'));
+
+function SectionWrapper({ children, id, className = "" }) {
+  return (
+    <section id={id} className={`relative ${className}`}>
+      <Suspense
+        fallback={
+          <div className="min-h-[25vh] flex items-center justify-center">
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-8 h-8 border-3 border-amber-500 border-t-transparent rounded-full animate-spin" />
+              <span className="text-gray-500 text-xs font-mono">Loading section...</span>
+            </div>
+          </div>
+        }
+      >
+        {children}
+      </Suspense>
+    </section>
+  );
+}
+
+function DelayedMount({ children, delay = 1000 }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(() => setMounted(true), { timeout: 2000 });
+      } else {
+        setMounted(true);
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [delay]);
+
+  return mounted ? children : null;
+}
+
+const navDots = [
+  { id: "about", icon: User, label: "About" },
+  { id: "work", icon: Briefcase, label: "Work" },
+  { id: "skills", icon: Code, label: "Skills" },
+  { id: "certifications", icon: Award, label: "Certifications" },
+  { id: "services", icon: Layers, label: "Services" },
+  { id: "contact", icon: Mail, label: "Contact" }
+];
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState("about");
+  const isMobile = useIsMobile();
+  const navigate = useNavigate();
+
+  // Secret Admin Shortcut: Alt + A or Ctrl + Shift + A to jump to /admin
+  useEffect(() => {
+    const handleAdminKey = (e) => {
+      if ((e.altKey && (e.key === 'a' || e.key === 'A')) || (e.ctrlKey && e.shiftKey && (e.key === 'a' || e.key === 'A'))) {
+        e.preventDefault();
+        navigate('/admin');
+      }
+    };
+    window.addEventListener('keydown', handleAdminKey);
+    return () => window.removeEventListener('keydown', handleAdminKey);
+  }, [navigate]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+    );
+
+    ["about", "work", "skills", "certifications", "services", "contact"].forEach((id) => {
+      const elem = document.getElementById(id);
+      if (elem) observer.observe(elem);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id) => {
+    setActiveSection(id);
+    const elem = document.getElementById(id);
+    if (elem) {
+      const offset = 80;
+      const top = elem.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-gray-50 text-gray-900 overflow-x-hidden max-w-[100vw] relative" style={{ overflowX: "clip" }}>
+        {/* Desktop Visual Effects */}
+      {!isMobile && (
+        <>
+          <DelayedMount delay={1500}>
+            <Suspense fallback={null}>
+              <MouseFollower />
+            </Suspense>
+          </DelayedMount>
+
+          <DelayedMount delay={1500}>
+            <Suspense fallback={null}>
+              <ScrollProgress />
+            </Suspense>
+          </DelayedMount>
+
+          <DelayedMount delay={2000}>
+            <Suspense fallback={null}>
+              <InteractiveBackground />
+            </Suspense>
+          </DelayedMount>
+        </>
+      )}
+
+      {/* Atmospheric Rain & Floating Tech Atmosphere Header Badges */}
+      <RainEffect />
+
+      {/* Navigation Header */}
+      <Navbar activeSection={activeSection} setActiveSection={setActiveSection} />
+
+      {/* Hero Section */}
+      <Hero />
+
+      {/* About Section */}
+      <SectionWrapper id="about" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 relative">
+        <div className="max-w-7xl mx-auto">
+          <AboutSection />
+        </div>
+      </SectionWrapper>
+
+      {/* Work / Production Portfolio Section */}
+      <SectionWrapper id="work" className="py-12 md:py-24 px-4 sm:px-6 bg-white relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 border border-amber-200/50 mb-3 uppercase tracking-wider font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+              Production Portfolio
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 md:mb-6 text-gray-900">
+              Featured{" "}
+              <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">
+                Work
+              </span>
+            </h2>
+            <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              A curated selection of production-grade systems showcasing my expertise in web engineering, AI architectures, and interactive 3D experiences.
+            </p>
+          </div>
+          <ProjectShowcase />
+        </div>
+      </SectionWrapper>
+
+      {/* Skills Section */}
+      <SectionWrapper id="skills" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 relative">
+        <div className="max-w-7xl mx-auto">
+          <SkillsVisualization />
+        </div>
+      </SectionWrapper>
+
+      {/* Certifications Section */}
+      <SectionWrapper id="certifications" className="py-12 md:py-24 px-4 sm:px-6 bg-white relative">
+        <div className="max-w-7xl mx-auto">
+          <CertificationsSection />
+        </div>
+      </SectionWrapper>
+
+      {/* Services Section */}
+      <SectionWrapper id="services" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 relative">
+        <div className="max-w-7xl mx-auto">
+          <ServicesSection />
+        </div>
+      </SectionWrapper>
+
+      {/* Contact Section */}
+      <SectionWrapper id="contact" className="py-12 md:py-24 px-4 sm:px-6 bg-white relative">
+        <div className="max-w-5xl mx-auto">
+          <ContactSection />
+        </div>
+      </SectionWrapper>
+
+      {/* Floating Right Navigation Pill (Desktop) */}
+      <div className="fixed right-4 sm:right-6 top-1/2 transform -translate-y-1/2 z-40 hidden lg:flex flex-col gap-2.5 p-1.5 bg-white/40 hover:bg-white/70 backdrop-blur-xl rounded-full border border-white/60 shadow-[0_8px_25px_rgba(0,0,0,0.06)] transition-all duration-300">
+        {navDots.map((dot) => {
+          const isActive = activeSection === dot.id;
+          const Icon = dot.icon;
+          return (
+            <button
+              key={dot.id}
+              onClick={() => scrollTo(dot.id)}
+              className={`p-3 rounded-full transition-all duration-300 group relative flex items-center justify-center hover:scale-110 active:scale-95 cursor-pointer ${
+                isActive
+                  ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/35 ring-2 ring-amber-400/50"
+                  : "bg-white border border-gray-100 text-gray-500 hover:text-amber-600 hover:bg-amber-50/60 shadow-sm"
+              }`}
+              aria-label={`Jump to ${dot.label}`}
+            >
+              <Icon size={18} />
+              <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-gray-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 whitespace-nowrap shadow-xl pointer-events-none z-50 before:absolute before:left-full before:top-1/2 before:-translate-y-1/2 before:border-4 before:border-transparent before:border-l-gray-900">
+                {dot.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Footer */}
+      <Footer />
+
+      {/* Floating AI Resume Chatbot */}
+      <DelayedMount delay={2500}>
+        <Suspense fallback={null}>
+          <ResumeChatbot />
+        </Suspense>
+      </DelayedMount>
+
+      {/* Mobile Back To Top Button */}
+      <BackToTop />
+    </main>
+  );
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- DNS prefetch for fonts -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Essential Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Preload hero image -->
+    <link rel="preload" href="/profile.webp" as="image" type="image/webp">
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { 
+        scroll-behavior: smooth; 
+        -webkit-tap-highlight-color: transparent; 
+        overflow-x: hidden !important;
+        overflow-x: clip !important;
+        max-width: 100vw;
+      }
+      body {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #f9fafb;
+        color: #111827;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        min-height: 100vh;
+        overflow-x: hidden !important;
+        overflow-x: clip !important;
+        max-width: 100vw;
+      }
+      #root { 
+        min-height: 100vh;
+        overflow-x: hidden !important;
+        overflow-x: clip !important;
+        max-width: 100vw;
+      }
+      #root > main {
+        background: linear-gradient(135deg, #ffffff 0%, #fffbeb 50%, #f9fafb 100%);
+        min-height: 100vh;
+        overflow-x: hidden !important;
+        overflow-x: clip !important;
+        max-width: 100vw;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+    </style>
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://chandrakantchavan-portfolio.netlify.app/" />
+
+    <!-- Primary SEO Metadata -->
+    <title>Chandrakant Chavan | AI/ML Engineer & Full-Stack Developer | Official Portfolio</title>
+    <meta name="title" content="Chandrakant Chavan | AI/ML Engineer & Full-Stack Developer | Official Portfolio" />
+    <meta name="description" content="Official Portfolio of Chandrakant Chavan (chandrakantchavan) — AI/ML Engineer & Full-Stack Developer based in Vijayapura, Karnataka, India. Explore Edge AI computer vision systems (YOLOv11, PyTorch, ONNX, SAHI), Python/FastAPI, React.js, Java/Spring Boot architectures, and verified certifications." />
+    <meta name="keywords" content="Chandrakant Chavan, chandrakantchavan, chandrakant, chavan chandrakant, chandrakant chavan portfolio, chandrakantchavan-portfolio.netlify.app, Chandrakant Chavan AI ML Engineer, Chandrakant Chavan Full Stack Developer, Chandrakant Chavan Vijayapura, Chandrakant Chavan Karnataka, Chandrakant developer, Chandrakant portfolio, crazyboy chandrakant, c_4_crazyboy, YOLOv11 Edge AI, Python FastAPI React developer, MTD Education internship Chandrakant, NeuralEye 3D Intelligence, FitForge, CrazyBoy Creative AI Prompts" />
+    <meta name="author" content="Chandrakant Chavan" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+    <!-- Geo & Regional SEO (Google Local / Knowledge Graph) -->
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Vijayapura, Karnataka, India" />
+    <meta name="geo.position" content="16.8302;75.7100" />
+    <meta name="ICBM" content="16.8302, 75.7100" />
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp Rich Previews -->
+    <meta property="og:site_name" content="Chandrakant Chavan Portfolio" />
+    <meta property="og:url" content="https://chandrakantchavan-portfolio.netlify.app/" />
+    <meta property="og:title" content="Chandrakant Chavan | AI/ML Engineer & Full-Stack Developer" />
+    <meta property="og:description" content="Official portfolio of Chandrakant Chavan — AI/ML Engineer & Full-Stack Developer. Featuring deployed Edge AI computer vision systems, modern web apps, and verified certifications." />
+    <meta property="og:image" content="https://chandrakantchavan-portfolio.netlify.app/profile.webp" />
+    <meta property="og:image:secure_url" content="https://chandrakantchavan-portfolio.netlify.app/profile.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chandrakant Chavan - AI/ML Engineer & Full-Stack Developer" />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Chandrakant" />
+    <meta property="profile:last_name" content="Chavan" />
+    <meta property="profile:username" content="chandrakantchavan" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://chandrakantchavan-portfolio.netlify.app/" />
+    <meta name="twitter:title" content="Chandrakant Chavan | AI/ML Engineer & Full-Stack Developer" />
+    <meta name="twitter:description" content="Official portfolio of Chandrakant Chavan — AI/ML Engineer & Full-Stack Developer. Featuring deployed Edge AI computer vision systems, modern web apps, and verified certifications." />
+    <meta name="twitter:image" content="https://chandrakantchavan-portfolio.netlify.app/profile.webp" />
+    <meta name="twitter:creator" content="@c_4_crazyboy" />
+
+    <!-- JSON-LD Comprehensive Structured Data Graph for Google Knowledge Graph -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://chandrakantchavan-portfolio.netlify.app/#person",
+          "name": "Chandrakant Chavan",
+          "alternateName": [
+            "Chandrakant",
+            "chandrakantchavan",
+            "Chavan Chandrakant",
+            "Chandrakant Chavan Developer",
+            "CrazyBoy",
+            "c_4_crazyboy"
+          ],
+          "url": "https://chandrakantchavan-portfolio.netlify.app",
+          "image": "https://chandrakantchavan-portfolio.netlify.app/profile.webp",
+          "jobTitle": "AI/ML Engineer & Full-Stack Software Developer",
+          "description": "AI/ML Engineer and Full-Stack Software Developer based in Vijayapura, Karnataka, India. Specializing in Edge AI, real-time computer vision (YOLOv11, PyTorch, ONNX, SAHI), Python/FastAPI, React.js, and Java/Spring Boot architectures.",
+          "email": "chandrakant150805@gmail.com",
+          "telephone": "+91 9373817433",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vijayapura",
+            "addressRegion": "Karnataka",
+            "addressCountry": "India"
+          },
+          "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "Bansilal Vithaldas Darbar Degree College, Vijayapura (Affiliated with Rani Channamma University, RCUB)"
+          },
+          "sameAs": [
+            "https://github.com/chandrakant-chavan",
+            "https://www.linkedin.com/in/chandrakant-chavan-5572563b3",
+            "https://www.instagram.com/c_4_crazyboy",
+            "https://crazyboy-prompts.site.je/"
+          ],
+          "knowsAbout": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Computer Vision",
+            "YOLOv11",
+            "PyTorch",
+            "ONNX Runtime Web",
+            "WebGPU",
+            "FastAPI",
+            "Python",
+            "React.js",
+            "Next.js",
+            "Java",
+            "Spring Boot",
+            "TypeScript",
+            "Full-Stack Web Development",
+            "MySQL",
+            "MongoDB"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://chandrakantchavan-portfolio.netlify.app/#website",
+          "url": "https://chandrakantchavan-portfolio.netlify.app",
+          "name": "Chandrakant Chavan Portfolio",
+          "alternateName": ["Chandrakant Portfolio", "chandrakantchavan-portfolio.netlify.app"],
+          "publisher": {
+            "@id": "https://chandrakantchavan-portfolio.netlify.app/#person"
+          },
+          "description": "Official interactive portfolio website of Chandrakant Chavan, showcasing Edge AI computer vision projects, full-stack systems, certifications, and technical skills."
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://chandrakantchavan-portfolio.netlify.app/#profilepage",
+          "url": "https://chandrakantchavan-portfolio.netlify.app",
+          "name": "Chandrakant Chavan - Official Portfolio",
+          "mainEntity": {
+            "@id": "https://chandrakantchavan-portfolio.netlify.app/#person"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Standard Favicons & Browser Tab Icons -->
+    <link rel="icon" type="image/webp" href="/icon-160.webp?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+  </head>
+  <body>
+    <div id="root">
+      <noscript>
+        <main style="font-family: sans-serif; padding: 2rem; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+          <h1>Chandrakant Chavan — AI/ML Engineer &amp; Full-Stack Software Developer</h1>
+          <p>Official portfolio of Chandrakant Chavan (chandrakantchavan), AI/ML Engineer and Full-Stack Developer based in Vijayapura, Karnataka, India.</p>
+          <h2>Featured Engineering Projects</h2>
+          <ul>
+            <li><strong>NeuralEye 3D Intelligence:</strong> Real-Time Edge AI &amp; Computer Vision Platform (YOLOv11, PyTorch, ONNX, SAHI, FastAPI, React.js)</li>
+            <li><strong>Interactive Portfolio Website:</strong> Modern responsive web application built with React.js, TypeScript, Framer Motion, and Tailwind CSS</li>
+            <li><strong>CrazyBoy Creative AI Prompts:</strong> AI prompt discovery and OpenAI generation platform</li>
+            <li><strong>FitForge:</strong> Gym &amp; Workout Personal Trainer web application with MySQL analytics</li>
+            <li><strong>Campus Helpdesk System:</strong> Role-based ticketing and CRUD platform (PHP, MySQL, JavaScript)</li>
+            <li><strong>EduFlow:</strong> Student enrollment workflow platform (Java, Spring Boot, React.js, MongoDB)</li>
+          </ul>
+          <h2>Contact &amp; Profiles</h2>
+          <p>Email: chandrakant150805@gmail.com | Phone: +91 9373817433 | Location: Vijayapura, Karnataka, India</p>
+          <p>GitHub: <a href="https://github.com/chandrakant-chavan">github.com/chandrakant-chavan</a></p>
+        </main>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Disable right-click globally
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+      });
+
+      // Disable drag and drop for images and svgs
+      document.addEventListener('dragstart', function(e) {
+        if (e.target.tagName === 'IMG' || e.target.tagName === 'svg') {
+          e.preventDefault();
+        }
+      });
+
+      // Developer shortcuts guard
+      document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') e.preventDefault();
+        if (e.key === 'F12') e.preventDefault();
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i')) e.preventDefault();
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'J' || e.key === 'j')) e.preventDefault();
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c')) e.preventDefault();
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u')) e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

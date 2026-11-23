@@ -1,0 +1,23 @@
+{
+  "terminal.integrated.windowsEnableConpty": false,
+  "files.exclude": {
+    "**/dist": true,
+    "**/dist-admin": true
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/dist-admin": true
+  },
+  "microsoft-edge-tools.webhint.ignore": [
+    "**/dist/**",
+    "**/dist-admin/**"
+  ],
+  "css.compat.ignoredProperties": [
+    "-webkit-text-size-adjust",
+    "-webkit-overflow-scrolling",
+    "scrollbar-width"
+  ],
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
+}

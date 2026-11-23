@@ -1,0 +1,14 @@
+{
+  "version": "3.0.0",
+  "publishedAt": "2026-11-22T16:00:00.000Z",
+  "data": {
+    "theme": {
+      "primaryColor": "#f59e0b",
+      "secondaryColor": "#d97706",
+      "heroProfileSize": 500,
+      "heroProfileRatio": "720/1127",
+      "heroProfileRadius": 28,
+      "headingScale": 1.0
+    }
+  }
+}
