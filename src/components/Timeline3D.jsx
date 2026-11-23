@@ -43,7 +43,7 @@ function TimelineItem({ item, Icon, isLeft }) {
 
       {/* Content Card */}
       <motion.div
-        style={{ rotateY, opacity, scale, y, perspective: 1000 }}
+        style={{ rotateY, opacity, scale, y, transformPerspective: 1000 }}
         className={`w-full md:w-[45%] pl-[80px] md:pl-0 ${
           isLeft ? "md:pr-10 order-1" : "md:pl-10 order-2"
         } z-10 relative`}

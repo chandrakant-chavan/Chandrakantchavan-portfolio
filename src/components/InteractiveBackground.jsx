@@ -1,26 +1,19 @@
 import React, { useEffect, useCallback } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function InteractiveBackground() {
-  const mouseX = useMotionValue(50);
-  const mouseY = useMotionValue(50);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
-  const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
-  const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
-
-  const gradient = useTransform(
-    [springX, springY],
-    ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, #fef3c7 0%, #fde68a 25%, #fcd34d 50%, #ffffff 100%)`
-  );
-
-  const gridX = useTransform(springX, (v) => 0.01 * v);
-  const gridY = useTransform(springY, (v) => 0.01 * v);
+  const springX = useSpring(mouseX, { stiffness: 60, damping: 25 });
+  const springY = useSpring(mouseY, { stiffness: 60, damping: 25 });
 
   const handleMouseMove = useCallback((e) => {
-    const x = (e.clientX / window.innerWidth) * 100;
-    const y = (e.clientY / window.innerHeight) * 100;
-    mouseX.set(50 + 0.05 * (x - 50));
-    mouseY.set(50 + 0.05 * (y - 50));
+    // Subtle parallax offset (-25px to +25px)
+    const x = ((e.clientX / window.innerWidth) - 0.5) * 50;
+    const y = ((e.clientY / window.innerHeight) - 0.5) * 50;
+    mouseX.set(x);
+    mouseY.set(y);
   }, [mouseX, mouseY]);
 
   useEffect(() => {
@@ -43,36 +36,41 @@ export default function InteractiveBackground() {
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+      {/* Hardware-accelerated ambient ambient glow */}
       <motion.div
-        className="absolute inset-0 opacity-10 will-change-transform"
-        style={{ background: gradient }}
+        className="absolute -top-[20%] -left-[20%] w-[140%] h-[140%] opacity-20 pointer-events-none will-change-transform"
+        style={{
+          background: "radial-gradient(circle at 50% 50%, #fef3c7 0%, #fde68a 25%, #fcd34d 45%, transparent 70%)",
+          x: springX,
+          y: springY
+        }}
       />
-      {[...Array(5)].map((_, i) => (
+
+      {/* Floating subtle ambient particles */}
+      {[...Array(4)].map((_, i) => (
         <motion.div
           key={i}
-          className="fixed w-2 h-2 bg-amber-400 rounded-full opacity-40 will-change-transform"
+          className="fixed w-2 h-2 bg-amber-400 rounded-full opacity-35 will-change-transform"
           style={{
-            left: `${20 + 15 * i}%`,
-            top: `${30 + (i % 2) * 40}%`
+            left: `${20 + 20 * i}%`,
+            top: `${25 + (i % 2) * 45}%`
           }}
           animate={{
-            x: [0, 30, -20, 0],
-            y: [0, -20, 30, 0],
-            scale: [1, 1.2, 0.8, 1],
-            opacity: [0.4, 0.8, 0.3, 0.4]
+            x: [0, 20, -15, 0],
+            y: [0, -15, 20, 0],
+            scale: [1, 1.15, 0.9, 1],
+            opacity: [0.3, 0.6, 0.25, 0.3]
           }}
           transition={{
-            duration: 8 + 2 * i,
+            duration: 10 + 2 * i,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 0.5 * i
+            delay: 0.8 * i
           }}
         />
       ))}
-      <motion.div
-        className="absolute inset-0 opacity-5 interactive-grid will-change-transform"
-        style={{ x: gridX, y: gridY }}
-      />
+
+      <div className="absolute inset-0 opacity-[0.03] interactive-grid pointer-events-none" />
     </div>
   );
 }

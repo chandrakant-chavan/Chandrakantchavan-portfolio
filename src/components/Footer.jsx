@@ -2,8 +2,6 @@ import React, { useRef } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Footer() {
-  const secretClickRef = useRef(0);
-  const secretTimerRef = useRef(null);
   const portfolio = usePortfolio();
   const personalInfo = portfolio?.personalInfo;
   const logo = personalInfo?.logoImage || '/clogo.webp';
@@ -11,7 +9,7 @@ export default function Footer() {
   const lastName = personalInfo?.lastName || 'CHAVAN';
   const email = personalInfo?.email || 'chandrakant150805@gmail.com';
   const github = personalInfo?.socials?.github || 'https://github.com/chandrakant-chavan';
-  const linkedin = personalInfo?.socials?.linkedin || 'https://www.linkedin.com/';
+  const linkedin = personalInfo?.socials?.linkedin || 'https://www.linkedin.com/in/chandrakant-chavan-5572563b3';
 
   return (
     <footer className="border-t border-gray-200 bg-white">
