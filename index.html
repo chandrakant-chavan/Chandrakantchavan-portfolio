@@ -55,6 +55,29 @@
         -webkit-user-select: none;
         user-select: none;
       }
+
+      /* Completely hide Netlify injected badges, drawers, and feedback widgets */
+      [id*="netlify"], 
+      [class*="netlify"], 
+      netlify-badge, 
+      #netlify-badge, 
+      .netlify-badge, 
+      iframe[src*="netlify"], 
+      div[data-netlify-badge],
+      div[class*="netlify-badge"],
+      div[aria-label*="Netlify"],
+      button[aria-label*="Netlify"],
+      [data-testid*="netlify"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        position: absolute !important;
+        left: -9999px !important;
+        width: 0 !important;
+        height: 0 !important;
+        z-index: -9999 !important;
+      }
     </style>
 
     <!-- Canonical URL -->
@@ -238,6 +261,29 @@
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c')) e.preventDefault();
         if ((e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u')) e.preventDefault();
       });
+
+      // Automatically remove any Netlify badge / drawer from DOM
+      (function() {
+        function removeNetlifyBadge() {
+          var targets = document.querySelectorAll(
+            '[id*="netlify"], [class*="netlify"], netlify-badge, #netlify-badge, .netlify-badge, iframe[src*="netlify"], [data-netlify-badge], [data-testid*="netlify"]'
+          );
+          for (var i = 0; i < targets.length; i++) {
+            try {
+              targets[i].remove();
+            } catch (err) {}
+          }
+        }
+        removeNetlifyBadge();
+        window.addEventListener('DOMContentLoaded', removeNetlifyBadge);
+        window.addEventListener('load', removeNetlifyBadge);
+        if (typeof MutationObserver !== 'undefined') {
+          var observer = new MutationObserver(function() {
+            removeNetlifyBadge();
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+      })();
     </script>
   </body>
 </html>
