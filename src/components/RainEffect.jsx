@@ -1,12 +1,13 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CloudRain, CloudOff, Droplets } from 'lucide-react';
+import { CloudRain, CloudOff, Sparkles, Droplets, Cpu, Layers } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function RainEffect() {
   const portfolio = usePortfolio();
   const showHeroBadges = portfolio?.showHeroBadges ?? false;
   const setShowHeroBadges = portfolio?.setShowHeroBadges || (() => {});
+  
   const canvasRef = useRef(null);
   const rainDropsRef = useRef([]);
   const splashParticlesRef = useRef([]);
@@ -23,6 +24,7 @@ export default function RainEffect() {
   const [rainActive, setRainActive] = useState(true);
   const [rainDensity, setRainDensity] = useState("normal"); // light, normal, heavy
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [techAtmosphereActive, setTechAtmosphereActive] = useState(true);
 
   const handleMouseMove = useCallback((e) => {
     const m = mousePosRef.current;
@@ -61,7 +63,6 @@ export default function RainEffect() {
 
     const initRain = () => {
       const drops = [];
-      // Optimized count for silky 60-120fps
       const count = Math.min(130, Math.floor(((width * height) / 16000) * mult));
       for (let i = 0; i < count; i++) {
         const rand = Math.random();
@@ -239,54 +240,68 @@ export default function RainEffect() {
       }}
     >
       {/* Floating Tech Atmosphere Badges */}
-      <div 
-        className="absolute inset-0 pointer-events-none overflow-hidden select-none block"
-        style={{
-          maxWidth: "100vw",
-          width: "100vw",
-          overflowX: "clip",
-          contain: "paint"
-        }}
-      >
-        {/* Badge 1: <developer /> */}
-        <motion.div
-          className="absolute top-4 sm:top-7 select-none pointer-events-none will-change-transform"
-          initial={{ x: "-20vw" }}
-          animate={{ x: "105vw" }}
-          transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+      {techAtmosphereActive && (
+        <div 
+          className="absolute inset-0 pointer-events-none overflow-hidden select-none block"
+          style={{
+            maxWidth: "100vw",
+            width: "100vw",
+            overflowX: "clip",
+            contain: "paint"
+          }}
         >
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-amber-300/40 text-amber-700/80 font-mono text-[11px] font-semibold shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>&lt;developer /&gt;</span>
-          </div>
-        </motion.div>
+          {/* Badge 1: <developer /> */}
+          <motion.div
+            className="absolute top-4 sm:top-7 select-none pointer-events-none will-change-transform"
+            initial={{ x: "-20vw" }}
+            animate={{ x: "105vw" }}
+            transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+          >
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-amber-300/40 text-amber-700/80 font-mono text-[11px] font-semibold shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>&lt;developer /&gt;</span>
+            </div>
+          </motion.div>
 
-        {/* Badge 2: { AI / ML } */}
-        <motion.div
-          className="absolute top-10 sm:top-14 select-none pointer-events-none will-change-transform"
-          initial={{ x: "105vw" }}
-          animate={{ x: "-20vw" }}
-          transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
-        >
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-yellow-300/40 text-yellow-700/80 font-mono text-[11px] font-semibold shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
-            <span>{`{ AI / ML }`}</span>
-          </div>
-        </motion.div>
+          {/* Badge 2: { AI / ML } */}
+          <motion.div
+            className="absolute top-10 sm:top-14 select-none pointer-events-none will-change-transform"
+            initial={{ x: "105vw" }}
+            animate={{ x: "-20vw" }}
+            transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
+          >
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-yellow-300/40 text-yellow-700/80 font-mono text-[11px] font-semibold shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
+              <span>{`{ AI / ML }`}</span>
+            </div>
+          </motion.div>
 
-        {/* Badge 3: React 19 */}
-        <motion.div
-          className="absolute top-16 sm:top-24 select-none pointer-events-none will-change-transform"
-          initial={{ x: "105vw" }}
-          animate={{ x: "-20vw" }}
-          transition={{ duration: 95, repeat: Infinity, ease: "linear", delay: 8 }}
-        >
-          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 backdrop-blur-md border border-cyan-300/35 text-cyan-800/75 font-mono text-[10px] font-medium shadow-xs">
-            <span className="text-cyan-500">⚛</span>
-            <span>React 19</span>
-          </div>
-        </motion.div>
-      </div>
+          {/* Badge 3: () => deploy() */}
+          <motion.div
+            className="absolute top-2 sm:top-4 select-none pointer-events-none will-change-transform"
+            initial={{ x: "-20vw" }}
+            animate={{ x: "105vw" }}
+            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 10 }}
+          >
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 backdrop-blur-md border border-orange-300/30 text-orange-700/75 font-mono text-[10px] font-medium shadow-xs">
+              <span>() =&gt; deploy()</span>
+            </div>
+          </motion.div>
+
+          {/* Badge 4: React 19 */}
+          <motion.div
+            className="absolute top-16 sm:top-24 select-none pointer-events-none will-change-transform"
+            initial={{ x: "105vw" }}
+            animate={{ x: "-20vw" }}
+            transition={{ duration: 95, repeat: Infinity, ease: "linear", delay: 8 }}
+          >
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 backdrop-blur-md border border-cyan-300/35 text-cyan-800/75 font-mono text-[10px] font-medium shadow-xs">
+              <span className="text-cyan-500">⚛</span>
+              <span>React 19</span>
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       {/* Atmospheric Rain Canvas */}
       {rainActive && (
@@ -297,56 +312,115 @@ export default function RainEffect() {
         />
       )}
 
-      {/* Weather FX Controller Pill (Top right desktop control) */}
+      {/* Atmospheric FX Controller Pill (Top right desktop control matching user screenshot) */}
       <div className="fixed top-20 right-4 sm:right-6 pointer-events-auto z-40">
-        <button
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => setSettingsOpen(!settingsOpen)}
-          className={`p-2 rounded-full border transition-all duration-300 shadow-sm cursor-pointer ${
+          className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer ${
             rainActive
-              ? "bg-amber-500/10 text-amber-600 border-amber-300 hover:bg-amber-500/20 shadow-amber-500/10"
-              : "bg-white/80 text-gray-400 border-gray-200 hover:text-gray-600"
+              ? "bg-amber-50/90 text-amber-600 border-amber-300 hover:bg-amber-100 shadow-amber-500/15"
+              : "bg-white/90 text-gray-400 border-gray-200 hover:text-gray-600"
           }`}
           title="Atmospheric Weather Controls"
           aria-label="Toggle weather effects"
         >
-          {rainActive ? <CloudRain size={16} /> : <CloudOff size={16} />}
-        </button>
+          {rainActive ? (
+            <CloudRain className="w-5 h-5 text-amber-500" />
+          ) : (
+            <CloudOff className="w-5 h-5" />
+          )}
+        </motion.button>
 
         <AnimatePresence>
           {settingsOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: -10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: -10 }}
-              className="absolute right-0 mt-2 p-3 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-amber-100 flex flex-col gap-2.5 min-w-[170px]"
+              initial={{ opacity: 0, y: 8, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.94 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-3 sm:bottom-auto sm:top-full sm:mt-3 w-64 p-3.5 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 text-gray-800 space-y-3.5 z-50 select-none"
             >
-              <div className="flex items-center justify-between text-xs font-semibold text-gray-700">
-                <span>Rain Effect</span>
+              {/* Header: Atmospheric FX */}
+              <div className="flex items-center justify-between pb-2.5 border-b border-gray-100">
+                <span className="text-xs sm:text-sm font-bold text-gray-800 flex items-center gap-1.5 font-display">
+                  <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500/20" />
+                  Atmospheric FX
+                </span>
                 <button
                   onClick={() => setRainActive(!rainActive)}
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    rainActive ? "bg-amber-500 text-white" : "bg-gray-200 text-gray-600"
+                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                    rainActive
+                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-xs"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
-                  {rainActive ? "ON" : "OFF"}
+                  {rainActive ? "Disable" : "Enable"}
                 </button>
               </div>
 
-              {rainActive && (
-                <div className="flex gap-1 bg-gray-100/80 p-0.5 rounded-xl text-[10px] font-medium text-gray-600">
+              {/* Rain Density */}
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 font-sans">
+                  <Droplets className="w-3.5 h-3.5 text-sky-500" />
+                  Rain Density
+                </div>
+                <div className="grid grid-cols-3 gap-1 bg-gray-100/90 p-1 rounded-xl">
                   {["light", "normal", "heavy"].map((d) => (
                     <button
                       key={d}
-                      onClick={() => setRainDensity(d)}
-                      className={`flex-1 py-1 rounded-lg capitalize transition-colors ${
-                        rainDensity === d ? "bg-white text-amber-700 shadow-xs font-bold" : "hover:text-gray-900"
+                      onClick={() => {
+                        setRainDensity(d);
+                        if (!rainActive) setRainActive(true);
+                      }}
+                      className={`text-xs py-1.5 rounded-lg font-bold capitalize transition-all cursor-pointer ${
+                        rainDensity === d && rainActive
+                          ? "bg-white text-amber-600 shadow-xs scale-[1.02]"
+                          : "text-gray-500 hover:text-gray-800"
                       }`}
                     >
                       {d}
                     </button>
                   ))}
                 </div>
-              )}
+              </div>
+
+              {/* Tech Atmosphere Toggle */}
+              <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                <span className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 font-sans">
+                  <Cpu className="w-3.5 h-3.5 text-amber-500" />
+                  Tech Atmosphere
+                </span>
+                <button
+                  onClick={() => setTechAtmosphereActive(!techAtmosphereActive)}
+                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                    techAtmosphereActive
+                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-xs"
+                      : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                  }`}
+                >
+                  {techAtmosphereActive ? "Visible" : "Hidden"}
+                </button>
+              </div>
+
+              {/* Floating Badges Toggle */}
+              <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                <span className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 font-sans">
+                  <Layers className="w-3.5 h-3.5 text-amber-500" />
+                  Floating Badges
+                </span>
+                <button
+                  onClick={() => setShowHeroBadges(!showHeroBadges)}
+                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                    showHeroBadges
+                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-xs"
+                      : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                  }`}
+                >
+                  {showHeroBadges ? "Visible" : "Hidden"}
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
