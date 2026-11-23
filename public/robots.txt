@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /control-panel
-Disallow: /Chavan*
-Disallow: /chavan*
 
 Sitemap: https://chandrakantchavan-portfolio.netlify.app/sitemap.xml

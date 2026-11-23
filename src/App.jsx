@@ -1,5 +1,4 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
@@ -77,19 +76,6 @@ const navDots = [
 export default function App() {
   const [activeSection, setActiveSection] = useState("about");
   const isMobile = useIsMobile();
-  const navigate = useNavigate();
-
-  // Secret Admin Shortcut: Alt + A or Ctrl + Shift + A to jump to /admin
-  useEffect(() => {
-    const handleAdminKey = (e) => {
-      if ((e.altKey && (e.key === 'a' || e.key === 'A')) || (e.ctrlKey && e.shiftKey && (e.key === 'a' || e.key === 'A'))) {
-        e.preventDefault();
-        navigate('/admin');
-      }
-    };
-    window.addEventListener('keydown', handleAdminKey);
-    return () => window.removeEventListener('keydown', handleAdminKey);
-  }, [navigate]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
