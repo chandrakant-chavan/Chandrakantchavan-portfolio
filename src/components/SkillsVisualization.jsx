@@ -98,44 +98,45 @@ const iconMap = {
   YOLOv11: Eye,
   PyTorch: SiPytorch,
   OpenCV: SiOpencv,
-  FastAPI: SiFastapi,
-  "Streamlit AI Apps": SiStreamlit,
   Streamlit: SiStreamlit,
   "Jupyter Notebook": SiJupyter,
-  Jupyter: SiJupyter,
-  "Machine Learning": Brain,
-  "Deep Learning": Brain,
-  "Edge AI Inference": Cpu,
-  "SAHI (Sliced Inference)": Eye,
+  Pandas: SiPandas,
+  NumPy: SiNumpy,
   "ONNX Runtime Web": Zap,
+  "SAHI (Slicing Aided Inference)": Cpu,
+  "Real-Time Object Detection": Eye,
 
   // Frontend Development
   "React.js": SiReact,
-  React: SiReact,
   "Next.js": SiNextdotjs,
   "Three.js & 3D Web": SiThreedotjs,
   "Tailwind CSS": SiTailwindcss,
   "Framer Motion": SiFramer,
   HTML5: SiHtml5,
-  "HTML5 & CSS3": SiHtml5,
-  "CSS3 & Responsive": FaCss3Alt,
   CSS3: FaCss3Alt,
+  "HTML5 & CSS3": SiHtml5,
+  "AJAX (XMLHttpRequest)": Zap,
+  AJAX: Zap,
+  "Chart.js": SiChartdotjs,
+  jsPDF: FileDown,
+  "Bootstrap Icons": SiBootstrap,
   Bootstrap: SiBootstrap,
-  "Responsive Design": Layers,
 
   // Backend Development
+  FastAPI: SiFastapi,
   "Node.js": SiNodedotjs,
-  "Spring Boot": SiSpringboot,
   "Express.js": SiExpress,
-  "Flask (Python)": SiFlask,
-  Flask: SiFlask,
-  "RESTful APIs": Server,
-  "Backend Architecture": Terminal,
+  "Spring Boot": SiSpringboot,
+  "Laravel 10.x": SiLaravel,
+  Laravel: SiLaravel,
+  Nodemailer: Wrench,
+  JSON: SiJson,
+  "RESTful APIs": Layers,
+  "REST APIs": Layers,
+  "Hybrid AI Architecture": Brain,
 
-  // Databases & Cloud
+  // Databases
   MySQL: SiMysql,
-  "PostgreSQL (Supabase)": SiPostgresql,
-  PostgreSQL: SiPostgresql,
   MongoDB: SiMongodb,
   "Supabase (PostgreSQL)": SiSupabase,
   Supabase: SiSupabase,
@@ -168,8 +169,7 @@ const categories = ["All", "Programming", "Frontend", "AI/ML", "Backend", "Datab
 function SkillCard({ skill, idx }) {
   const [isHovered, setIsHovered] = useState(false);
   const Icon = iconMap[skill.name] || Code;
-  const skillColor = skill.color || '#f59e0b';
-  const skillLevel = skill.level || 85;
+  const color = skill.color || '#f59e0b';
 
   return (
     <motion.div
@@ -178,95 +178,62 @@ function SkillCard({ skill, idx }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.3, delay: 0.015 * idx }}
-      whileHover={{ y: -5, scale: 1.02 }}
+      whileHover={{ y: -4, scale: 1.02 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative rounded-[24px] p-4 sm:p-5 border transition-all duration-300 flex flex-col items-center justify-between min-h-[162px] sm:min-h-[178px] cursor-pointer overflow-hidden will-change-transform"
+      className="group relative rounded-[26px] p-4 sm:p-5 border transition-all duration-300 flex flex-col items-center justify-between min-h-[148px] sm:min-h-[162px] cursor-default will-change-transform"
       style={{
-        backgroundColor: isHovered ? `${skillColor}15` : '#ffffff',
-        borderColor: isHovered ? `${skillColor}50` : '#f1f5f9',
+        backgroundColor: isHovered ? `${color}14` : 'rgba(255, 255, 255, 0.95)',
+        borderColor: isHovered ? `${color}45` : 'rgba(241, 245, 249, 0.9)',
         boxShadow: isHovered
-          ? `0 14px 30px -6px ${skillColor}35, 0 8px 14px -6px ${skillColor}20`
+          ? `0 12px 26px -6px ${color}35, 0 6px 12px -4px ${color}20`
           : '-2px -2px 10px rgba(255, 255, 255, 1), 0 4px 16px rgba(0, 0, 0, 0.04)'
       }}
     >
-      {/* Top right decorative pulse dot matching user reference image */}
-      <div className="absolute top-3.5 right-3.5 flex items-center justify-center">
-        {skill.isPro ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide bg-sky-50 text-sky-600 border border-sky-200/80 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-            PRO
-          </span>
-        ) : (
-          <div
-            className="w-5 h-5 rounded-full flex items-center justify-center transition-all duration-300"
-            style={{
-              backgroundColor: isHovered ? `${skillColor}20` : 'transparent',
-              border: isHovered ? `1px solid ${skillColor}40` : '1px solid transparent'
-            }}
-          >
-            <div
-              className="w-2.5 h-2.5 rounded-full transition-all duration-300"
-              style={{
-                backgroundColor: isHovered ? skillColor : '#cbd5e1',
-                transform: isHovered ? 'scale(1.2)' : 'scale(1)'
-              }}
-            />
-          </div>
-        )}
-      </div>
+      {/* PRO Badge in top right */}
+      {skill.isPro && (
+        <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide bg-sky-50 text-sky-600 border border-sky-200/80 shadow-2xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+          PRO
+        </span>
+      )}
 
-      {/* Top Icon Badge in clean white squircle */}
+      {/* Top Squircle Icon Badge */}
       <div
-        className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-xs bg-white"
+        className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-xs"
         style={{
-          border: isHovered ? `1.5px solid ${skillColor}55` : '1px solid #f1f5f9',
-          boxShadow: isHovered ? `0 4px 14px ${skillColor}30` : '0 2px 6px rgba(0,0,0,0.03)'
+          backgroundColor: isHovered ? `${color}25` : `${color}15`,
+          border: `1px solid ${color}35`
         }}
       >
         <Icon
-          className="w-7 h-7 sm:w-7.5 sm:h-7.5 transition-transform duration-300 group-hover:scale-110"
-          style={{ color: skillColor }}
+          className="w-6 h-6 sm:w-6.5 sm:h-6.5 transition-transform duration-300 group-hover:rotate-6"
+          style={{ color: color }}
         />
       </div>
 
       {/* Skill Name */}
       <h3
-        className="font-display font-bold text-xs sm:text-sm md:text-base transition-colors text-center mt-3 mb-2 line-clamp-1"
-        style={{
-          color: isHovered ? skillColor : '#1e293b'
-        }}
+        className="font-display font-bold text-xs sm:text-sm md:text-base transition-colors text-center mt-2.5 mb-1 line-clamp-1"
+        style={{ color: isHovered ? color : '#111827' }}
       >
         {skill.name}
       </h3>
 
-      {/* Category / Purpose & Percentage Label */}
-      <div className="w-full mt-auto pt-1">
-        <div className="w-full flex items-center justify-between text-[11px] font-mono font-bold tracking-wider mb-1.5 px-0.5">
-          <span
-            className="uppercase text-[10px] tracking-wider transition-colors font-bold"
-            style={{ color: isHovered ? skillColor : '#64748b' }}
-          >
-            {skill.category || 'SKILL'}
-          </span>
-          <span
-            className="font-bold text-[11px] transition-colors"
-            style={{ color: isHovered ? skillColor : '#475569' }}
-          >
-            {skillLevel}%
-          </span>
-        </div>
-
-        {/* Progress Bar matching user images */}
-        <div className="w-full bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-500 ease-out"
-            style={{
-              width: `${skillLevel}%`,
-              backgroundColor: skillColor
-            }}
-          />
-        </div>
+      {/* Purpose / Use Pill */}
+      <div className="w-full flex justify-center mt-auto pt-1">
+        <span
+          className="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all font-sans text-center truncate max-w-full shadow-2xs"
+          style={{
+            backgroundColor: isHovered ? `${color}20` : 'rgba(249, 250, 251, 0.9)',
+            color: isHovered ? color : '#6b7280',
+            borderColor: isHovered ? `${color}40` : 'rgba(229, 231, 235, 0.7)',
+            borderWidth: '1px',
+            borderStyle: 'solid'
+          }}
+        >
+          {skill.purpose || skill.category}
+        </span>
       </div>
     </motion.div>
   );
