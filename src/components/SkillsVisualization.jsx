@@ -174,48 +174,79 @@ function SkillCard({ skill, idx }) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.3, delay: 0.015 * idx }}
-      whileHover={{ y: -4, scale: 1.02 }}
+      transition={{ duration: 0.35, delay: 0.015 * idx }}
+      whileHover={{ y: -6, scale: 1.025 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative rounded-[26px] p-4 sm:p-5 border transition-all duration-300 flex flex-col items-center justify-between min-h-[148px] sm:min-h-[162px] cursor-default will-change-transform"
+      className="group relative rounded-[26px] p-4 sm:p-5 transition-all duration-300 flex flex-col items-center justify-between min-h-[160px] sm:min-h-[175px] cursor-pointer overflow-hidden will-change-transform"
       style={{
-        backgroundColor: isHovered ? `${color}14` : 'rgba(255, 255, 255, 0.95)',
-        borderColor: isHovered ? `${color}45` : 'rgba(241, 245, 249, 0.9)',
+        backgroundColor: isHovered ? `${color}14` : '#ffffff',
+        border: isHovered ? `1.5px solid ${color}55` : '1px solid #f1f5f9',
         boxShadow: isHovered
-          ? `0 12px 26px -6px ${color}35, 0 6px 12px -4px ${color}20`
-          : '-2px -2px 10px rgba(255, 255, 255, 1), 0 4px 16px rgba(0, 0, 0, 0.04)'
+          ? `0 16px 32px -8px ${color}35, 0 6px 14px -4px ${color}20, -2px -2px 10px rgba(255, 255, 255, 1)`
+          : '-3px -3px 12px rgba(255, 255, 255, 1), 0 4px 18px rgba(0, 0, 0, 0.04)'
       }}
     >
+      {/* Top ambient colored glowing accent bar */}
+      <div
+        className="absolute top-0 left-0 right-0 h-[3px] transition-all duration-300"
+        style={{
+          background: isHovered
+            ? `linear-gradient(90deg, transparent, ${color}, transparent)`
+            : `linear-gradient(90deg, transparent, ${color}40, transparent)`,
+          opacity: isHovered ? 1 : 0.6
+        }}
+      />
+
+      {/* Subtle ambient radial backlight on hover */}
+      <div
+        className="absolute inset-0 rounded-[26px] pointer-events-none transition-opacity duration-300 -z-10"
+        style={{
+          opacity: isHovered ? 0.35 : 0,
+          background: `radial-gradient(circle at 50% 20%, ${color}, transparent 70%)`
+        }}
+      />
+
       {/* PRO Badge in top right */}
       {skill.isPro && (
-        <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide bg-sky-50 text-sky-600 border border-sky-200/80 shadow-2xs">
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide bg-sky-50 text-sky-600 border border-sky-200/80 shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
           PRO
         </span>
       )}
 
-      {/* Top Squircle Icon Badge */}
+      {/* Top Icon Badge in rich 3D glass squircle */}
       <div
-        className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-xs"
+        className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-sm"
         style={{
-          backgroundColor: isHovered ? `${color}25` : `${color}15`,
-          border: `1px solid ${color}35`
+          background: isHovered
+            ? `linear-gradient(135deg, ${color}25 0%, #ffffff 100%)`
+            : `linear-gradient(135deg, ${color}12 0%, #f8fafc 100%)`,
+          border: isHovered ? `1.5px solid ${color}50` : `1px solid ${color}25`,
+          boxShadow: isHovered
+            ? `0 8px 18px -2px ${color}35, inset 0 1px 2px rgba(255,255,255,0.9)`
+            : `0 3px 8px rgba(0,0,0,0.03), inset 0 1px 2px rgba(255,255,255,0.8)`,
+          transform: isHovered ? 'scale(1.08) translateY(-2px)' : 'scale(1)'
         }}
       >
         <Icon
-          className="w-6 h-6 sm:w-6.5 sm:h-6.5 transition-transform duration-300 group-hover:rotate-6"
-          style={{ color: color }}
+          className="w-7 h-7 sm:w-8 sm:h-8 transition-all duration-300"
+          style={{
+            color: color,
+            filter: isHovered ? `drop-shadow(0 3px 6px ${color}50)` : `drop-shadow(0 1px 2px ${color}25)`
+          }}
         />
       </div>
 
       {/* Skill Name */}
       <h3
-        className="font-display font-bold text-xs sm:text-sm md:text-base transition-colors text-center mt-2.5 mb-1 line-clamp-1"
-        style={{ color: isHovered ? color : '#111827' }}
+        className="font-display font-bold text-xs sm:text-sm md:text-base transition-colors duration-300 text-center mt-3 mb-2 line-clamp-1 tracking-tight"
+        style={{
+          color: isHovered ? color : '#1e293b'
+        }}
       >
         {skill.name}
       </h3>
@@ -223,13 +254,12 @@ function SkillCard({ skill, idx }) {
       {/* Purpose / Use Pill */}
       <div className="w-full flex justify-center mt-auto pt-1">
         <span
-          className="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all font-sans text-center truncate max-w-full shadow-2xs"
+          className="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-300 font-sans text-center truncate max-w-full shadow-2xs"
           style={{
-            backgroundColor: isHovered ? `${color}20` : 'rgba(249, 250, 251, 0.9)',
-            color: isHovered ? color : '#6b7280',
-            borderColor: isHovered ? `${color}40` : 'rgba(229, 231, 235, 0.7)',
-            borderWidth: '1px',
-            borderStyle: 'solid'
+            backgroundColor: isHovered ? `${color}20` : '#f8fafc',
+            color: isHovered ? color : '#64748b',
+            border: isHovered ? `1px solid ${color}45` : '1px solid #e2e8f0',
+            transform: isHovered ? 'translateY(-1px)' : 'none'
           }}
         >
           {skill.purpose || skill.category}
