@@ -26,7 +26,18 @@ const typeIcons = {
   fullstack: Layers
 };
 
-const getBadgeClass = (type) => `project-type-${type}`;
+const getBadgeStyles = (type) => {
+  switch (type) {
+    case 'fullstack':
+      return 'bg-emerald-950/75 text-emerald-300 border border-emerald-400/40 shadow-[0_4px_16px_rgba(5,150,105,0.3)] backdrop-blur-md';
+    case 'web':
+      return 'bg-amber-950/75 text-amber-300 border border-amber-400/40 shadow-[0_4px_16px_rgba(245,158,11,0.3)] backdrop-blur-md';
+    case 'mobile':
+      return 'bg-purple-950/75 text-purple-300 border border-purple-400/40 shadow-[0_4px_16px_rgba(139,92,246,0.3)] backdrop-blur-md';
+    default:
+      return 'bg-neutral-900/75 text-neutral-200 border border-white/20 shadow-[0_4px_16px_rgba(0,0,0,0.3)] backdrop-blur-md';
+  }
+};
 
 export default function ProjectShowcase() {
   const isMobile = useIsMobile();
@@ -99,9 +110,9 @@ export default function ProjectShowcase() {
                         </div>
                       </div>
 
-                      {/* Category tag */}
-                      <div className={`absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-white text-xs font-bold font-mono tracking-wide shadow-md ${getBadgeClass(proj.type)}`}>
-                        <TypeIcon size={12} />
+                      {/* Category tag - Glassmorphism positioned at bottom-left */}
+                      <div className={`absolute bottom-3 left-3 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold font-mono tracking-wide ${getBadgeStyles(proj.type)} transition-transform duration-300 group-hover:scale-105`}>
+                        <TypeIcon size={12} className="shrink-0" />
                         <span>{proj.type.charAt(0).toUpperCase() + proj.type.slice(1)}</span>
                       </div>
 
@@ -279,10 +290,10 @@ export default function ProjectShowcase() {
 
                 {/* Category Badge on Image */}
                 <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20">
-                  <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold font-mono shadow-md backdrop-blur-md ${getBadgeClass(selectedProject.type)}`}>
+                  <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold font-mono ${getBadgeStyles(selectedProject.type)}`}>
                     {(() => {
                       const ModalTypeIcon = typeIcons[selectedProject.type] || Globe;
-                      return <ModalTypeIcon size={12} />;
+                      return <ModalTypeIcon size={12} className="shrink-0" />;
                     })()}
                     <span>{selectedProject.type.charAt(0).toUpperCase() + selectedProject.type.slice(1)}</span>
                   </span>
