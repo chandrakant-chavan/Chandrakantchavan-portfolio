@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chandrakantchavan-portfolio.netlify.app/sitemap.xml
+Sitemap: https://chandrakantchavan-portfolio.vercel.app/sitemap.xml

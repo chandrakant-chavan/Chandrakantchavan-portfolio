@@ -2,14 +2,84 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://chandrakantchavan-portfolio.netlify.app/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://chandrakantchavan-portfolio.vercel.app/</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://chandrakantchavan-portfolio.netlify.app/profile.webp</image:loc>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/profile.webp</image:loc>
       <image:title>Chandrakant Chavan - AI/ML Engineer &amp; Full-Stack Developer</image:title>
       <image:caption>Official portrait of Chandrakant Chavan, Full-Stack Developer and AI/ML Engineer based in Vijayapura, Karnataka, India.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/NeuralEye%203D%20Intelligence%20%E2%80%94%20Real-Time%20Edge%20AI%20%26%20Computer%20Vision%20Platform.webp</image:loc>
+      <image:title>NeuralEye 3D Intelligence - Real-Time Edge AI &amp; Computer Vision Platform</image:title>
+      <image:caption>Hybrid Edge AI platform integrating YOLOv11, ONNX Runtime Web, WebAssembly SIMD, WebGPU, and Python FastAPI.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/Interactive%20Portfolio%20Website.webp</image:loc>
+      <image:title>Interactive Portfolio Website</image:title>
+      <image:caption>Modern interactive portfolio featuring Framer Motion, 3D tilt effects, and responsive design.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/Campus%20Helpdesk%20System.webp</image:loc>
+      <image:title>Campus Helpdesk System</image:title>
+      <image:caption>Role-based access campus ticketing system built with PHP and MySQL.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/CrazyBoy%20Creative%20AI%20Prompts%20%E2%80%93%20AI%20Powered%20Prompt%20Generation%20Platform.webp</image:loc>
+      <image:title>CrazyBoy Creative AI Prompts</image:title>
+      <image:caption>AI-powered prompt discovery and generation platform with OpenAI API integration.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/FitForge%20%E2%80%93%20Gym%20%26%20Home%20Workout%20Personal%20Trainer%20App.webp</image:loc>
+      <image:title>FitForge - Workout Personal Trainer App</image:title>
+      <image:caption>Fitness web application offering personalized workout routines and activity tracking.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/EduFlow%20%E2%80%94%20Smart%20Student%20Enrollment%20System%20(MTD%20Internship).webp</image:loc>
+      <image:title>EduFlow - Smart Student Enrollment System</image:title>
+      <image:caption>Full-stack student registration platform built with React.js, Spring Boot, and MongoDB.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/AI%20Fundamentals%20-%20Foundation%20for%20Understanding%20AI.jpg</image:loc>
+      <image:title>AI Fundamentals Certificate - IBM SkillsBuild</image:title>
+      <image:caption>Verified IBM SkillsBuild AI Foundations certificate of Chandrakant Chavan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Google%20Play%20Store%20Listing%20Certificate.jpg</image:loc>
+      <image:title>Google Play Store Listing Certificate</image:title>
+      <image:caption>Official Google Play Store Listing certificate of Chandrakant Chavan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Java%20Full%20Stack%20Intership.jpg</image:loc>
+      <image:title>Java Full Stack Internship Certificate - MTD Mysuru</image:title>
+      <image:caption>Full-stack web development internship certificate from MTD Mysuru.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Basics%20of%20Python%20(CR641).jpg</image:loc>
+      <image:title>Basics of Python Certificate - uniathêna CIQ UK</image:title>
+      <image:caption>Python programming certification from uniathêna and Cambridge International Qualifications.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Google%20Ads%20Video%20Certification.jpg</image:loc>
+      <image:title>Google Ads Video Certification</image:title>
+      <image:caption>Google Ads video advertising certification earned by Chandrakant Chavan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Basic%20of%20Artificial%20Intelligence%20(CR1271).jpg</image:loc>
+      <image:title>Basics of Artificial Intelligence Certificate - uniathêna</image:title>
+      <image:caption>Artificial Intelligence certification from uniathêna CIQ UK.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Business%20Analytics%20Certificate.jpg</image:loc>
+      <image:title>Business Analytics Certificate - GUVI HCL</image:title>
+      <image:caption>Business analytics certification from GUVI and HCL.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chandrakantchavan-portfolio.vercel.app/Certificates/Mastering%20Power%20BI%20-%20%20Data%20Analytics.jpg</image:loc>
+      <image:title>Mastering Power BI Data Analytics Certificate - PHN Technology</image:title>
+      <image:caption>Power BI and data analytics certificate from PHN Technology.</image:caption>
     </image:image>
   </url>
 </urlset>
