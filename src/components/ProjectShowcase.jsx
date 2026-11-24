@@ -94,7 +94,7 @@ export default function ProjectShowcase() {
                         decoding="async"
                         width="400"
                         height="225"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu will-change-transform"
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
@@ -174,17 +174,13 @@ export default function ProjectShowcase() {
 
                     {/* Tech pills */}
                     <div className="flex flex-wrap gap-1.5 mb-4">
-                      {proj.technologies.slice(0, isMobile ? 3 : proj.technologies.length).map((tech, tIdx) => (
-                        <motion.span
+                      {proj.technologies.slice(0, isMobile ? 3 : proj.technologies.length).map((tech) => (
+                        <span
                           key={tech}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.3, delay: 0.05 * tIdx }}
                           className="font-mono px-2.5 py-1 bg-gray-50 border border-gray-200/70 text-gray-700 text-[11px] font-medium rounded-lg shadow-sm hover:border-amber-300 hover:bg-amber-50/60 hover:text-amber-700 transition-colors"
                         >
                           {tech}
-                        </motion.span>
+                        </span>
                       ))}
                       {isMobile && proj.technologies.length > 3 && (
                         <span className="font-mono px-2.5 py-1 bg-gray-50 border border-gray-200/70 text-gray-500 text-[11px] font-medium rounded-lg shadow-sm">
