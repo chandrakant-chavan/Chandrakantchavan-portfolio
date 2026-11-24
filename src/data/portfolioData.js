@@ -21,7 +21,7 @@ export const projects = [
     description: "Architected a hybrid Edge AI platform integrating YOLOv11, ONNX Runtime Web, WebAssembly SIMD, WebGPU, and multi-threaded Web Workers for real-time browser-based object detection and continuous webcam inference.",
     type: "fullstack",
     technologies: ["PyTorch", "YOLOv11", "ONNX", "FastAPI", "React.js", "OpenCV", "SAHI", "WebGPU"],
-    image: "/ai-architecture-generator.webp",
+    image: "/Projects/NeuralEye 3D Intelligence — Real-Time Edge AI & Computer Vision Platform.webp",
     demoUrl: "https://github.com/chandrakant-chavan",
     githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
@@ -38,7 +38,7 @@ export const projects = [
     description: "A modern portfolio website featuring interactive animations, smooth transition, and responsive design built with cutting-edge web technologies.",
     type: "web",
     technologies: ["React.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
-    image: "/profile.webp",
+    image: "/Projects/Interactive Portfolio Website.webp",
     demoUrl: "https://github.com/chandrakant-chavan",
     githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
@@ -55,7 +55,7 @@ export const projects = [
     description: "An AI-powered platform helping creators, designers, brands, educators, and students discover and create structured AI prompts with OpenAI image-to-prompt generation.",
     type: "web",
     technologies: ["TypeScript", "JavaScript", "PHP", "MySQL", "OpenAI API"],
-    image: "/portfolio-website.webp",
+    image: "/Projects/CrazyBoy Creative AI Prompts – AI Powered Prompt Generation Platform.webp",
     demoUrl: "https://crazyboy-prompts.site.je/",
     githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
@@ -72,7 +72,7 @@ export const projects = [
     description: "A comprehensive fitness web application offering personalized workout routines for gym and home training, equipped with a motivation dashboard, daily activity tracking, and efficient schema management.",
     type: "fullstack",
     technologies: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "Data Analytics"],
-    image: "/detect-fruit-vegetable.webp",
+    image: "/Projects/FitForge – Gym & Home Workout Personal Trainer App.webp",
     demoUrl: "https://github.com/chandrakant-chavan",
     githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
@@ -89,7 +89,7 @@ export const projects = [
     description: "A fully dynamic campus helpdesk ticketing system featuring role-based access control with segregated modules for Admin, Staff, and Students, complete with database-driven CRUD workflows.",
     type: "web",
     technologies: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "CRUD Architecture"],
-    image: "/restaurant-hero.webp",
+    image: "/Projects/Campus Helpdesk System.webp",
     demoUrl: "https://github.com/chandrakant-chavan",
     githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
@@ -106,7 +106,7 @@ export const projects = [
     description: "Full-stack student enrollment and registration workflow management platform built during internship at MTD Education, managing role-based access, automated approvals, student profiles, and database operations.",
     type: "fullstack",
     technologies: ["Java", "Spring Boot", "React.js", "JavaScript", "MongoDB", "REST APIs"],
-    image: "/casesight-new.webp",
+    image: "/Projects/EduFlow — Smart Student Enrollment System (MTD Internship).webp",
     demoUrl: "https://github.com/chandrakant-chavan",
     githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
@@ -232,7 +232,7 @@ export const certifications = [
     issuer: "IBM SkillsBuild",
     year: "2026",
     badge: "🤖",
-    image: "/cirtificats/IBM - Introduction to Inferential and Descriptive Statistics.webp",
+    image: "/Certificates/AI Fundamentals - Foundation for Understanding AI.jpg",
     link: "#"
   },
   {
@@ -241,7 +241,7 @@ export const certifications = [
     issuer: "PHN TECHNOLOGY Pvt. Ltd.",
     year: "2026",
     badge: "📊",
-    image: "/cirtificats/IBM - Data Classification.webp",
+    image: "/Certificates/Mastering Power BI -  Data Analytics.jpg",
     link: "#"
   },
   {
@@ -250,7 +250,7 @@ export const certifications = [
     issuer: "Mysuru Trainers & Developers (MTD)",
     year: "2026",
     badge: "☕",
-    image: "/cirtificats/Java Full Stack Internship – ReactJS, Spring Boot & MongoDB — MTD, Mysuru.webp",
+    image: "/Certificates/Java Full Stack Intership.jpg",
     link: "#"
   },
   {
@@ -259,7 +259,7 @@ export const certifications = [
     issuer: "Google",
     year: "2026",
     badge: "🎯",
-    image: "/cirtificats/Certificate of Appreciation — DevTown, dated 20 March 2024..webp",
+    image: "/Certificates/Google Ads Video Certification.jpg",
     link: "#"
   },
   {
@@ -268,7 +268,7 @@ export const certifications = [
     issuer: "uniathêna - CIQ, UK",
     year: "2026",
     badge: "⚡",
-    image: "/cirtificats/Oracle Certified Foundations Associate Agentic AI Certified Foundations Associate.webp",
+    image: "/Certificates/Basic of Artificial Intelligence (CR1271).jpg",
     link: "#"
   },
   {
@@ -277,7 +277,7 @@ export const certifications = [
     issuer: "Google",
     year: "2026",
     badge: "📱",
-    image: "/cirtificats/JavaScript & React.JS from A to Z  Certificate of Completion  DevTownAWS Community Builders..webp",
+    image: "/Certificates/Google Play Store Listing Certificate.jpg",
     link: "#"
   },
   {
@@ -286,7 +286,7 @@ export const certifications = [
     issuer: "GUVI | HCL",
     year: "2026",
     badge: "📈",
-    image: "/cirtificats/GenAI Powered Data Analytics Job Simulation Tata Forage.webp",
+    image: "/Certificates/Business Analytics Certificate.jpg",
     link: "#"
   },
   {
@@ -295,7 +295,7 @@ export const certifications = [
     issuer: "uniathêna - CIQ, UK",
     year: "2026",
     badge: "🐍",
-    image: "/cirtificats/PG-DCA Diploma in Computer Application — IACT.webp",
+    image: "/Certificates/Basics of Python (CR641).jpg",
     link: "#"
   }
 ];
