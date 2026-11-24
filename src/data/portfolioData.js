@@ -237,11 +237,11 @@ export const certifications = [
   },
   {
     id: "2",
-    title: "Mastering Power BI - Data Analytics",
-    issuer: "PHN TECHNOLOGY Pvt. Ltd.",
+    title: "Google Play Store Listing Certificate",
+    issuer: "Google",
     year: "2026",
-    badge: "📊",
-    image: "/Certificates/Mastering Power BI -  Data Analytics.jpg",
+    badge: "📱",
+    image: "/Certificates/Google Play Store Listing Certificate.jpg",
     link: "#"
   },
   {
@@ -255,6 +255,15 @@ export const certifications = [
   },
   {
     id: "4",
+    title: "Basics of Python (CR641)",
+    issuer: "uniathêna - CIQ, UK",
+    year: "2026",
+    badge: "🐍",
+    image: "/Certificates/Basics of Python (CR641).jpg",
+    link: "#"
+  },
+  {
+    id: "5",
     title: "Google Ads Video Certification",
     issuer: "Google",
     year: "2026",
@@ -263,21 +272,12 @@ export const certifications = [
     link: "#"
   },
   {
-    id: "5",
+    id: "6",
     title: "Basics of Artificial Intelligence (CR1271)",
     issuer: "uniathêna - CIQ, UK",
     year: "2026",
     badge: "⚡",
     image: "/Certificates/Basic of Artificial Intelligence (CR1271).jpg",
-    link: "#"
-  },
-  {
-    id: "6",
-    title: "Google Play Store Listing Certificate",
-    issuer: "Google",
-    year: "2026",
-    badge: "📱",
-    image: "/Certificates/Google Play Store Listing Certificate.jpg",
     link: "#"
   },
   {
@@ -291,11 +291,11 @@ export const certifications = [
   },
   {
     id: "8",
-    title: "Basics of Python (CR641)",
-    issuer: "uniathêna - CIQ, UK",
+    title: "Mastering Power BI - Data Analytics",
+    issuer: "PHN TECHNOLOGY Pvt. Ltd.",
     year: "2026",
-    badge: "🐍",
-    image: "/Certificates/Basics of Python (CR641).jpg",
+    badge: "📊",
+    image: "/Certificates/Mastering Power BI -  Data Analytics.jpg",
     link: "#"
   }
 ];
