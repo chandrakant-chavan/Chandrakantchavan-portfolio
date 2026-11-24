@@ -24,6 +24,7 @@ import {
   SiPostman,
   SiRender,
   SiNetlify,
+  SiVercel,
   SiPhp,
   SiBootstrap,
   SiLaravel,
@@ -53,7 +54,8 @@ import {
   FaCss3Alt,
   FaFileExcel,
   FaFileWord,
-  FaFilePowerpoint
+  FaFilePowerpoint,
+  FaInfinity
 } from 'react-icons/fa';
 import {
   Code,
@@ -141,6 +143,12 @@ const iconMap = {
   "Supabase (PostgreSQL)": SiSupabase,
   Supabase: SiSupabase,
 
+  // Deployment Platforms
+  Vercel: SiVercel,
+  Netlify: SiNetlify,
+  Render: SiRender,
+  InfinityFree: FaInfinity,
+
   // Cloud, DevOps & Tools
   "VS Code": VscVscode,
   Composer: SiComposer,
@@ -164,7 +172,7 @@ const iconMap = {
   "MERN Stack": Layers
 };
 
-const categories = ["All", "Programming", "Frontend", "AI/ML", "Backend", "Databases", "Tools"];
+const categories = ["All", "Programming", "Frontend", "AI/ML", "Backend", "Databases", "Deployment", "Tools"];
 
 function SkillCard({ skill, idx }) {
   const [isHovered, setIsHovered] = useState(false);

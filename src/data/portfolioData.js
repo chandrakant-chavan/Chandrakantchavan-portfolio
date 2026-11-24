@@ -173,6 +173,12 @@ export const skills = [
   { name: "MongoDB", purpose: "NoSQL Document Store", level: 86, color: "#47a248", category: "Databases" },
   { name: "Supabase (PostgreSQL)", purpose: "Cloud Postgres & Auth", level: 85, color: "#3ecf8e", category: "Databases" },
 
+  // Cloud Deployment & Hosting Platforms
+  { name: "Vercel", purpose: "Frontend Cloud & Edge CDN", level: 92, color: "#000000", category: "Deployment" },
+  { name: "Netlify", purpose: "JAMstack & Automated CI/CD", level: 90, color: "#00c7b7", category: "Deployment" },
+  { name: "Render", purpose: "Full-Stack Cloud Hosting", level: 88, color: "#46e3b7", category: "Deployment" },
+  { name: "InfinityFree", purpose: "PHP & MySQL Web Hosting", level: 85, color: "#0e6efd", category: "Deployment" },
+
   // Cloud, DevOps & Tools
   { name: "VS Code", purpose: "IDE Environment", level: 94, color: "#007acc", category: "Tools" },
   { name: "Composer", purpose: "PHP Packages", level: 88, color: "#885630", category: "Tools" },
