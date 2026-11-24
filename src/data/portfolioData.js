@@ -40,7 +40,7 @@ export const projects = [
     technologies: ["React.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
     image: "/Projects/Interactive Portfolio Website.webp",
     demoUrl: "https://chandrakantchavan-portfolio.vercel.app/",
-    githubUrl: "https://github.com/chandrakant-chavan/Chandrakant-portfolio",
+    githubUrl: "https://github.com/chandrakant-chavan",
     highlights: [
       "Engineered interactive UI with Framer Motion animations, 3D tilt effects, and real-time customizer",
       "Deployed on Vercel Edge Network with sub-second global loading speed and automated CI/CD",
