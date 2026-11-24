@@ -233,111 +233,153 @@ export default function ProjectShowcase() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-5 md:p-6"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              initial={{ scale: 0.92, opacity: 0, y: 25 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-w-5xl w-full bg-neutral-900 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh]"
+              exit={{ scale: 0.92, opacity: 0, y: 25 }}
+              transition={{ type: "spring", damping: 26, stiffness: 320 }}
+              className="relative max-w-3xl lg:max-w-4xl w-full bg-neutral-900 border border-neutral-800/90 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[90vh]"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Modal Image */}
-              <div className="relative w-full md:flex-1 bg-black flex items-center justify-center overflow-hidden h-[220px] min-[375px]:h-[260px] sm:h-[320px] md:h-auto flex-shrink-0">
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 p-2.5 bg-neutral-900/85 hover:bg-neutral-800 text-white rounded-full transition-all duration-300 border border-neutral-700/80 shadow-lg group backdrop-blur-md cursor-pointer hover:scale-105 active:scale-95"
+                aria-label="Close modal"
+              >
+                <X size={18} className="group-hover:rotate-90 transition-transform duration-300" />
+              </button>
+
+              {/* Horizontal Top Image Banner */}
+              <div className="relative w-full h-52 sm:h-68 md:h-80 bg-neutral-950 flex items-center justify-center overflow-hidden flex-shrink-0 border-b border-neutral-800">
+                {/* Ambient Blurred Background for perfect aspect ratios */}
+                <img
+                  src={selectedProject.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-110 pointer-events-none select-none"
+                />
+
+                {/* Main Crisp Image */}
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="max-w-full max-h-full md:max-h-[80vh] object-contain transition-all duration-300"
+                  className="relative z-10 max-w-full max-h-full object-contain p-2 sm:p-4 transition-transform duration-500 hover:scale-[1.02]"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
                   }}
                 />
+
+                {/* Subtle bottom gradient to blend into dark modal body */}
+                <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent z-10 pointer-events-none" />
+
+                {/* Category Badge on Image */}
+                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20">
+                  <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold font-mono shadow-md backdrop-blur-md ${getBadgeClass(selectedProject.type)}`}>
+                    {(() => {
+                      const ModalTypeIcon = typeIcons[selectedProject.type] || Globe;
+                      return <ModalTypeIcon size={12} />;
+                    })()}
+                    <span>{selectedProject.type.charAt(0).toUpperCase() + selectedProject.type.slice(1)}</span>
+                  </span>
+                </div>
               </div>
 
-              {/* Modal Details */}
-              <div className="w-full md:w-[360px] p-5 sm:p-8 flex flex-col border-t md:border-t-0 md:border-l border-neutral-800 bg-neutral-900/95 text-white flex-1 min-h-0">
-                <div className="flex-shrink-0 mb-3">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold font-mono ${getBadgeClass(selectedProject.type)}`}>
-                      {selectedProject.type.charAt(0).toUpperCase() + selectedProject.type.slice(1)}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent leading-snug">
+              {/* Modal Details (Scrollable Body) */}
+              <div className="flex-1 overflow-y-auto p-5 sm:p-7 md:p-8 space-y-5 sm:space-y-6 text-white scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent min-h-0">
+                {/* Title & Category info */}
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent leading-snug tracking-tight">
                     {selectedProject.title}
                   </h3>
                 </div>
 
-                <div className="flex-1 overflow-y-auto pr-2 space-y-4 mb-4 scrollbar-thin scrollbar-thumb-neutral-700">
-                  <p className="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                    {selectedProject.description}
-                  </p>
+                {/* Description */}
+                <p className="font-sans text-xs sm:text-sm md:text-base text-neutral-300 leading-relaxed font-normal">
+                  {selectedProject.description}
+                </p>
 
-                  <div>
-                    <h4 className="font-mono text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2">
-                      Technologies Used
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {selectedProject.technologies.map((t) => (
-                        <span key={t} className="font-mono px-2 py-0.5 md:py-1 bg-neutral-800 text-amber-300 text-[10px] sm:text-xs rounded-md border border-neutral-700">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-mono text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2">
-                      Key Highlights
-                    </h4>
-                    <ul className="space-y-1.5">
-                      {selectedProject.highlights.map((h, hIdx) => (
-                        <li key={hIdx} className="flex items-start font-sans text-xs sm:text-sm text-neutral-300">
-                          <span className="text-amber-500 mr-2 mt-0.5">•</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
+                {/* Technologies Used */}
+                <div>
+                  <h4 className="font-mono text-[11px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
+                    Technologies Used
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                    {selectedProject.technologies.map((t) => (
+                      <span
+                        key={t}
+                        className="font-mono px-2.5 sm:px-3 py-1 bg-neutral-800/90 text-amber-300 text-[11px] sm:text-xs font-medium rounded-lg border border-neutral-700/80 shadow-xs hover:border-amber-400/50 transition-colors"
+                      >
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                {/* Footer Buttons */}
-                <div className="flex-shrink-0 flex gap-3 pt-3 border-t border-neutral-800 mt-auto">
-                  {selectedProject.demoUrl && selectedProject.demoUrl !== "#" && (
-                    <a
-                      href={selectedProject.demoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-black font-semibold rounded-xl shadow-lg transition-all duration-300 transform hover:scale-[1.02] text-xs sm:text-sm text-center leading-none"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  )}
-                  {selectedProject.githubUrl && selectedProject.githubUrl !== "#" && (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 bg-neutral-800 hover:bg-neutral-700 text-white font-semibold rounded-xl border border-neutral-700 transition-all duration-300 transform hover:scale-[1.02] text-xs sm:text-sm text-center leading-none"
-                    >
-                      <span>Code</span>
-                      <GithubIcon size={14} />
-                    </a>
-                  )}
+                {/* Key Highlights */}
+                <div>
+                  <h4 className="font-mono text-[11px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
+                    Key Highlights
+                  </h4>
+                  <ul className="space-y-2 sm:space-y-2.5">
+                    {selectedProject.highlights.map((h, hIdx) => (
+                      <li key={hIdx} className="flex items-start font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                        <span className="text-amber-400 font-bold mr-2.5 text-base leading-none select-none">•</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-20 p-2.5 bg-neutral-800/80 hover:bg-neutral-700/90 text-white rounded-full transition-all duration-300 border border-neutral-700 shadow-md group backdrop-blur-sm cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X size={18} className="group-hover:rotate-90 transition-transform duration-300" />
-              </button>
+              {/* Bottom Action Footer (Live Demo & Code) */}
+              <div className="flex-shrink-0 p-4 sm:p-5 bg-neutral-900/95 border-t border-neutral-800/90 flex gap-3 sm:gap-4 z-20 backdrop-blur-md">
+                {selectedProject.demoUrl && selectedProject.demoUrl !== "#" ? (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-neutral-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 hover:shadow-amber-500/35 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink size={16} />
+                  </a>
+                ) : (
+                  <button
+                    disabled
+                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800/50 text-neutral-500 font-semibold rounded-xl border border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
+                  >
+                    <span>Live Demo (Coming Soon)</span>
+                    <ExternalLink size={16} />
+                  </button>
+                )}
+
+                {selectedProject.githubUrl && selectedProject.githubUrl !== "#" ? (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl border border-neutral-700 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer shadow-sm hover:border-neutral-600"
+                  >
+                    <span>Code</span>
+                    <GithubIcon size={16} />
+                  </a>
+                ) : (
+                  <button
+                    disabled
+                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800/50 text-neutral-500 font-semibold rounded-xl border border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
+                  >
+                    <span>Code (Private)</span>
+                    <GithubIcon size={16} />
+                  </button>
+                )}
+              </div>
             </motion.div>
           </motion.div>
         )}
