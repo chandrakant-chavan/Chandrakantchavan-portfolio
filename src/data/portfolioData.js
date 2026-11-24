@@ -39,13 +39,13 @@ export const projects = [
     type: "web",
     technologies: ["React.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
     image: "/Projects/Interactive Portfolio Website.webp",
-    demoUrl: "https://github.com/chandrakant-chavan",
-    githubUrl: "https://github.com/chandrakant-chavan",
+    demoUrl: "https://chandrakantchavan-portfolio.vercel.app/",
+    githubUrl: "https://github.com/chandrakant-chavan/Chandrakant-portfolio",
     highlights: [
       "Engineered interactive UI with Framer Motion animations, 3D tilt effects, and real-time customizer",
-      "Built dedicated executive Studio Admin panel with instant localStorage & cloud config sync",
+      "Deployed on Vercel Edge Network with sub-second global loading speed and automated CI/CD",
       "Optimized performance with modern WebP images, responsive design, and accessible components",
-      "Dynamic weather FX toggle and multi-device interactive preview"
+      "Dynamic atmospheric rain FX toggle and multi-device interactive preview"
     ],
     color: "#eab308"
   },
