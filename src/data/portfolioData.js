@@ -50,6 +50,23 @@ export const projects = [
     color: "#eab308"
   },
   {
+    id: "2",
+    title: "Campus Helpdesk System",
+    description: "A fully dynamic campus helpdesk ticketing system featuring role-based access control with segregated modules for Admin, Staff, and Students, complete with database-driven CRUD workflows.",
+    type: "web",
+    technologies: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "CRUD Architecture"],
+    image: "/Projects/Campus Helpdesk System.webp",
+    demoUrl: "https://github.com/chandrakant-chavan",
+    githubUrl: "https://github.com/chandrakant-chavan",
+    highlights: [
+      "Dynamic role-based access for separate Admin, Staff, and Student modules",
+      "Implemented CRUD operations and database-driven workflows using PHP and MySQL",
+      "Created a responsive, deployment-ready user interface",
+      "Optimized query performance and role authentication"
+    ],
+    color: "#eab308"
+  },
+  {
     id: "4",
     title: "CrazyBoy Creative AI Prompts – AI Powered Prompt Generation Platform",
     description: "An AI-powered platform helping creators, designers, brands, educators, and students discover and create structured AI prompts with OpenAI image-to-prompt generation.",
@@ -82,23 +99,6 @@ export const projects = [
       "Mobile-first responsive interface with intuitive workout logs"
     ],
     color: "#f97316"
-  },
-  {
-    id: "2",
-    title: "Campus Helpdesk System",
-    description: "A fully dynamic campus helpdesk ticketing system featuring role-based access control with segregated modules for Admin, Staff, and Students, complete with database-driven CRUD workflows.",
-    type: "web",
-    technologies: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "CRUD Architecture"],
-    image: "/Projects/Campus Helpdesk System.webp",
-    demoUrl: "https://github.com/chandrakant-chavan",
-    githubUrl: "https://github.com/chandrakant-chavan",
-    highlights: [
-      "Dynamic role-based access for separate Admin, Staff, and Student modules",
-      "Implemented CRUD operations and database-driven workflows using PHP and MySQL",
-      "Created a responsive, deployment-ready user interface",
-      "Optimized query performance and role authentication"
-    ],
-    color: "#eab308"
   },
   {
     id: "5",
