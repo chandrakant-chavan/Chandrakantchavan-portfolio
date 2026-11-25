@@ -22,8 +22,8 @@ export const projects = [
     type: "fullstack",
     technologies: ["PyTorch", "YOLOv11", "ONNX", "FastAPI", "React.js", "OpenCV", "SAHI", "WebGPU"],
     image: "/Projects/NeuralEye 3D Intelligence — Real-Time Edge AI & Computer Vision Platform.webp",
-    demoUrl: "https://github.com/chandrakant-chavan",
-    githubUrl: "https://github.com/chandrakant-chavan",
+    demoUrl: "https://neuraleye.vercel.app/",
+    githubUrl: "https://github.com/chandrakant-chavan/NeuralEye-3D-Vision",
     highlights: [
       "Engineered computer vision pipelines using SAHI, OpenCV & coordinate transforms (35+ FPS, sub-30ms latency)",
       "Dual-engine inference combining client-side WebGPU/WASM with Python FastAPI backend",
