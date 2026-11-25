@@ -126,11 +126,15 @@ export default function ContactSection() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
+  const [errorMessage, setErrorMessage] = useState("");
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage("");
+
     try {
-      let res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -146,17 +150,18 @@ export default function ContactSection() {
         })
       });
 
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && (data.success === "true" || data.success === true)) {
         setIsSubmitted(true);
         setFormData({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setIsSubmitted(false), 5000);
+        setTimeout(() => setIsSubmitted(false), 6000);
       } else {
-        alert(`Thank you! Alternatively, email directly at ${email}.`);
+        const errorText = data.message || "Failed to deliver message. Please activate your form or email directly.";
+        setErrorMessage(errorText);
       }
     } catch {
-      setIsSubmitted(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setIsSubmitted(false), 5000);
+      setErrorMessage(`Network error. Please email directly at ${email}.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -392,6 +397,12 @@ export default function ContactSection() {
                   className="w-full px-4 py-3 bg-gray-50 border border-gray-200/80 rounded-xl focus:bg-white shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all resize-none text-sm"
                 />
               </div>
+
+              {errorMessage && (
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-sans leading-relaxed">
+                  {errorMessage}
+                </div>
+              )}
 
               <button
                 type="submit"
