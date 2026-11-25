@@ -8,8 +8,18 @@ export default defineConfig({
     host: true,
   },
   build: {
+    target: 'esnext',
     sourcemap: false,
-    minify: 'esbuild'
+    minify: 'esbuild',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-framer': ['framer-motion'],
+          'vendor-icons': ['lucide-react', 'react-icons']
+        }
+      }
+    }
   }
 });
 

@@ -63,7 +63,8 @@ export default function RainEffect() {
 
     const initRain = () => {
       const drops = [];
-      const count = Math.min(130, Math.floor(((width * height) / 16000) * mult));
+      const maxDrops = width < 640 ? 35 : 120;
+      const count = Math.min(maxDrops, Math.floor(((width * height) / (width < 640 ? 22000 : 16000)) * mult));
       for (let i = 0; i < count; i++) {
         const rand = Math.random();
         const layer = rand < 0.45 ? 0 : rand < 0.8 ? 1 : 2;

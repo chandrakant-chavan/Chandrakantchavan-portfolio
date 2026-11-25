@@ -1,6 +1,12 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AboutSection from './components/AboutSection';
+import ProjectShowcase from './components/ProjectShowcase';
+import SkillsVisualization from './components/SkillsVisualization';
+import CertificationsSection from './components/CertificationsSection';
+import ServicesSection from './components/ServicesSection';
+import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import RainEffect from './components/RainEffect';
@@ -14,15 +20,7 @@ import {
   Mail
 } from 'lucide-react';
 
-import ContactSection from './components/ContactSection';
-
-// Lazy loaded components with smooth fallbacks
-const AboutSection = lazy(() => import('./components/AboutSection'));
-const ProjectShowcase = lazy(() => import('./components/ProjectShowcase'));
-const SkillsVisualization = lazy(() => import('./components/SkillsVisualization'));
-const CertificationsSection = lazy(() => import('./components/CertificationsSection'));
-const ServicesSection = lazy(() => import('./components/ServicesSection'));
-
+// Secondary background enhancements (Loaded with idle delay)
 const MouseFollower = lazy(() => import('./components/MouseFollower'));
 const ScrollProgress = lazy(() => import('./components/ScrollProgress'));
 const InteractiveBackground = lazy(() => import('./components/InteractiveBackground'));
@@ -31,18 +29,7 @@ const ResumeChatbot = lazy(() => import('./components/ResumeChatbot'));
 function SectionWrapper({ children, id, className = "" }) {
   return (
     <section id={id} className={`relative ${className}`}>
-      <Suspense
-        fallback={
-          <div className="min-h-[25vh] flex items-center justify-center">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-8 h-8 border-3 border-amber-500 border-t-transparent rounded-full animate-spin" />
-              <span className="text-gray-500 text-xs font-mono">Loading section...</span>
-            </div>
-          </div>
-        }
-      >
-        {children}
-      </Suspense>
+      {children}
     </section>
   );
 }

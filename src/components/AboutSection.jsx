@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   User,
@@ -12,8 +12,7 @@ import {
   Languages
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-
-const Timeline3D = lazy(() => import('./Timeline3D'));
+import Timeline3D from './Timeline3D';
 
 const experiences = [
   {
@@ -314,9 +313,7 @@ export default function AboutSection() {
       </div>
 
       {/* 3D Timeline Section */}
-      <Suspense fallback={<div className="h-40 flex items-center justify-center text-gray-400">Loading Journey...</div>}>
-        <Timeline3D />
-      </Suspense>
+      <Timeline3D />
     </div>
   );
 }
