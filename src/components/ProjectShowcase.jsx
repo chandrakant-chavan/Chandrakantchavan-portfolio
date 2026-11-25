@@ -9,6 +9,7 @@ import {
   Globe,
   Smartphone,
   Layers,
+  Brain,
   ExternalLink,
   Eye,
   X
@@ -23,11 +24,18 @@ const GithubIcon = ({ size = 16, className = "" }) => (
 const typeIcons = {
   web: Globe,
   mobile: Smartphone,
-  fullstack: Layers
+  fullstack: Layers,
+  'ai/ml': Brain,
+  aiml: Brain,
+  ai: Brain
 };
 
 const getBadgeStyles = (type) => {
   switch (type) {
+    case 'ai/ml':
+    case 'aiml':
+    case 'ai':
+      return 'bg-cyan-950/80 text-cyan-300 border border-cyan-400/50 shadow-[0_4px_16px_rgba(6,182,212,0.35)] backdrop-blur-md';
     case 'fullstack':
       return 'bg-emerald-950/75 text-emerald-300 border border-emerald-400/40 shadow-[0_4px_16px_rgba(5,150,105,0.3)] backdrop-blur-md';
     case 'web':
@@ -37,6 +45,14 @@ const getBadgeStyles = (type) => {
     default:
       return 'bg-neutral-900/75 text-neutral-200 border border-white/20 shadow-[0_4px_16px_rgba(0,0,0,0.3)] backdrop-blur-md';
   }
+};
+
+const getBadgeLabel = (type) => {
+  if (!type) return '';
+  const lower = type.toLowerCase();
+  if (lower === 'ai/ml' || lower === 'aiml') return 'AI/ML';
+  if (lower === 'ai') return 'AI';
+  return type.charAt(0).toUpperCase() + type.slice(1);
 };
 
 export default function ProjectShowcase() {
@@ -113,7 +129,7 @@ export default function ProjectShowcase() {
                       {/* Category tag - Glassmorphism positioned at bottom-left */}
                       <div className={`absolute bottom-3 left-3 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold font-mono tracking-wide ${getBadgeStyles(proj.type)} transition-transform duration-300 group-hover:scale-105`}>
                         <TypeIcon size={12} className="shrink-0" />
-                        <span>{proj.type.charAt(0).toUpperCase() + proj.type.slice(1)}</span>
+                        <span>{getBadgeLabel(proj.type)}</span>
                       </div>
 
                       {/* Quick demo / github action buttons */}
@@ -291,7 +307,7 @@ export default function ProjectShowcase() {
                       const ModalTypeIcon = typeIcons[selectedProject.type] || Globe;
                       return <ModalTypeIcon size={12} className="shrink-0" />;
                     })()}
-                    <span>{selectedProject.type.charAt(0).toUpperCase() + selectedProject.type.slice(1)}</span>
+                    <span>{getBadgeLabel(selectedProject.type)}</span>
                   </span>
                 </div>
               </div>

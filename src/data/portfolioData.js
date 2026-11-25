@@ -19,7 +19,7 @@ export const projects = [
     id: "1",
     title: "NeuralEye 3D Intelligence — Real-Time Edge AI & Computer Vision Platform",
     description: "Architected a hybrid Edge AI platform integrating YOLOv11, ONNX Runtime Web, WebAssembly SIMD, WebGPU, and multi-threaded Web Workers for real-time browser-based object detection and continuous webcam inference.",
-    type: "fullstack",
+    type: "ai/ml",
     technologies: ["PyTorch", "YOLOv11", "ONNX", "FastAPI", "React.js", "OpenCV", "SAHI", "WebGPU"],
     image: "/Projects/NeuralEye 3D Intelligence — Real-Time Edge AI & Computer Vision Platform.webp",
     demoUrl: "https://neuraleye.vercel.app/",
