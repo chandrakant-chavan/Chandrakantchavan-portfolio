@@ -53,7 +53,7 @@ export const projects = [
     id: "2",
     title: "Campus Helpdesk System",
     description: "A fully dynamic campus helpdesk ticketing system featuring role-based access control with segregated modules for Admin, Staff, and Students, complete with database-driven CRUD workflows.",
-    type: "web",
+    type: "fullstack",
     technologies: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "CRUD Architecture"],
     image: "/Projects/Campus Helpdesk System.webp",
     demoUrl: "https://github.com/chandrakant-chavan",
