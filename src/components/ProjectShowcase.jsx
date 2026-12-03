@@ -85,10 +85,10 @@ export default function ProjectShowcase() {
           return (
             <motion.div
               key={proj.id}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * idx }}
+              viewport={{ once: true, margin: "120px" }}
+              transition={{ duration: 0.35, delay: Math.min(0.04 * idx, 0.16) }}
               className="h-full"
             >
               <TiltCard
@@ -100,17 +100,17 @@ export default function ProjectShowcase() {
                   {/* Image container */}
                   <div className="p-1.5 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.07] mb-4 overflow-hidden">
                     <div
-                      className="shimmer-hover-trigger relative h-44 sm:h-48 md:h-52 overflow-hidden rounded-xl cursor-pointer"
+                      className="shimmer-hover-trigger relative h-44 sm:h-48 md:h-52 overflow-hidden rounded-xl cursor-pointer bg-gray-100 dark:bg-zinc-900"
                       onClick={() => setSelectedProject(proj)}
                     >
                       <img
                         src={proj.image}
                         alt={`${proj.title} - ${proj.description.substring(0, 100)}`}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         width="400"
                         height="225"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu will-change-transform"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu"
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
@@ -256,21 +256,22 @@ export default function ProjectShowcase() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-5 md:p-6"
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-3 sm:p-5 md:p-6"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              initial={{ scale: 0.92, opacity: 0, y: 25 }}
+              initial={{ scale: 0.95, opacity: 0, y: 14 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.92, opacity: 0, y: 25 }}
-              transition={{ type: "spring", damping: 26, stiffness: 320 }}
+              exit={{ scale: 0.95, opacity: 0, y: 14 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="relative max-w-3xl lg:max-w-4xl w-full bg-neutral-900 border border-neutral-800/90 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[90vh]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 p-2.5 bg-neutral-900/85 hover:bg-neutral-800 text-white rounded-full transition-all duration-300 border border-neutral-700/80 shadow-lg group backdrop-blur-md cursor-pointer hover:scale-105 active:scale-95"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 p-2.5 bg-neutral-900/90 hover:bg-neutral-800 text-white rounded-full transition-all duration-300 border border-neutral-700/80 shadow-lg group cursor-pointer hover:scale-105 active:scale-95"
                 aria-label="Close modal"
               >
                 <X size={18} className="group-hover:rotate-90 transition-transform duration-300" />
@@ -283,7 +284,7 @@ export default function ProjectShowcase() {
                   src={selectedProject.image}
                   alt=""
                   aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-110 pointer-events-none select-none"
+                  className="absolute inset-0 w-full h-full object-cover blur-lg opacity-25 scale-105 pointer-events-none select-none"
                 />
 
                 {/* Main Crisp Image */}

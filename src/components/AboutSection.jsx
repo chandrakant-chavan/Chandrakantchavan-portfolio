@@ -126,9 +126,10 @@ export default function AboutSection() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
         {/* Left Column: My Journey & Values */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "80px" }}
+          transition={{ duration: 0.45 }}
           className="space-y-6"
         >
           {/* Card: My Journey */}
@@ -184,9 +185,10 @@ export default function AboutSection() {
               return (
                 <motion.div
                   key={val.title}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 * idx }}
+                  viewport={{ once: true, margin: "60px" }}
+                  transition={{ duration: 0.35, delay: Math.min(0.06 * idx, 0.18) }}
                   whileHover={{ y: -3, scale: 1.01 }}
                   className="flex items-start gap-4 p-4 sm:p-5 bg-white dark:bg-[#111420] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                 >
@@ -209,9 +211,10 @@ export default function AboutSection() {
 
         {/* Right Column: Work Experience Highlight */}
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "80px" }}
+          transition={{ duration: 0.45 }}
           className="space-y-6"
         >
           <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300">

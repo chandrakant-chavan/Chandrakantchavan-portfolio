@@ -102,10 +102,10 @@ export default function ServicesSection() {
           return (
             <motion.div
               key={svc.id || idx}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * idx }}
+              viewport={{ once: true, margin: "100px" }}
+              transition={{ duration: 0.35, delay: Math.min(0.04 * idx, 0.16) }}
               className="h-full"
             >
               <TiltCard

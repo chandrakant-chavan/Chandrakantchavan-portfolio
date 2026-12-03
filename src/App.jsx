@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -11,6 +12,7 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import RainEffect from './components/RainEffect';
 import useIsMobile from './hooks/useIsMobile';
+import { projects as initialProjects, certifications as initialCertifications } from './data/portfolioData';
 import {
   User,
   Briefcase,
@@ -84,6 +86,32 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  // Silently preload & decode HD project and certificate images once the browser is idle after Hero renders
+  useEffect(() => {
+    const preloadAssets = () => {
+      const urls = [
+        ...initialProjects.map((p) => p.image),
+        ...initialCertifications.map((c) => c.image)
+      ].filter(Boolean);
+
+      urls.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadAssets, { timeout: 600 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(preloadAssets, 200);
+    return () => clearTimeout(timer);
+  }, []);
+
   const scrollTo = (id) => {
     setActiveSection(id);
     const elem = document.getElementById(id);
@@ -95,6 +123,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <main className="min-h-screen bg-gray-50 dark:bg-[#07080d] text-gray-900 dark:text-zinc-100 overflow-x-hidden max-w-[100vw] relative transition-colors duration-300" style={{ overflowX: "clip" }}>
         {/* Desktop Visual Effects */}
       {!isMobile && (
@@ -223,5 +252,6 @@ export default function App() {
       {/* Mobile Back To Top Button */}
       <BackToTop />
     </main>
+    </MotionConfig>
   );
 }

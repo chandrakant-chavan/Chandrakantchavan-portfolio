@@ -258,7 +258,7 @@ export default function RainEffect() {
             animate={{ x: "105vw" }}
             transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-[#111420]/85 backdrop-blur-md border border-amber-300/40 dark:border-amber-500/30 text-amber-700/80 dark:text-amber-300 font-mono text-[11px] font-semibold shadow-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 dark:bg-[#111420]/92 border border-amber-300/40 dark:border-amber-500/30 text-amber-700/80 dark:text-amber-300 font-mono text-[11px] font-semibold shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>&lt;developer /&gt;</span>
             </div>
@@ -271,7 +271,7 @@ export default function RainEffect() {
             animate={{ x: "-20vw" }}
             transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-[#111420]/85 backdrop-blur-md border border-yellow-300/40 dark:border-yellow-500/30 text-yellow-700/80 dark:text-yellow-300 font-mono text-[11px] font-semibold shadow-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 dark:bg-[#111420]/92 border border-yellow-300/40 dark:border-yellow-500/30 text-yellow-700/80 dark:text-yellow-300 font-mono text-[11px] font-semibold shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
               <span>{`{ AI / ML }`}</span>
             </div>
@@ -284,7 +284,7 @@ export default function RainEffect() {
             animate={{ x: "105vw" }}
             transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 10 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/85 backdrop-blur-md border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300 font-mono text-[10px] font-medium shadow-xs">
               <span>() =&gt; deploy()</span>
             </div>
           </motion.div>
@@ -296,7 +296,7 @@ export default function RainEffect() {
             animate={{ x: "-20vw" }}
             transition={{ duration: 95, repeat: Infinity, ease: "linear", delay: 8 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/85 backdrop-blur-md border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300 font-mono text-[10px] font-medium shadow-xs">
               <span className="text-cyan-500">⚛</span>
               <span>React 19</span>
             </div>

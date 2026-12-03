@@ -222,15 +222,14 @@ function SkillCard({ skill, idx, isDarkMode }) {
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.35, delay: 0.015 * idx }}
+      exit={{ opacity: 0, scale: 0.94 }}
+      transition={{ duration: 0.25, delay: Math.min(0.01 * idx, 0.14) }}
       whileHover={{ y: -6, scale: 1.025 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative rounded-[26px] p-4 sm:p-5 transition-all duration-300 flex flex-col items-center justify-between min-h-[160px] sm:min-h-[175px] cursor-pointer overflow-hidden will-change-transform"
+      className="group relative rounded-[26px] p-4 sm:p-5 transition-all duration-300 flex flex-col items-center justify-between min-h-[160px] sm:min-h-[175px] cursor-pointer overflow-hidden"
       style={{
         backgroundColor: cardBg,
         border: cardBorder,
@@ -372,13 +371,13 @@ export default function SkillsVisualization() {
       </motion.div>
 
       {/* Skills Grid */}
-      <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4 md:gap-5">
-        <AnimatePresence>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4 md:gap-5">
+        <AnimatePresence mode="popLayout">
           {filteredSkills.map((skill, idx) => (
             <SkillCard key={skill.name} skill={skill} idx={idx} isDarkMode={isDarkMode} />
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </div>
   );
 }
