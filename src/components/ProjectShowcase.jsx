@@ -338,8 +338,8 @@ export default function ProjectShowcase() {
                     </button>
                   </div>
 
-                  {/* Framed Browser Showcase Window */}
-                  <div className="relative z-10 w-full max-w-2xl rounded-2xl overflow-hidden bg-[#121622] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+                  {/* Framed Browser Showcase Window (hugs image aspect ratio so 100% of screenshot is visible) */}
+                  <div className="relative z-10 w-fit max-w-full sm:max-w-2xl mx-auto rounded-2xl overflow-hidden bg-[#121622] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
                     {/* Sleek Browser Chrome Bar */}
                     <div className="h-7 px-3 bg-white/[0.06] border-b border-white/10 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -353,12 +353,12 @@ export default function ProjectShowcase() {
                       <div className="w-8 shrink-0" />
                     </div>
 
-                    {/* Crisp 16:9 HD Screenshot */}
-                    <div className="relative w-full aspect-[16/9] max-h-56 sm:max-h-64 md:max-h-72 bg-neutral-950 overflow-hidden">
+                    {/* Full Uncropped HD Screenshot */}
+                    <div className="relative bg-neutral-950 overflow-hidden flex items-center justify-center">
                       <img
                         src={selectedProject.image}
                         alt={selectedProject.title}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                        className="block w-auto max-w-full max-h-[34vh] sm:max-h-[40vh] object-contain transition-transform duration-500 hover:scale-[1.015]"
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
