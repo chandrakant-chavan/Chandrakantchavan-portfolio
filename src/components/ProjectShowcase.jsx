@@ -12,7 +12,9 @@ import {
   Brain,
   ExternalLink,
   Eye,
-  X
+  X,
+  CheckCircle2,
+  Sparkles
 } from 'lucide-react';
 
 const GithubIcon = ({ size = 16, className = "" }) => (
@@ -305,25 +307,25 @@ export default function ProjectShowcase() {
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.95, opacity: 0, y: 14 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="relative max-w-3xl lg:max-w-4xl w-full bg-white dark:bg-[#0e111b] border border-gray-200/80 dark:border-white/10 rounded-3xl overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col max-h-[92vh] sm:max-h-[90vh]"
+                className="relative max-w-5xl w-full bg-white dark:bg-[#0e111b] border border-gray-200/80 dark:border-white/10 rounded-3xl overflow-y-auto lg:overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col lg:flex-row max-h-[92vh]"
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Studio Hero Showcase Stage with Atmospheric Background */}
-                <div className={`relative w-full bg-gradient-to-br ${stageTheme.bg} px-4 pt-4 pb-5 sm:px-8 sm:pt-5 sm:pb-6 flex flex-col items-center justify-center overflow-hidden flex-shrink-0 border-b border-gray-200/80 dark:border-white/10`}>
+                {/* Left Column: Studio Hero Showcase Stage */}
+                <div className={`relative w-full lg:w-[52%] bg-gradient-to-br ${stageTheme.bg} p-4 sm:p-6 lg:p-7 flex flex-col items-center justify-between overflow-hidden flex-shrink-0 border-b lg:border-b-0 lg:border-r border-gray-200/80 dark:border-white/10`}>
                   {/* Subtle tech grid & radial glow backdrop */}
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 opacity-25 pointer-events-none"
                     style={{
-                      backgroundImage: 'radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)',
+                      backgroundImage: 'radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)',
                       backgroundSize: '20px 20px'
                     }}
                   />
-                  <div aria-hidden="true" className={`absolute -top-16 -left-16 w-64 h-64 rounded-full ${stageTheme.glow} blur-3xl pointer-events-none`} />
-                  <div aria-hidden="true" className={`absolute -bottom-16 -right-16 w-64 h-64 rounded-full ${stageTheme.glowSecondary} blur-3xl pointer-events-none`} />
+                  <div aria-hidden="true" className={`absolute -top-16 -left-16 w-72 h-72 rounded-full ${stageTheme.glow} blur-3xl pointer-events-none`} />
+                  <div aria-hidden="true" className={`absolute -bottom-16 -right-16 w-72 h-72 rounded-full ${stageTheme.glowSecondary} blur-3xl pointer-events-none`} />
 
-                  {/* Top Stage Bar: Category Badge & Close Button */}
-                  <div className="relative z-20 w-full flex items-center justify-between mb-3 sm:mb-4">
+                  {/* Top Stage Bar: Category Badge & Mobile Close Button */}
+                  <div className="relative z-20 w-full flex items-center justify-between mb-4">
                     <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold font-mono ${getBadgeStyles(selectedProject.type)}`}>
                       <ModalTypeIcon size={12} className="shrink-0" />
                       <span>{getBadgeLabel(selectedProject.type)}</span>
@@ -331,7 +333,7 @@ export default function ProjectShowcase() {
 
                     <button
                       onClick={() => setSelectedProject(null)}
-                      className="p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all duration-200 border border-white/15 shadow-lg group cursor-pointer hover:scale-105 active:scale-95"
+                      className="lg:hidden p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all duration-200 border border-white/15 shadow-lg group cursor-pointer hover:scale-105 active:scale-95"
                       aria-label="Close modal"
                     >
                       <X size={17} className="group-hover:rotate-90 transition-transform duration-300" />
@@ -339,7 +341,7 @@ export default function ProjectShowcase() {
                   </div>
 
                   {/* Framed Browser Showcase Window (hugs image aspect ratio so 100% of screenshot is visible) */}
-                  <div className="relative z-10 w-fit max-w-full sm:max-w-2xl mx-auto rounded-2xl overflow-hidden bg-[#121622] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+                  <div className="relative z-10 w-fit max-w-full mx-auto my-auto rounded-2xl overflow-hidden bg-[#121622] border border-white/15 shadow-[0_24px_55px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
                     {/* Sleek Browser Chrome Bar */}
                     <div className="h-7 px-3 bg-white/[0.06] border-b border-white/10 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -347,10 +349,10 @@ export default function ProjectShowcase() {
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/85" />
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-mono text-white/65 truncate px-2.5 py-0.5 rounded-md bg-black/25 border border-white/[0.06] max-w-[70%]">
+                      <span className="text-[10px] sm:text-[11px] font-mono text-white/70 truncate px-2.5 py-0.5 rounded-md bg-black/30 border border-white/[0.06] max-w-[75%]">
                         {cleanHost}
                       </span>
-                      <div className="w-8 shrink-0" />
+                      <div className="w-6 shrink-0" />
                     </div>
 
                     {/* Full Uncropped HD Screenshot */}
@@ -358,7 +360,7 @@ export default function ProjectShowcase() {
                       <img
                         src={selectedProject.image}
                         alt={selectedProject.title}
-                        className="block w-auto max-w-full max-h-[34vh] sm:max-h-[40vh] object-contain transition-transform duration-500 hover:scale-[1.015]"
+                        className="block w-auto max-w-full max-h-[30vh] sm:max-h-[36vh] lg:max-h-[52vh] object-contain transition-transform duration-500 hover:scale-[1.015]"
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
@@ -366,101 +368,127 @@ export default function ProjectShowcase() {
                       />
                     </div>
                   </div>
+
+                  {/* Subtle Stage Footer Meta */}
+                  <div className="relative z-10 w-full flex items-center justify-center gap-2 mt-4 text-[11px] font-mono text-white/60">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>HD Production Preview</span>
+                  </div>
                 </div>
 
-                {/* Modal Details (Scrollable Body) */}
-                <div className="flex-1 overflow-y-auto p-5 sm:p-6 md:p-7 space-y-4 sm:space-y-5 text-gray-900 dark:text-white min-h-0">
-                  {/* Title */}
-                  <div>
-                    <h3 className="font-display text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent leading-snug tracking-tight">
-                      {selectedProject.title}
-                    </h3>
+                {/* Right Column: Attractive Structured Project Details */}
+                <div className="relative w-full lg:w-[48%] flex flex-col min-h-0 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-[#131726] dark:via-[#0e111b] dark:to-[#0e111b]">
+                  {/* Top Bar (Desktop Close & Eyebrow) */}
+                  <div className="hidden lg:flex items-center justify-between px-6 pt-5 pb-2 flex-shrink-0">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 bg-amber-100/70 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 px-3 py-1 rounded-full">
+                      <Sparkles size={12} />
+                      Project Overview
+                    </span>
+                    <button
+                      onClick={() => setSelectedProject(null)}
+                      className="p-2 bg-gray-100 dark:bg-white/[0.07] hover:bg-gray-200 dark:hover:bg-white/15 text-gray-600 dark:text-zinc-300 rounded-full transition-all duration-200 border border-gray-200/80 dark:border-white/10 shadow-xs group cursor-pointer hover:scale-105 active:scale-95"
+                      aria-label="Close modal"
+                    >
+                      <X size={17} className="group-hover:rotate-90 transition-transform duration-300" />
+                    </button>
                   </div>
 
-                  {/* Description */}
-                  <p className="font-sans text-xs sm:text-sm md:text-[15px] text-gray-600 dark:text-zinc-300 leading-relaxed font-normal">
-                    {selectedProject.description}
-                  </p>
+                  {/* Scrollable Details Body */}
+                  <div className="flex-1 lg:overflow-y-auto px-5 py-5 sm:px-6 sm:py-5 lg:pt-3 space-y-4 sm:space-y-5 text-gray-900 dark:text-white min-h-0">
+                    {/* Title */}
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent leading-snug tracking-tight">
+                        {selectedProject.title}
+                      </h3>
+                    </div>
 
-                  {/* Technologies Used */}
-                  <div>
-                    <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
-                      Technologies Used
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                      {selectedProject.technologies.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono px-2.5 sm:px-3 py-1 bg-amber-50/80 dark:bg-white/[0.05] text-amber-800 dark:text-amber-300 text-[11px] sm:text-xs font-semibold rounded-lg border border-amber-200/70 dark:border-white/10 shadow-2xs hover:border-amber-400 dark:hover:border-amber-400/50 transition-colors"
-                        >
-                          {t}
-                        </span>
-                      ))}
+                    {/* Styled Overview Box */}
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50/90 dark:bg-white/[0.03] border border-gray-200/70 dark:border-white/[0.08]">
+                      <p className="font-sans text-xs sm:text-sm text-gray-700 dark:text-zinc-300 leading-relaxed font-normal">
+                        {selectedProject.description}
+                      </p>
+                    </div>
+
+                    {/* Technologies Used */}
+                    <div>
+                      <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+                        Technologies Used
+                      </h4>
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                        {selectedProject.technologies.map((t) => (
+                          <span
+                            key={t}
+                            className="font-mono px-2.5 sm:px-3 py-1 bg-amber-50/90 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 text-[11px] sm:text-xs font-semibold rounded-lg border border-amber-200/80 dark:border-amber-500/25 shadow-2xs hover:border-amber-400 dark:hover:border-amber-400/50 transition-colors"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Key Highlights */}
+                    <div>
+                      <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+                        Key Highlights
+                      </h4>
+                      <ul className="space-y-2">
+                        {selectedProject.highlights.map((h, hIdx) => (
+                          <li
+                            key={hIdx}
+                            className="flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.07] shadow-2xs font-sans text-xs sm:text-[13px] text-gray-700 dark:text-zinc-300 leading-relaxed"
+                          >
+                            <CheckCircle2 size={15} className="text-amber-500 mt-0.5 shrink-0" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
-                  {/* Key Highlights (Clean 2-Column Cards so highlights are immediately visible) */}
-                  <div>
-                    <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
-                      Key Highlights
-                    </h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-                      {selectedProject.highlights.map((h, hIdx) => (
-                        <li
-                          key={hIdx}
-                          className="flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl bg-gray-50/90 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.07] font-sans text-xs sm:text-[13px] text-gray-700 dark:text-zinc-300 leading-relaxed"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {/* Bottom Action Footer (Live Demo & Code) */}
+                  <div className="sticky bottom-0 lg:static flex-shrink-0 p-4 sm:p-5 bg-white/95 dark:bg-[#0a0c14]/95 backdrop-blur-md border-t border-gray-100 dark:border-white/[0.08] flex gap-3 sm:gap-4 z-20">
+                    {selectedProject.demoUrl && selectedProject.demoUrl !== "#" ? (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white dark:text-neutral-950 font-bold rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm text-center cursor-pointer"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink size={16} />
+                      </a>
+                    ) : (
+                      <button
+                        disabled
+                        className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-200/70 dark:bg-neutral-800/50 text-gray-500 dark:text-neutral-500 font-semibold rounded-xl border border-gray-200 dark:border-neutral-800 text-xs sm:text-sm text-center cursor-not-allowed"
+                      >
+                        <span>Live Demo (Coming Soon)</span>
+                        <ExternalLink size={16} />
+                      </button>
+                    )}
+
+                    {selectedProject.githubUrl && selectedProject.githubUrl !== "#" ? (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-white dark:bg-white/[0.07] hover:bg-gray-100 dark:hover:bg-white/[0.12] text-gray-900 dark:text-white font-bold rounded-xl border border-gray-200 dark:border-white/15 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm text-center cursor-pointer shadow-sm"
+                      >
+                        <span>Code</span>
+                        <GithubIcon size={16} />
+                      </a>
+                    ) : (
+                      <button
+                        disabled
+                        className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-200/70 dark:bg-neutral-800/50 text-gray-500 dark:text-neutral-500 font-semibold rounded-xl border border-gray-200 dark:border-neutral-800 text-xs sm:text-sm text-center cursor-not-allowed"
+                      >
+                        <span>Code (Private)</span>
+                        <GithubIcon size={16} />
+                      </button>
+                    )}
                   </div>
-                </div>
-
-                {/* Bottom Action Footer (Live Demo & Code) */}
-                <div className="flex-shrink-0 p-4 sm:p-5 bg-gray-50/95 dark:bg-[#0a0c14]/95 border-t border-gray-100 dark:border-white/[0.08] flex gap-3 sm:gap-4 z-20">
-                  {selectedProject.demoUrl && selectedProject.demoUrl !== "#" ? (
-                    <a
-                      href={selectedProject.demoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white dark:text-neutral-950 font-bold rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink size={16} />
-                    </a>
-                  ) : (
-                    <button
-                      disabled
-                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-200/70 dark:bg-neutral-800/50 text-gray-500 dark:text-neutral-500 font-semibold rounded-xl border border-gray-200 dark:border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
-                    >
-                      <span>Live Demo (Coming Soon)</span>
-                      <ExternalLink size={16} />
-                    </button>
-                  )}
-
-                  {selectedProject.githubUrl && selectedProject.githubUrl !== "#" ? (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-white dark:bg-white/[0.07] hover:bg-gray-100 dark:hover:bg-white/[0.12] text-gray-900 dark:text-white font-bold rounded-xl border border-gray-200 dark:border-white/15 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer shadow-sm"
-                    >
-                      <span>Code</span>
-                      <GithubIcon size={16} />
-                    </a>
-                  ) : (
-                    <button
-                      disabled
-                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-200/70 dark:bg-neutral-800/50 text-gray-500 dark:text-neutral-500 font-semibold rounded-xl border border-gray-200 dark:border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
-                    >
-                      <span>Code (Private)</span>
-                      <GithubIcon size={16} />
-                    </button>
-                  )}
                 </div>
               </motion.div>
             </motion.div>
