@@ -55,6 +55,31 @@ const getBadgeLabel = (type) => {
   return type.charAt(0).toUpperCase() + type.slice(1);
 };
 
+const getModalStageTheme = (type) => {
+  switch (type) {
+    case 'ai/ml':
+    case 'aiml':
+    case 'ai':
+      return {
+        bg: 'from-[#050b16] via-[#091c2c] to-[#060d18]',
+        glow: 'bg-cyan-500/25',
+        glowSecondary: 'bg-blue-500/20'
+      };
+    case 'fullstack':
+      return {
+        bg: 'from-[#04120e] via-[#07261e] to-[#050f0d]',
+        glow: 'bg-emerald-500/25',
+        glowSecondary: 'bg-teal-500/20'
+      };
+    default:
+      return {
+        bg: 'from-[#140e05] via-[#241807] to-[#0e0b07]',
+        glow: 'bg-amber-500/25',
+        glowSecondary: 'bg-yellow-500/20'
+      };
+  }
+};
+
 export default function ProjectShowcase() {
   const isMobile = useIsMobile();
   const portfolio = usePortfolio();
@@ -251,162 +276,196 @@ export default function ProjectShowcase() {
 
       {/* Detail Modal */}
       <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-3 sm:p-5 md:p-6"
-            onClick={() => setSelectedProject(null)}
-          >
+        {selectedProject && (() => {
+          const stageTheme = getModalStageTheme(selectedProject.type);
+          const ModalTypeIcon = typeIcons[selectedProject.type] || Globe;
+          const cleanHost = selectedProject.demoUrl && selectedProject.demoUrl !== "#"
+            ? selectedProject.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+            : selectedProject.title;
+
+          return (
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 14 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 14 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="relative max-w-3xl lg:max-w-4xl w-full bg-neutral-900 border border-neutral-800/90 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[90vh]"
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 dark:bg-black/82 backdrop-blur-sm p-3 sm:p-5 md:p-6"
+              onClick={() => setSelectedProject(null)}
             >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 p-2.5 bg-neutral-900/90 hover:bg-neutral-800 text-white rounded-full transition-all duration-300 border border-neutral-700/80 shadow-lg group cursor-pointer hover:scale-105 active:scale-95"
-                aria-label="Close modal"
+              {/* Soft ambient glow behind modal */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
               >
-                <X size={18} className="group-hover:rotate-90 transition-transform duration-300" />
-              </button>
-
-              {/* Horizontal Top Image Banner */}
-              <div className="relative w-full h-52 sm:h-68 md:h-80 bg-neutral-950 flex items-center justify-center overflow-hidden flex-shrink-0 border-b border-neutral-800">
-                {/* Ambient Blurred Background for perfect aspect ratios */}
-                <img
-                  src={selectedProject.image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover blur-lg opacity-25 scale-105 pointer-events-none select-none"
-                />
-
-                {/* Main Crisp Image */}
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="relative z-10 max-w-full max-h-full object-contain p-2 sm:p-4 transition-transform duration-500 hover:scale-[1.02]"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
-                  }}
-                />
-
-                {/* Subtle bottom gradient to blend into dark modal body */}
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent z-10 pointer-events-none" />
-
-                {/* Category Badge on Image */}
-                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20">
-                  <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold font-mono ${getBadgeStyles(selectedProject.type)}`}>
-                    {(() => {
-                      const ModalTypeIcon = typeIcons[selectedProject.type] || Globe;
-                      return <ModalTypeIcon size={12} className="shrink-0" />;
-                    })()}
-                    <span>{getBadgeLabel(selectedProject.type)}</span>
-                  </span>
-                </div>
+                <div className="w-[520px] h-[520px] rounded-full bg-amber-500/15 blur-[120px]" />
               </div>
 
-              {/* Modal Details (Scrollable Body) */}
-              <div className="flex-1 overflow-y-auto p-5 sm:p-7 md:p-8 space-y-5 sm:space-y-6 text-white scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent min-h-0">
-                {/* Title & Category info */}
-                <div>
-                  <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent leading-snug tracking-tight">
-                    {selectedProject.title}
-                  </h3>
-                </div>
+              <motion.div
+                initial={{ scale: 0.95, opacity: 0, y: 14 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.95, opacity: 0, y: 14 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="relative max-w-3xl lg:max-w-4xl w-full bg-white dark:bg-[#0e111b] border border-gray-200/80 dark:border-white/10 rounded-3xl overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col max-h-[92vh] sm:max-h-[90vh]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Studio Hero Showcase Stage with Atmospheric Background */}
+                <div className={`relative w-full bg-gradient-to-br ${stageTheme.bg} px-4 pt-4 pb-5 sm:px-8 sm:pt-5 sm:pb-6 flex flex-col items-center justify-center overflow-hidden flex-shrink-0 border-b border-gray-200/80 dark:border-white/10`}>
+                  {/* Subtle tech grid & radial glow backdrop */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-25 pointer-events-none"
+                    style={{
+                      backgroundImage: 'radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)',
+                      backgroundSize: '20px 20px'
+                    }}
+                  />
+                  <div aria-hidden="true" className={`absolute -top-16 -left-16 w-64 h-64 rounded-full ${stageTheme.glow} blur-3xl pointer-events-none`} />
+                  <div aria-hidden="true" className={`absolute -bottom-16 -right-16 w-64 h-64 rounded-full ${stageTheme.glowSecondary} blur-3xl pointer-events-none`} />
 
-                {/* Description */}
-                <p className="font-sans text-xs sm:text-sm md:text-base text-neutral-300 leading-relaxed font-normal">
-                  {selectedProject.description}
-                </p>
+                  {/* Top Stage Bar: Category Badge & Close Button */}
+                  <div className="relative z-20 w-full flex items-center justify-between mb-3 sm:mb-4">
+                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold font-mono ${getBadgeStyles(selectedProject.type)}`}>
+                      <ModalTypeIcon size={12} className="shrink-0" />
+                      <span>{getBadgeLabel(selectedProject.type)}</span>
+                    </span>
 
-                {/* Technologies Used */}
-                <div>
-                  <h4 className="font-mono text-[11px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-                    Technologies Used
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {selectedProject.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="font-mono px-2.5 sm:px-3 py-1 bg-neutral-800/90 text-amber-300 text-[11px] sm:text-xs font-medium rounded-lg border border-neutral-700/80 shadow-xs hover:border-amber-400/50 transition-colors"
-                      >
-                        {t}
+                    <button
+                      onClick={() => setSelectedProject(null)}
+                      className="p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all duration-200 border border-white/15 shadow-lg group cursor-pointer hover:scale-105 active:scale-95"
+                      aria-label="Close modal"
+                    >
+                      <X size={17} className="group-hover:rotate-90 transition-transform duration-300" />
+                    </button>
+                  </div>
+
+                  {/* Framed Browser Showcase Window */}
+                  <div className="relative z-10 w-full max-w-2xl rounded-2xl overflow-hidden bg-[#121622] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+                    {/* Sleek Browser Chrome Bar */}
+                    <div className="h-7 px-3 bg-white/[0.06] border-b border-white/10 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/85" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/85" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-mono text-white/65 truncate px-2.5 py-0.5 rounded-md bg-black/25 border border-white/[0.06] max-w-[70%]">
+                        {cleanHost}
                       </span>
-                    ))}
+                      <div className="w-8 shrink-0" />
+                    </div>
+
+                    {/* Crisp 16:9 HD Screenshot */}
+                    <div className="relative w-full aspect-[16/9] max-h-56 sm:max-h-64 md:max-h-72 bg-neutral-950 overflow-hidden">
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.title}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
 
-                {/* Key Highlights */}
-                <div>
-                  <h4 className="font-mono text-[11px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-                    Key Highlights
-                  </h4>
-                  <ul className="space-y-2 sm:space-y-2.5">
-                    {selectedProject.highlights.map((h, hIdx) => (
-                      <li key={hIdx} className="flex items-start font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                        <span className="text-amber-400 font-bold mr-2.5 text-base leading-none select-none">•</span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Modal Details (Scrollable Body) */}
+                <div className="flex-1 overflow-y-auto p-5 sm:p-6 md:p-7 space-y-4 sm:space-y-5 text-gray-900 dark:text-white min-h-0">
+                  {/* Title */}
+                  <div>
+                    <h3 className="font-display text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent leading-snug tracking-tight">
+                      {selectedProject.title}
+                    </h3>
+                  </div>
+
+                  {/* Description */}
+                  <p className="font-sans text-xs sm:text-sm md:text-[15px] text-gray-600 dark:text-zinc-300 leading-relaxed font-normal">
+                    {selectedProject.description}
+                  </p>
+
+                  {/* Technologies Used */}
+                  <div>
+                    <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+                      Technologies Used
+                    </h4>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {selectedProject.technologies.map((t) => (
+                        <span
+                          key={t}
+                          className="font-mono px-2.5 sm:px-3 py-1 bg-amber-50/80 dark:bg-white/[0.05] text-amber-800 dark:text-amber-300 text-[11px] sm:text-xs font-semibold rounded-lg border border-amber-200/70 dark:border-white/10 shadow-2xs hover:border-amber-400 dark:hover:border-amber-400/50 transition-colors"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Key Highlights (Clean 2-Column Cards so highlights are immediately visible) */}
+                  <div>
+                    <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+                      Key Highlights
+                    </h4>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                      {selectedProject.highlights.map((h, hIdx) => (
+                        <li
+                          key={hIdx}
+                          className="flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl bg-gray-50/90 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.07] font-sans text-xs sm:text-[13px] text-gray-700 dark:text-zinc-300 leading-relaxed"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
 
-              {/* Bottom Action Footer (Live Demo & Code) */}
-              <div className="flex-shrink-0 p-4 sm:p-5 bg-neutral-900/95 border-t border-neutral-800/90 flex gap-3 sm:gap-4 z-20 backdrop-blur-md">
-                {selectedProject.demoUrl && selectedProject.demoUrl !== "#" ? (
-                  <a
-                    href={selectedProject.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-neutral-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 hover:shadow-amber-500/35 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink size={16} />
-                  </a>
-                ) : (
-                  <button
-                    disabled
-                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800/50 text-neutral-500 font-semibold rounded-xl border border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
-                  >
-                    <span>Live Demo (Coming Soon)</span>
-                    <ExternalLink size={16} />
-                  </button>
-                )}
+                {/* Bottom Action Footer (Live Demo & Code) */}
+                <div className="flex-shrink-0 p-4 sm:p-5 bg-gray-50/95 dark:bg-[#0a0c14]/95 border-t border-gray-100 dark:border-white/[0.08] flex gap-3 sm:gap-4 z-20">
+                  {selectedProject.demoUrl && selectedProject.demoUrl !== "#" ? (
+                    <a
+                      href={selectedProject.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white dark:text-neutral-950 font-bold rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink size={16} />
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-200/70 dark:bg-neutral-800/50 text-gray-500 dark:text-neutral-500 font-semibold rounded-xl border border-gray-200 dark:border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
+                    >
+                      <span>Live Demo (Coming Soon)</span>
+                      <ExternalLink size={16} />
+                    </button>
+                  )}
 
-                {selectedProject.githubUrl && selectedProject.githubUrl !== "#" ? (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl border border-neutral-700 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer shadow-sm hover:border-neutral-600"
-                  >
-                    <span>Code</span>
-                    <GithubIcon size={16} />
-                  </a>
-                ) : (
-                  <button
-                    disabled
-                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-neutral-800/50 text-neutral-500 font-semibold rounded-xl border border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
-                  >
-                    <span>Code (Private)</span>
-                    <GithubIcon size={16} />
-                  </button>
-                )}
-              </div>
+                  {selectedProject.githubUrl && selectedProject.githubUrl !== "#" ? (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-white dark:bg-white/[0.07] hover:bg-gray-100 dark:hover:bg-white/[0.12] text-gray-900 dark:text-white font-bold rounded-xl border border-gray-200 dark:border-white/15 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm md:text-base text-center cursor-pointer shadow-sm"
+                    >
+                      <span>Code</span>
+                      <GithubIcon size={16} />
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-200/70 dark:bg-neutral-800/50 text-gray-500 dark:text-neutral-500 font-semibold rounded-xl border border-gray-200 dark:border-neutral-800 text-xs sm:text-sm md:text-base text-center cursor-not-allowed"
+                    >
+                      <span>Code (Private)</span>
+                      <GithubIcon size={16} />
+                    </button>
+                  )}
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
+          );
+        })()}
       </AnimatePresence>
     </div>
   );

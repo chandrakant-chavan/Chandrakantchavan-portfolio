@@ -134,7 +134,7 @@ export default function CertificationsSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 dark:bg-black/82 backdrop-blur-sm p-4 sm:p-6"
             onClick={() => setSelectedCert(null)}
           >
             <motion.div
