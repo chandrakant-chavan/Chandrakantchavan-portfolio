@@ -38,10 +38,10 @@ export default function Hero() {
   };
 
   const heroContent = (
-    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-14 md:pb-16 overflow-x-hidden max-w-[100vw] bg-gradient-to-br from-white via-amber-50/30 to-gray-50" style={{ overflowX: "clip", contain: "paint" }}>
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-14 md:pb-16 overflow-x-hidden max-w-[100vw] bg-gradient-to-br from-white via-amber-50/30 to-gray-50 dark:from-[#07080d] dark:via-[#0d0b14] dark:to-[#07080d] transition-colors duration-300" style={{ overflowX: "clip", contain: "paint" }}>
       {/* Background patterns and glowing orbs */}
       <div className="absolute inset-0 w-full h-full pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.03]">
+        <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]">
           <div
             className="absolute inset-0"
             style={{
@@ -54,8 +54,8 @@ export default function Hero() {
 
         {!isMobile && (
           <>
-            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-amber-200/30 rounded-full blur-[120px] hidden md:block animate-pulse-orb pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-yellow-200/30 rounded-full blur-[120px] hidden md:block animate-pulse-orb-delayed pointer-events-none" />
+            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-amber-200/30 dark:bg-amber-500/10 rounded-full blur-[120px] hidden md:block animate-pulse-orb pointer-events-none" />
+            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-yellow-200/30 dark:bg-yellow-500/10 rounded-full blur-[120px] hidden md:block animate-pulse-orb-delayed pointer-events-none" />
           </>
         )}
       </div>
@@ -68,31 +68,31 @@ export default function Hero() {
             {/* Glowing blur under profile */}
             <div
               aria-hidden="true"
-              className="absolute w-[92%] h-[92%] bg-gradient-to-tr from-amber-400/30 via-yellow-300/25 to-orange-300/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none -z-10 animate-pulse-orb"
+              className="absolute w-[92%] h-[92%] bg-gradient-to-tr from-amber-400/30 via-yellow-300/25 to-orange-300/20 dark:from-amber-500/25 dark:via-yellow-500/15 dark:to-orange-500/10 rounded-full blur-2xl sm:blur-3xl pointer-events-none -z-10 animate-pulse-orb"
             />
 
             {/* Float badges (Controllable via Atmospheric FX dropdown) */}
             {showHeroBadges && (
               <>
                 {/* Float badge 1 */}
-                <div className="absolute -top-1 sm:top-1 md:top-0 lg:top-4 -left-6 sm:-left-12 md:-left-16 lg:-left-14 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] animate-hero-float-1">
+                <div className="absolute -top-1 sm:top-1 md:top-0 lg:top-4 -left-6 sm:-left-12 md:-left-16 lg:-left-14 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 dark:border-amber-500/30 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] animate-hero-float-1">
                   <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center text-white shadow-sm">
                     <Code size={13} />
                   </div>
                   <div className="flex flex-col text-left">
-                    <span className="text-[10px] text-gray-600 font-medium leading-none">Engineering</span>
-                    <span className="text-xs font-bold text-gray-800 font-display">Edge AI & Full-Stack</span>
+                    <span className="text-[10px] text-gray-600 dark:text-zinc-400 font-medium leading-none">Engineering</span>
+                    <span className="text-xs font-bold text-gray-800 dark:text-zinc-100 font-display">Edge AI & Full-Stack</span>
                   </div>
                 </div>
 
                 {/* Float badge 2 */}
-                <div className="absolute bottom-6 sm:bottom-4 md:bottom-4 lg:bottom-12 -right-3 sm:-right-10 md:-right-16 lg:-right-8 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] animate-hero-float-2">
+                <div className="absolute bottom-6 sm:bottom-4 md:bottom-4 lg:bottom-12 -right-3 sm:-right-10 md:-right-16 lg:-right-8 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 dark:border-amber-500/30 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] animate-hero-float-2">
                   <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white shadow-sm">
                     <Layers size={13} />
                   </div>
                   <div className="flex flex-col text-left">
-                    <span className="text-[10px] text-gray-600 font-medium leading-none">Track Record</span>
-                    <span className="text-xs font-bold text-gray-800 font-display">
+                    <span className="text-[10px] text-gray-600 dark:text-zinc-400 font-medium leading-none">Track Record</span>
+                    <span className="text-xs font-bold text-gray-800 dark:text-zinc-100 font-display">
                       {personalInfo.stats?.[0]?.number || "4+"} Production Projects
                     </span>
                   </div>
@@ -133,12 +133,12 @@ export default function Hero() {
         {/* Text & CTAs (Left on desktop) */}
         <div className="text-center lg:text-left order-2 lg:order-1 space-y-3 sm:space-y-4 md:space-y-5 py-1 sm:py-2 lg:py-4 relative">
           {/* Status pill */}
-          <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md border border-amber-200/70 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] hover:shadow-md transition-all group cursor-default">
+          <div className="inline-flex items-center gap-2 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-md border border-amber-200/70 dark:border-amber-500/30 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:shadow-md transition-all group cursor-default">
             <span className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
             </span>
-            <span className="text-xs sm:text-sm text-gray-700 font-semibold tracking-tight">
+            <span className="text-xs sm:text-sm text-gray-700 dark:text-zinc-200 font-semibold tracking-tight">
               {personalInfo.statusText || "Available for freelance & full-time"}
             </span>
           </div>
@@ -157,7 +157,7 @@ export default function Hero() {
               }}
             >
               <span
-                className="block text-gray-950 font-black whitespace-nowrap"
+                className="block text-gray-950 dark:text-white font-black whitespace-nowrap transition-colors duration-300"
                 style={{
                   fontSize: "clamp(2.45rem, 6.2vw, 6.2rem)",
                   lineHeight: 0.9,
@@ -190,7 +190,7 @@ export default function Hero() {
               marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)"
             }}
           >
-            <span className="text-gray-600 mr-2 font-light">Digital</span>
+            <span className="text-gray-600 dark:text-zinc-400 mr-2 font-light">Digital</span>
             <Typewriter
               texts={personalInfo.typewriterTexts || [
                 "AI/ML Engineer",
@@ -199,24 +199,24 @@ export default function Hero() {
                 "Creative Developer",
                 "Problem Solver"
               ]}
-              className="font-display font-bold bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent"
+              className="font-display font-bold bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-400 dark:to-yellow-400 bg-clip-text text-transparent"
               speed={100}
               delay={2000}
             />
           </div>
 
           {/* Bio text */}
-          <p className="text-xs min-[380px]:text-sm sm:text-base lg:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal px-1 sm:px-0">
+          <p className="text-xs min-[380px]:text-sm sm:text-base lg:text-xl text-gray-700 dark:text-zinc-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal px-1 sm:px-0">
             BCA graduate specializing in{" "}
-            <span className="text-amber-600 font-semibold">
+            <span className="text-amber-600 dark:text-amber-400 font-semibold">
               full-stack development
             </span>{" "}
             and{" "}
-            <span className="text-yellow-600 font-semibold">
+            <span className="text-yellow-600 dark:text-yellow-400 font-semibold">
               AI/ML integration
             </span>
             . Proven expertise building{" "}
-            <span className="font-mono text-[11px] min-[380px]:text-xs sm:text-sm text-amber-700 bg-amber-50/90 border border-amber-200/60 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md font-semibold inline-block my-0.5 shadow-sm">
+            <span className="font-mono text-[11px] min-[380px]:text-xs sm:text-sm text-amber-700 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/30 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md font-semibold inline-block my-0.5 shadow-sm">
               scalable web applications
             </span>{" "}
             with React, Node.js, and Flask, backed by 2+ internships and 6+ deployed projects.
@@ -242,9 +242,9 @@ export default function Hero() {
             <a
               href={personalInfo.resumeUrl || "/resume.pdf"}
               download="Chandrakant_Chavan_Resume.pdf"
-              className="group px-6 sm:px-8 py-3.5 sm:py-4 border border-gray-200/80 bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:border-amber-400 hover:bg-white hover:text-amber-600 hover:scale-[1.02] active:scale-[0.98] shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer w-full min-[400px]:w-auto"
+              className="group px-6 sm:px-8 py-3.5 sm:py-4 border border-gray-200/80 dark:border-white/15 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-sm text-gray-900 dark:text-zinc-100 rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:border-amber-400 dark:hover:border-amber-400/60 hover:bg-white dark:hover:bg-[#161a29] hover:text-amber-600 dark:hover:text-amber-400 hover:scale-[1.02] active:scale-[0.98] shadow-sm dark:shadow-[0_4px_16px_rgba(0,0,0,0.35)] hover:shadow-md transition-all duration-300 cursor-pointer w-full min-[400px]:w-auto"
             >
-              <Download className="w-5 h-5 text-amber-500 group-hover:translate-y-0.5 group-hover:text-amber-600 transition-all" />
+              <Download className="w-5 h-5 text-amber-500 group-hover:translate-y-0.5 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-all" />
               <span>Resume</span>
             </a>
           </div>
@@ -259,13 +259,13 @@ export default function Hero() {
             ]).map((stat, sIdx) => (
               <div
                 key={stat.label || sIdx}
-                className="group relative p-2.5 min-[380px]:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 border border-gray-100 shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.12)] hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 text-center lg:text-left overflow-hidden cursor-default"
+                className="group relative p-2.5 min-[380px]:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 dark:bg-[#111420]/90 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.12)] dark:hover:shadow-[0_10px_24px_rgba(245,158,11,0.14)] dark:hover:border-amber-500/35 hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 text-center lg:text-left overflow-hidden cursor-default"
               >
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500 to-yellow-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="text-xl min-[380px]:text-2xl sm:text-3xl md:text-3xl font-black bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent mb-0.5 sm:mb-1 font-display tracking-tight group-hover:scale-105 transition-transform duration-300 origin-left">
+                <div className="text-xl min-[380px]:text-2xl sm:text-3xl md:text-3xl font-black bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent mb-0.5 sm:mb-1 font-display tracking-tight group-hover:scale-105 transition-transform duration-300 origin-left">
                   {stat.number}
                 </div>
-                <div className="text-[10px] min-[380px]:text-[11px] sm:text-xs text-gray-600 font-semibold leading-tight font-sans">
+                <div className="text-[10px] min-[380px]:text-[11px] sm:text-xs text-gray-600 dark:text-zinc-400 font-semibold leading-tight font-sans">
                   {stat.label}
                 </div>
               </div>

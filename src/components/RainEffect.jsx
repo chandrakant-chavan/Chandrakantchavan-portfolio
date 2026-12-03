@@ -258,7 +258,7 @@ export default function RainEffect() {
             animate={{ x: "105vw" }}
             transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-amber-300/40 text-amber-700/80 font-mono text-[11px] font-semibold shadow-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-[#111420]/85 backdrop-blur-md border border-amber-300/40 dark:border-amber-500/30 text-amber-700/80 dark:text-amber-300 font-mono text-[11px] font-semibold shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>&lt;developer /&gt;</span>
             </div>
@@ -271,7 +271,7 @@ export default function RainEffect() {
             animate={{ x: "-20vw" }}
             transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-yellow-300/40 text-yellow-700/80 font-mono text-[11px] font-semibold shadow-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-[#111420]/85 backdrop-blur-md border border-yellow-300/40 dark:border-yellow-500/30 text-yellow-700/80 dark:text-yellow-300 font-mono text-[11px] font-semibold shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
               <span>{`{ AI / ML }`}</span>
             </div>
@@ -284,7 +284,7 @@ export default function RainEffect() {
             animate={{ x: "105vw" }}
             transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 10 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 backdrop-blur-md border border-orange-300/30 text-orange-700/75 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/85 backdrop-blur-md border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300 font-mono text-[10px] font-medium shadow-xs">
               <span>() =&gt; deploy()</span>
             </div>
           </motion.div>
@@ -296,7 +296,7 @@ export default function RainEffect() {
             animate={{ x: "-20vw" }}
             transition={{ duration: 95, repeat: Infinity, ease: "linear", delay: 8 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 backdrop-blur-md border border-cyan-300/35 text-cyan-800/75 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/85 backdrop-blur-md border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300 font-mono text-[10px] font-medium shadow-xs">
               <span className="text-cyan-500">⚛</span>
               <span>React 19</span>
             </div>
@@ -321,14 +321,14 @@ export default function RainEffect() {
           onClick={() => setSettingsOpen(!settingsOpen)}
           className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer ${
             rainActive
-              ? "bg-amber-50/90 text-amber-600 border-amber-300 hover:bg-amber-100 shadow-amber-500/15"
-              : "bg-white/90 text-gray-400 border-gray-200 hover:text-gray-600"
+              ? "bg-amber-50/90 dark:bg-[#111420]/90 text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-500/40 hover:bg-amber-100 dark:hover:bg-[#171b2b] shadow-amber-500/15"
+              : "bg-white/90 dark:bg-[#111420]/90 text-gray-400 dark:text-zinc-500 border-gray-200 dark:border-white/10 hover:text-gray-600 dark:hover:text-zinc-300"
           }`}
           title="Atmospheric Weather Controls"
           aria-label="Toggle weather effects"
         >
           {rainActive ? (
-            <CloudRain className="w-5 h-5 text-amber-500" />
+            <CloudRain className="w-5 h-5 text-amber-500 dark:text-amber-400" />
           ) : (
             <CloudOff className="w-5 h-5" />
           )}
@@ -341,11 +341,11 @@ export default function RainEffect() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-3 sm:bottom-auto sm:top-full sm:mt-3 w-64 p-3.5 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 text-gray-800 space-y-3.5 z-50 select-none"
+              className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-3 sm:bottom-auto sm:top-full sm:mt-3 w-64 p-3.5 bg-white/95 dark:bg-[#111420]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 dark:border-white/10 text-gray-800 dark:text-zinc-200 space-y-3.5 z-50 select-none"
             >
               {/* Header: Atmospheric FX */}
-              <div className="flex items-center justify-between pb-2.5 border-b border-gray-100">
-                <span className="text-xs sm:text-sm font-bold text-gray-800 flex items-center gap-1.5 font-display">
+              <div className="flex items-center justify-between pb-2.5 border-b border-gray-100 dark:border-white/10">
+                <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white flex items-center gap-1.5 font-display">
                   <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500/20" />
                   Atmospheric FX
                 </span>
@@ -353,8 +353,8 @@ export default function RainEffect() {
                   onClick={() => setRainActive(!rainActive)}
                   className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
                     rainActive
-                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-xs"
-                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                      ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
+                      : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
                   }`}
                 >
                   {rainActive ? "Disable" : "Enable"}
@@ -363,11 +363,11 @@ export default function RainEffect() {
 
               {/* Rain Density */}
               <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 font-sans">
+                <div className="text-[11px] font-semibold text-gray-500 dark:text-zinc-400 flex items-center gap-1.5 font-sans">
                   <Droplets className="w-3.5 h-3.5 text-sky-500" />
                   Rain Density
                 </div>
-                <div className="grid grid-cols-3 gap-1 bg-gray-100/90 p-1 rounded-xl">
+                <div className="grid grid-cols-3 gap-1 bg-gray-100/90 dark:bg-white/[0.06] p-1 rounded-xl">
                   {["light", "normal", "heavy"].map((d) => (
                     <button
                       key={d}
@@ -377,8 +377,8 @@ export default function RainEffect() {
                       }}
                       className={`text-xs py-1.5 rounded-lg font-bold capitalize transition-all cursor-pointer ${
                         rainDensity === d && rainActive
-                          ? "bg-white text-amber-600 shadow-xs scale-[1.02]"
-                          : "text-gray-500 hover:text-gray-800"
+                          ? "bg-white dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 shadow-xs scale-[1.02]"
+                          : "text-gray-500 dark:text-zinc-400 hover:text-gray-800 dark:hover:text-white"
                       }`}
                     >
                       {d}
@@ -388,8 +388,8 @@ export default function RainEffect() {
               </div>
 
               {/* Tech Atmosphere Toggle */}
-              <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                <span className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 font-sans">
+              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-white/10">
+                <span className="text-xs font-semibold text-gray-600 dark:text-zinc-300 flex items-center gap-1.5 font-sans">
                   <Cpu className="w-3.5 h-3.5 text-amber-500" />
                   Tech Atmosphere
                 </span>
@@ -397,8 +397,8 @@ export default function RainEffect() {
                   onClick={() => setTechAtmosphereActive(!techAtmosphereActive)}
                   className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
                     techAtmosphereActive
-                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-xs"
-                      : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                      ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
+                      : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
                   }`}
                 >
                   {techAtmosphereActive ? "Visible" : "Hidden"}
@@ -406,8 +406,8 @@ export default function RainEffect() {
               </div>
 
               {/* Floating Badges Toggle */}
-              <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                <span className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 font-sans">
+              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-white/10">
+                <span className="text-xs font-semibold text-gray-600 dark:text-zinc-300 flex items-center gap-1.5 font-sans">
                   <Layers className="w-3.5 h-3.5 text-amber-500" />
                   Floating Badges
                 </span>
@@ -415,8 +415,8 @@ export default function RainEffect() {
                   onClick={() => setShowHeroBadges(!showHeroBadges)}
                   className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
                     showHeroBadges
-                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-xs"
-                      : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                      ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
+                      : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
                   }`}
                 >
                   {showHeroBadges ? "Visible" : "Hidden"}

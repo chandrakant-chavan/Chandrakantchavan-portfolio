@@ -12,7 +12,7 @@ export default function Footer() {
   const linkedin = personalInfo?.socials?.linkedin || 'https://www.linkedin.com/in/chandrakant-chavan-5572563b3';
 
   return (
-    <footer className="border-t border-gray-200 bg-white">
+    <footer className="border-t border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#07080d] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Col 1: Bio */}
@@ -31,7 +31,7 @@ export default function Footer() {
                 />
               </div>
               <h3 className="text-2xl font-black font-display tracking-tight flex items-center gap-2 uppercase">
-                <span className="text-gray-950 font-black">
+                <span className="text-gray-950 dark:text-white font-black">
                   {firstName}
                 </span>
                 <span
@@ -46,13 +46,13 @@ export default function Footer() {
                 </span>
               </h3>
             </div>
-            <p className="text-gray-600 mb-4 text-sm leading-relaxed font-sans">
+            <p className="text-gray-600 dark:text-zinc-400 mb-4 text-sm leading-relaxed font-sans">
               Full-Stack Developer &amp; AI/ML Engineer. Building digital experiences that solve real-world problems with cutting-edge technology.
             </p>
             <div className="flex space-x-4">
               <a
                 href={`mailto:${email}`}
-                className="text-gray-500 hover:text-amber-600 transition-colors text-sm font-semibold"
+                className="text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors text-sm font-semibold"
               >
                 Email
               </a>
@@ -60,7 +60,7 @@ export default function Footer() {
                 href={linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-amber-600 transition-colors text-sm font-semibold"
+                className="text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors text-sm font-semibold"
               >
                 LinkedIn
               </a>
@@ -68,7 +68,7 @@ export default function Footer() {
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-amber-600 transition-colors text-sm font-semibold"
+                className="text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors text-sm font-semibold"
               >
                 GitHub
               </a>
@@ -77,27 +77,27 @@ export default function Footer() {
 
           {/* Col 2: Services */}
           <div className="hidden md:block">
-            <h4 className="text-base font-bold text-gray-900 mb-4 font-display">
+            <h4 className="text-base font-bold text-gray-900 dark:text-white mb-4 font-display">
               Services
             </h4>
-            <ul className="space-y-2 text-sm text-gray-600 font-sans">
+            <ul className="space-y-2 text-sm text-gray-600 dark:text-zinc-400 font-sans">
               <li>
-                <a href="#services" className="hover:text-amber-600 transition-colors">
+                <a href="#services" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   Web Development
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-amber-600 transition-colors">
+                <a href="#services" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   UI/UX Design
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-amber-600 transition-colors">
+                <a href="#services" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   3D Experiences
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-amber-600 transition-colors">
+                <a href="#services" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   AI / ML Integration
                 </a>
               </li>
@@ -106,27 +106,27 @@ export default function Footer() {
 
           {/* Col 3: Quick Links */}
           <div className="hidden md:block">
-            <h4 className="text-base font-bold text-gray-900 mb-4 font-display">
+            <h4 className="text-base font-bold text-gray-900 dark:text-white mb-4 font-display">
               Quick Links
             </h4>
-            <ul className="space-y-2 text-sm text-gray-600 font-sans">
+            <ul className="space-y-2 text-sm text-gray-600 dark:text-zinc-400 font-sans">
               <li>
-                <a href="#about" className="hover:text-amber-600 transition-colors">
+                <a href="#about" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   About
                 </a>
               </li>
               <li>
-                <a href="#work" className="hover:text-amber-600 transition-colors">
+                <a href="#work" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   Portfolio
                 </a>
               </li>
               <li>
-                <a href="#skills" className="hover:text-amber-600 transition-colors">
+                <a href="#skills" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   Skills
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-amber-600 transition-colors">
+                <a href="#contact" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   Contact
                 </a>
               </li>
@@ -135,7 +135,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-100 mt-8 pt-8 text-center text-xs text-gray-500 font-sans flex items-center justify-center gap-1 flex-wrap">
+        <div className="border-t border-gray-100 dark:border-white/[0.08] mt-8 pt-8 text-center text-xs text-gray-500 dark:text-zinc-500 font-sans flex items-center justify-center gap-1 flex-wrap">
           <span>© 2026 Chandrakant Chavan. All rights reserved.</span>
           <span
             onClick={() => {

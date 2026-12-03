@@ -94,11 +94,11 @@ export default function ProjectShowcase() {
               <TiltCard
                 maxTilt={5}
                 glareOpacity={0.15}
-                className="group relative bg-white rounded-3xl p-3 sm:p-4 border border-gray-100/90 shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)] hover:shadow-[-6px_-6px_16px_rgba(255,255,255,1),6px_14px_28px_rgba(245,158,11,0.12)] transition-all duration-300 flex flex-col justify-between h-full"
+                className="group relative bg-white dark:bg-[#111420] rounded-3xl p-3 sm:p-4 border border-gray-100/90 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:shadow-[-6px_-6px_16px_rgba(255,255,255,1),6px_14px_28px_rgba(245,158,11,0.12)] dark:hover:shadow-[0_14px_34px_rgba(245,158,11,0.14)] dark:hover:border-amber-500/35 transition-all duration-300 flex flex-col justify-between h-full"
               >
                 <div>
                   {/* Image container */}
-                  <div className="p-1.5 rounded-2xl bg-gray-50 border border-gray-100 mb-4 overflow-hidden">
+                  <div className="p-1.5 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.07] mb-4 overflow-hidden">
                     <div
                       className="shimmer-hover-trigger relative h-44 sm:h-48 md:h-52 overflow-hidden rounded-xl cursor-pointer"
                       onClick={() => setSelectedProject(proj)}
@@ -181,10 +181,10 @@ export default function ProjectShowcase() {
 
                   {/* Info */}
                   <div className="px-2 pb-2">
-                    <h3 className="font-display text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-2 group-hover:text-amber-600 transition-colors duration-300 leading-snug tracking-tight">
+                    <h3 className="font-display text-base sm:text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-300 leading-snug tracking-tight">
                       {proj.title}
                     </h3>
-                    <p className="font-sans text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3">
+                    <p className="font-sans text-xs sm:text-sm text-gray-600 dark:text-zinc-400 leading-relaxed mb-4 line-clamp-3">
                       {proj.description}
                     </p>
 
@@ -193,27 +193,27 @@ export default function ProjectShowcase() {
                       {proj.technologies.slice(0, isMobile ? 3 : proj.technologies.length).map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono px-2.5 py-1 bg-gray-50 border border-gray-200/70 text-gray-700 text-[11px] font-medium rounded-lg shadow-sm hover:border-amber-300 hover:bg-amber-50/60 hover:text-amber-700 transition-colors"
+                          className="font-mono px-2.5 py-1 bg-gray-50 dark:bg-white/[0.04] border border-gray-200/70 dark:border-white/10 text-gray-700 dark:text-zinc-300 text-[11px] font-medium rounded-lg shadow-sm hover:border-amber-300 dark:hover:border-amber-500/40 hover:bg-amber-50/60 dark:hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"
                         >
                           {tech}
                         </span>
                       ))}
                       {isMobile && proj.technologies.length > 3 && (
-                        <span className="font-mono px-2.5 py-1 bg-gray-50 border border-gray-200/70 text-gray-500 text-[11px] font-medium rounded-lg shadow-sm">
+                        <span className="font-mono px-2.5 py-1 bg-gray-50 dark:bg-white/[0.04] border border-gray-200/70 dark:border-white/10 text-gray-500 dark:text-zinc-400 text-[11px] font-medium rounded-lg shadow-sm">
                           +{proj.technologies.length - 3}
                         </span>
                       )}
                     </div>
 
                     {/* Highlights */}
-                    <div className="space-y-2 pt-2 border-t border-gray-100">
-                      <h4 className="font-mono text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                    <div className="space-y-2 pt-2 border-t border-gray-100 dark:border-white/[0.07]">
+                      <h4 className="font-mono text-[11px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider">
                         Key Highlights
                       </h4>
                       <div className="space-y-1.5">
                         {proj.highlights.slice(0, 3).map((hl, hIdx) => (
-                          <div key={hIdx} className="flex items-center font-sans text-xs text-gray-700">
-                            <div className="w-3.5 h-3.5 rounded-full bg-gray-50 border border-gray-200/50 flex items-center justify-center mr-2 flex-shrink-0 group-hover:scale-110 transition-transform">
+                          <div key={hIdx} className="flex items-center font-sans text-xs text-gray-700 dark:text-zinc-300">
+                            <div className="w-3.5 h-3.5 rounded-full bg-gray-50 dark:bg-white/[0.06] border border-gray-200/50 dark:border-white/10 flex items-center justify-center mr-2 flex-shrink-0 group-hover:scale-110 transition-transform">
                               <div className={`w-1.5 h-1.5 rounded-full ${getProjectColorClass(proj.color)}`} />
                             </div>
                             <span className="line-clamp-1">{hl}</span>

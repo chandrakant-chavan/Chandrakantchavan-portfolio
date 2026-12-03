@@ -177,16 +177,16 @@ export default function ContactSection() {
         transition={{ duration: 0.8 }}
         className="text-center mb-10 md:mb-14"
       >
-        <div className="inline-flex items-center gap-2 bg-amber-50/90 border border-amber-200/70 rounded-full px-5 py-2 mb-4 shadow-sm">
-          <MessageSquare className="w-4 h-4 text-amber-600 shrink-0" />
-          <span className="text-xs sm:text-sm text-amber-800 font-semibold font-mono tracking-tight">
+        <div className="inline-flex items-center gap-2 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 rounded-full px-5 py-2 mb-4 shadow-sm">
+          <MessageSquare className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          <span className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 font-semibold font-mono tracking-tight">
             Direct Channel
           </span>
         </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent tracking-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent tracking-tight">
           Let's Build Something Great
         </h2>
-        <p className="font-sans text-sm sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="font-sans text-sm sm:text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
           Open for full-time engineering roles, AI/ML initiatives, and select high-impact freelance projects.
         </p>
       </motion.div>
@@ -200,9 +200,9 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)]"
+            className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300"
           >
-            <h3 className="font-display text-xl font-bold text-gray-900 mb-6 tracking-tight">
+            <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               Direct Contacts
             </h3>
             <div className="space-y-3.5">
@@ -215,17 +215,17 @@ export default function ContactSection() {
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: 0.1 * idx }}
-                    className="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-gray-50/70 border border-gray-100/90 hover:border-amber-200/80 hover:bg-amber-50/30 transition-all duration-300 group"
+                    className="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-gray-50/70 dark:bg-white/[0.03] border border-gray-100/90 dark:border-white/[0.06] hover:border-amber-200/80 dark:hover:border-amber-500/35 hover:bg-amber-50/30 dark:hover:bg-amber-500/[0.06] transition-all duration-300 group"
                   >
                     <a href={contact.href} className="flex items-center gap-3.5 flex-1 min-w-0">
-                      <div className={`p-3 rounded-xl bg-white border border-gray-100 shadow-sm group-hover:scale-110 transition-transform ${getContactColorClass(contact.color)}`}>
-                        <Icon size={18} className="text-amber-600" />
+                      <div className={`p-3 rounded-xl bg-white dark:bg-[#171b2b] border border-gray-100 dark:border-white/10 shadow-sm group-hover:scale-110 transition-transform ${getContactColorClass(contact.color)}`}>
+                        <Icon size={18} className="text-amber-600 dark:text-amber-400" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs text-gray-500 font-semibold font-mono uppercase tracking-wider">
+                        <p className="text-xs text-gray-500 dark:text-zinc-400 font-semibold font-mono uppercase tracking-wider">
                           {contact.label}
                         </p>
-                        <p className="text-gray-900 font-medium font-sans text-xs sm:text-sm group-hover:text-amber-600 transition-colors truncate">
+                        <p className="text-gray-900 dark:text-zinc-100 font-medium font-sans text-xs sm:text-sm group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate">
                           {contact.value}
                         </p>
                       </div>
@@ -236,15 +236,15 @@ export default function ContactSection() {
                         onClick={() => handleCopy(contact.id, contact.value)}
                         className={`ml-2 p-2 rounded-xl border transition-all duration-300 flex items-center gap-1.5 cursor-pointer text-xs font-semibold ${
                           isCopied
-                            ? "bg-emerald-50 border-emerald-200 text-emerald-600"
-                            : "bg-white border-gray-200/80 text-gray-500 hover:text-amber-600 hover:border-amber-300 shadow-sm"
+                            ? "bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
+                            : "bg-white dark:bg-[#171b2b] border-gray-200/80 dark:border-white/10 text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-300 dark:hover:border-amber-500/40 shadow-sm"
                         }`}
                         title={`Copy ${contact.label}`}
                         aria-label={`Copy ${contact.label}`}
                       >
                         {isCopied ? (
                           <>
-                            <Check size={14} className="text-emerald-600 animate-bounce" />
+                            <Check size={14} className="text-emerald-600 dark:text-emerald-400 animate-bounce" />
                             <span className="hidden sm:inline font-mono">Copied!</span>
                           </>
                         ) : (
@@ -267,12 +267,12 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)]"
+            className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300"
           >
-            <h3 className="font-display text-xl font-bold text-gray-900 mb-4 tracking-tight">
+            <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
               Social Channels
             </h3>
-            <p className="font-sans text-xs text-gray-500 mb-5">
+            <p className="font-sans text-xs text-gray-500 dark:text-zinc-400 mb-5">
               Connect with me across platforms for updates and collaborations.
             </p>
             <div className="flex flex-wrap gap-3 sm:gap-4">
@@ -289,7 +289,7 @@ export default function ContactSection() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.4, delay: 0.08 * sIdx }}
-                    className={`flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-gray-200/80 text-gray-600 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] transition-all duration-300 ${soc.hoverClass}`}
+                    className={`flex items-center justify-center w-12 h-12 rounded-2xl bg-white dark:bg-[#171b2b] border border-gray-200/80 dark:border-white/10 text-gray-600 dark:text-zinc-300 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-300 ${soc.hoverClass} ${soc.label === "GitHub" ? "dark:hover:text-white dark:hover:border-white/40" : ""}`}
                     whileHover={{ scale: 1.12, y: -3 }}
                     whileTap={{ scale: 0.94 }}
                   >
@@ -307,26 +307,26 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)]"
+          className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300"
         >
-          <h3 className="font-display text-xl font-bold text-gray-900 mb-6 tracking-tight">
+          <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
             Send a Message
           </h3>
 
           {isSubmitted ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-10">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4 shadow-inner">
+              <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mb-4 shadow-inner">
                 <Check size={32} />
               </div>
-              <h4 className="font-display text-2xl font-bold text-gray-900 mb-2">
+              <h4 className="font-display text-2xl font-bold text-gray-900 dark:text-white mb-2">
                 Message Dispatched!
               </h4>
-              <p className="font-sans text-gray-600 text-sm">
+              <p className="font-sans text-gray-600 dark:text-zinc-400 text-sm">
                 Thank you for reaching out. I'll get back to you shortly.
               </p>
               <button
                 onClick={() => setIsSubmitted(false)}
-                className="mt-6 text-amber-600 font-semibold font-sans text-sm hover:underline cursor-pointer"
+                className="mt-6 text-amber-600 dark:text-amber-400 font-semibold font-sans text-sm hover:underline cursor-pointer"
               >
                 Send another message
               </button>
@@ -335,7 +335,7 @@ export default function ContactSection() {
             <form onSubmit={handleSubmit} className="space-y-4 font-sans">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 mb-1.5">
+                  <label htmlFor="name" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 dark:text-zinc-300 mb-1.5">
                     Your Name
                   </label>
                   <input
@@ -346,11 +346,11 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200/80 rounded-xl focus:bg-white shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-[#0a0c14] border border-gray-200/80 dark:border-white/10 rounded-xl focus:bg-white dark:focus:bg-[#0f121e] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 mb-1.5">
+                  <label htmlFor="email" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 dark:text-zinc-300 mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -361,13 +361,13 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="alex@company.com"
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200/80 rounded-xl focus:bg-white shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
+                    className="w-full px-4 py-3 bg-gray-50 dark:bg-[#0a0c14] border border-gray-200/80 dark:border-white/10 rounded-xl focus:bg-white dark:focus:bg-[#0f121e] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 mb-1.5">
+                <label htmlFor="subject" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 dark:text-zinc-300 mb-1.5">
                   Subject
                 </label>
                 <input
@@ -378,12 +378,12 @@ export default function ContactSection() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Project Consultation / Full-Stack Role"
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200/80 rounded-xl focus:bg-white shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-[#0a0c14] border border-gray-200/80 dark:border-white/10 rounded-xl focus:bg-white dark:focus:bg-[#0f121e] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all text-sm"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 mb-1.5">
+                <label htmlFor="message" className="block text-xs font-bold font-mono uppercase tracking-wider text-gray-700 dark:text-zinc-300 mb-1.5">
                   Message
                 </label>
                 <textarea
@@ -394,12 +394,12 @@ export default function ContactSection() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project, timeline, and goals..."
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200/80 rounded-xl focus:bg-white shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all resize-none text-sm"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-[#0a0c14] border border-gray-200/80 dark:border-white/10 rounded-xl focus:bg-white dark:focus:bg-[#0f121e] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.03)] focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 outline-none transition-all resize-none text-sm"
                 />
               </div>
 
               {errorMessage && (
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-sans leading-relaxed">
+                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-sans leading-relaxed">
                   {errorMessage}
                 </div>
               )}

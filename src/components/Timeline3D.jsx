@@ -34,7 +34,7 @@ function TimelineItem({ item, Icon, isLeft }) {
       <motion.div
         ref={itemRef}
         style={{ scale, opacity }}
-        className="absolute left-[32px] md:left-1/2 transform -translate-x-1/2 bg-white border-4 border-white shadow-xl shadow-amber-500/20 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center z-20 group"
+        className="absolute left-[32px] md:left-1/2 transform -translate-x-1/2 bg-white dark:bg-[#07080d] border-4 border-white dark:border-[#07080d] shadow-xl shadow-amber-500/20 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center z-20 group"
       >
         <div className={`w-full h-full rounded-full ${item.color} flex items-center justify-center text-white shadow-inner relative overflow-hidden transition-transform duration-300 group-hover:scale-105`}>
           <Icon size={26} />
@@ -51,20 +51,20 @@ function TimelineItem({ item, Icon, isLeft }) {
         {/* Triangle arrow on desktop */}
         <div
           className={`hidden md:block absolute top-1/2 -mt-2 w-0 h-0 border-y-8 border-y-transparent ${
-            isLeft ? "right-8 border-l-8 border-l-white" : "left-8 border-r-8 border-r-white"
+            isLeft ? "right-8 border-l-8 border-l-white dark:border-l-[#111420]" : "left-8 border-r-8 border-r-white dark:border-r-[#111420]"
           } z-30`}
         />
 
-        <div className="bg-white p-5 md:p-6 rounded-2xl shadow-xl shadow-gray-200/50 hover:shadow-amber-500/10 border border-gray-100 hover:border-amber-200 transition-all duration-300 group hover:-translate-y-1">
+        <div className="bg-white dark:bg-[#111420] p-5 md:p-6 rounded-2xl shadow-xl shadow-gray-200/50 dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:shadow-amber-500/10 border border-gray-100 dark:border-white/[0.08] hover:border-amber-200 dark:hover:border-amber-500/40 transition-all duration-300 group hover:-translate-y-1">
           <div className="flex items-start gap-3 mb-3 flex-wrap">
             <span className={`inline-flex items-center justify-center min-w-[130px] px-3.5 py-1.5 text-white text-xs md:text-sm font-mono font-semibold rounded-full ${item.color} shadow-md whitespace-nowrap tracking-wide`}>
               {item.year}
             </span>
-            <h4 className="text-base md:text-xl font-display font-bold text-gray-900 group-hover:text-amber-600 transition-colors flex-1 min-w-[200px]">
+            <h4 className="text-base md:text-xl font-display font-bold text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors flex-1 min-w-[200px]">
               {item.title}
             </h4>
           </div>
-          <p className="text-sm md:text-base text-gray-600 leading-relaxed font-normal">
+          <p className="text-sm md:text-base text-gray-600 dark:text-zinc-400 leading-relaxed font-normal">
             {item.description}
           </p>
         </div>
@@ -89,18 +89,18 @@ export default function Timeline3D() {
       style={{ position: "relative" }}
     >
       <div className="text-center mb-14">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 border border-amber-200/50 mb-3 uppercase tracking-wider font-mono">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/50 dark:border-amber-500/25 mb-3 uppercase tracking-wider font-mono">
           <GraduationCap size={14} className="text-amber-500" />
           Milestones & Evolution
         </span>
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white">
           Education & Career Journey
         </h3>
       </div>
 
       <div className="relative" style={{ perspective: "1000px", position: "relative" }}>
         {/* Animated timeline central bar */}
-        <div className="absolute left-[32px] md:left-1/2 top-0 bottom-0 w-1 bg-gray-200/80 transform -translate-x-1/2 rounded-full overflow-hidden">
+        <div className="absolute left-[32px] md:left-1/2 top-0 bottom-0 w-1 bg-gray-200/80 dark:bg-white/10 transform -translate-x-1/2 rounded-full overflow-hidden">
           <motion.div
             className="w-full bg-gradient-to-b from-amber-400 via-amber-500 to-yellow-600 shadow-sm"
             style={{ height: lineHeight, originY: 0 }}

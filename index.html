@@ -16,6 +16,22 @@
     <!-- Preload hero image -->
     <link rel="preload" href="/profile.webp" as="image" type="image/webp">
 
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme-mode');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       html { 
@@ -36,6 +52,10 @@
         overflow-x: clip !important;
         max-width: 100vw;
       }
+      html.dark body {
+        background: #07080d;
+        color: #f4f4f5;
+      }
       #root { 
         min-height: 100vh;
         overflow-x: hidden !important;
@@ -48,6 +68,9 @@
         overflow-x: hidden !important;
         overflow-x: clip !important;
         max-width: 100vw;
+      }
+      html.dark #root > main {
+        background: linear-gradient(135deg, #07080d 0%, #0d0b14 50%, #07080d 100%);
       }
       img {
         max-width: 100%;

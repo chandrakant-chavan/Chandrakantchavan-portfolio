@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send } from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const initialMessage = {
   id: "0",
@@ -64,6 +65,8 @@ const suggestedQuestions = [
 ];
 
 export default function ResumeChatbot() {
+  const portfolio = usePortfolio();
+  const isDarkMode = portfolio?.isDarkMode ?? false;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([initialMessage]);
   const [inputValue, setInputValue] = useState("");
@@ -121,9 +124,11 @@ export default function ResumeChatbot() {
               height: 'min(540px, calc(100dvh - 110px))',
               maxHeight: 'calc(100dvh - 110px)',
               zIndex: 9999,
-              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(245, 158, 11, 0.25)',
+              boxShadow: isDarkMode
+                ? '0 25px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 158, 11, 0.3)'
+                : '0 25px 60px -15px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(245, 158, 11, 0.25)',
               borderRadius: '24px',
-              backgroundColor: '#ffffff',
+              backgroundColor: isDarkMode ? '#111420' : '#ffffff',
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden'
@@ -180,7 +185,7 @@ export default function ResumeChatbot() {
             {/* Chat Messages Body */}
             <div
               className="flex-1 overflow-y-auto p-4 flex flex-col justify-between"
-              style={{ backgroundColor: '#ffffff' }}
+              style={{ backgroundColor: isDarkMode ? '#0b0d14' : '#ffffff' }}
             >
               <div className="space-y-3.5">
                 {messages.map((m) => (
@@ -189,7 +194,7 @@ export default function ResumeChatbot() {
                     className={`flex ${m.sender === "user" ? "justify-end" : "justify-start"} items-start gap-2.5`}
                   >
                     {m.sender === "ai" && (
-                      <div className="w-8 h-8 rounded-full bg-white border border-amber-200 shadow-2xs flex items-center justify-center overflow-hidden flex-shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-full bg-white dark:bg-[#171b2b] border border-amber-200 dark:border-amber-500/30 shadow-2xs flex items-center justify-center overflow-hidden flex-shrink-0 mt-0.5">
                         <img
                           src="/chatbot-80.webp"
                           alt="AI Avatar"
@@ -220,8 +225,8 @@ export default function ResumeChatbot() {
                             fontWeight: 500
                           }
                           : {
-                            backgroundColor: '#ffffff',
-                            color: '#1f2937',
+                            backgroundColor: isDarkMode ? '#161a29' : '#ffffff',
+                            color: isDarkMode ? '#e4e4e7' : '#1f2937',
                             maxWidth: '82%',
                             padding: '10px 14px',
                             borderRadius: '16px',
@@ -229,8 +234,8 @@ export default function ResumeChatbot() {
                             fontSize: '13px',
                             lineHeight: 1.5,
                             whiteSpace: 'pre-wrap',
-                            border: '1px solid #e5e7eb',
-                            boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+                            border: isDarkMode ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e5e7eb',
+                            boxShadow: isDarkMode ? '0 2px 6px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.05)'
                           }
                       }
                     >
@@ -241,7 +246,7 @@ export default function ResumeChatbot() {
 
                 {isLoading && (
                   <div className="flex justify-start items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-white border border-amber-200 shadow-2xs flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-white dark:bg-[#171b2b] border border-amber-200 dark:border-amber-500/30 shadow-2xs flex items-center justify-center overflow-hidden flex-shrink-0">
                       <img
                         src="/chatbot-80.webp"
                         alt="AI Avatar"
@@ -250,7 +255,7 @@ export default function ResumeChatbot() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="bg-white border border-gray-200 shadow-xs text-gray-400 p-3 rounded-2xl rounded-tl-sm text-sm flex gap-1.5 items-center">
+                    <div className="bg-white dark:bg-[#161a29] border border-gray-200 dark:border-white/10 shadow-xs text-gray-400 p-3 rounded-2xl rounded-tl-sm text-sm flex gap-1.5 items-center">
                       <span className="w-2 h-2 bg-amber-500 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                       <span className="w-2 h-2 bg-amber-500 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
                       <span className="w-2 h-2 bg-amber-500 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
@@ -262,13 +267,13 @@ export default function ResumeChatbot() {
 
               {/* Suggested Questions Pills pinned at the BOTTOM directly above input matching user image */}
               {messages.length <= 2 && !isLoading && (
-                <div className="pt-3 mt-auto border-t border-gray-100 flex flex-wrap gap-2">
+                <div className="pt-3 mt-auto border-t border-gray-100 dark:border-white/10 flex flex-wrap gap-2">
                   {suggestedQuestions.map((q) => (
                     <button
                       key={q}
                       type="button"
                       onClick={() => handleSend(q)}
-                      className="text-xs px-3.5 py-1.5 bg-white border border-gray-200/90 hover:border-amber-400 hover:bg-amber-50/60 text-gray-700 hover:text-amber-700 rounded-full transition-all duration-200 shadow-2xs cursor-pointer text-left font-sans font-medium hover:scale-[1.02] active:scale-[0.98]"
+                      className="text-xs px-3.5 py-1.5 bg-white dark:bg-[#161a29] border border-gray-200/90 dark:border-white/10 hover:border-amber-400 dark:hover:border-amber-500/50 hover:bg-amber-50/60 dark:hover:bg-amber-500/10 text-gray-700 dark:text-zinc-300 hover:text-amber-700 dark:hover:text-amber-300 rounded-full transition-all duration-200 shadow-2xs cursor-pointer text-left font-sans font-medium hover:scale-[1.02] active:scale-[0.98]"
                     >
                       {q}
                     </button>
@@ -283,14 +288,14 @@ export default function ResumeChatbot() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 bg-white border-t border-gray-100 flex items-center gap-2 flex-shrink-0"
+              className="p-3 bg-white dark:bg-[#111420] border-t border-gray-100 dark:border-white/10 flex items-center gap-2 flex-shrink-0"
             >
               <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-gray-100/80 hover:bg-gray-100 focus:bg-white border border-transparent focus:border-amber-400 rounded-full px-4 py-2.5 text-sm outline-none font-sans text-gray-900 placeholder:text-gray-400 transition-all"
+                className="flex-1 bg-gray-100/80 dark:bg-white/[0.06] hover:bg-gray-100 dark:hover:bg-white/10 focus:bg-white dark:focus:bg-[#161a29] border border-transparent focus:border-amber-400 rounded-full px-4 py-2.5 text-sm outline-none font-sans text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 transition-all"
               />
               <button
                 type="submit"
@@ -298,7 +303,7 @@ export default function ResumeChatbot() {
                 style={{
                   background: inputValue.trim()
                     ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
-                    : '#d1d5db',
+                    : (isDarkMode ? '#27272a' : '#d1d5db'),
                   color: '#ffffff'
                 }}
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shadow-sm cursor-pointer flex-shrink-0 disabled:cursor-not-allowed hover:scale-105 active:scale-95"

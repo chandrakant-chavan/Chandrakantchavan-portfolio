@@ -174,10 +174,51 @@ const iconMap = {
 
 const categories = ["All", "Programming", "Frontend", "AI/ML", "Backend", "Databases", "Deployment", "Tools"];
 
-function SkillCard({ skill, idx }) {
+function getAdaptiveSkillColor(rawColor, isDarkMode) {
+  if (!isDarkMode) return rawColor || '#f59e0b';
+  const normalized = (rawColor || '').toLowerCase();
+  if (normalized === '#000000' || normalized === '#000') return '#f4f4f5';
+  if (normalized === '#150458') return '#818cf8';
+  if (normalized === '#013243') return '#38bdf8';
+  return rawColor || '#f59e0b';
+}
+
+function SkillCard({ skill, idx, isDarkMode }) {
   const [isHovered, setIsHovered] = useState(false);
   const Icon = iconMap[skill.name] || Code;
-  const color = skill.color || '#f59e0b';
+  const color = getAdaptiveSkillColor(skill.color, isDarkMode);
+
+  const cardBg = isDarkMode
+    ? (isHovered ? `${color}18` : '#111420')
+    : (isHovered ? `${color}14` : '#ffffff');
+
+  const cardBorder = isDarkMode
+    ? (isHovered ? `1.5px solid ${color}60` : '1px solid rgba(255, 255, 255, 0.08)')
+    : (isHovered ? `1.5px solid ${color}55` : '1px solid #f1f5f9');
+
+  const cardShadow = isDarkMode
+    ? (isHovered
+        ? `0 16px 32px -8px ${color}30, 0 6px 14px -4px rgba(0, 0, 0, 0.5)`
+        : '0 8px 24px rgba(0, 0, 0, 0.45)')
+    : (isHovered
+        ? `0 16px 32px -8px ${color}35, 0 6px 14px -4px ${color}20, -2px -2px 10px rgba(255, 255, 255, 1)`
+        : '-3px -3px 12px rgba(255, 255, 255, 1), 0 4px 18px rgba(0, 0, 0, 0.04)');
+
+  const iconBoxBg = isDarkMode
+    ? (isHovered
+        ? `linear-gradient(135deg, ${color}28 0%, #181c2e 100%)`
+        : `linear-gradient(135deg, ${color}18 0%, #141826 100%)`)
+    : (isHovered
+        ? `linear-gradient(135deg, ${color}25 0%, #ffffff 100%)`
+        : `linear-gradient(135deg, ${color}12 0%, #f8fafc 100%)`);
+
+  const iconBoxShadow = isDarkMode
+    ? (isHovered
+        ? `0 8px 18px -2px ${color}30, inset 0 1px 1px rgba(255,255,255,0.08)`
+        : `0 3px 10px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.05)`)
+    : (isHovered
+        ? `0 8px 18px -2px ${color}35, inset 0 1px 2px rgba(255,255,255,0.9)`
+        : `0 3px 8px rgba(0,0,0,0.03), inset 0 1px 2px rgba(255,255,255,0.8)`);
 
   return (
     <motion.div
@@ -191,11 +232,9 @@ function SkillCard({ skill, idx }) {
       onMouseLeave={() => setIsHovered(false)}
       className="group relative rounded-[26px] p-4 sm:p-5 transition-all duration-300 flex flex-col items-center justify-between min-h-[160px] sm:min-h-[175px] cursor-pointer overflow-hidden will-change-transform"
       style={{
-        backgroundColor: isHovered ? `${color}14` : '#ffffff',
-        border: isHovered ? `1.5px solid ${color}55` : '1px solid #f1f5f9',
-        boxShadow: isHovered
-          ? `0 16px 32px -8px ${color}35, 0 6px 14px -4px ${color}20, -2px -2px 10px rgba(255, 255, 255, 1)`
-          : '-3px -3px 12px rgba(255, 255, 255, 1), 0 4px 18px rgba(0, 0, 0, 0.04)'
+        backgroundColor: cardBg,
+        border: cardBorder,
+        boxShadow: cardShadow
       }}
     >
       {/* Top ambient colored glowing accent bar */}
@@ -220,7 +259,7 @@ function SkillCard({ skill, idx }) {
 
       {/* PRO Badge in top right */}
       {skill.isPro && (
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide bg-sky-50 text-sky-600 border border-sky-200/80 shadow-2xs">
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wide bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-200/80 dark:border-sky-400/30 shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
           PRO
         </span>
@@ -230,13 +269,9 @@ function SkillCard({ skill, idx }) {
       <div
         className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-sm"
         style={{
-          background: isHovered
-            ? `linear-gradient(135deg, ${color}25 0%, #ffffff 100%)`
-            : `linear-gradient(135deg, ${color}12 0%, #f8fafc 100%)`,
+          background: iconBoxBg,
           border: isHovered ? `1.5px solid ${color}50` : `1px solid ${color}25`,
-          boxShadow: isHovered
-            ? `0 8px 18px -2px ${color}35, inset 0 1px 2px rgba(255,255,255,0.9)`
-            : `0 3px 8px rgba(0,0,0,0.03), inset 0 1px 2px rgba(255,255,255,0.8)`,
+          boxShadow: iconBoxShadow,
           transform: isHovered ? 'scale(1.08) translateY(-2px)' : 'scale(1)'
         }}
       >
@@ -253,7 +288,7 @@ function SkillCard({ skill, idx }) {
       <h3
         className="font-display font-bold text-xs sm:text-sm md:text-base transition-colors duration-300 text-center mt-3 mb-2 line-clamp-1 tracking-tight"
         style={{
-          color: isHovered ? color : '#1e293b'
+          color: isHovered ? color : (isDarkMode ? '#f4f4f5' : '#1e293b')
         }}
       >
         {skill.name}
@@ -264,9 +299,9 @@ function SkillCard({ skill, idx }) {
         <span
           className="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-300 font-sans text-center truncate max-w-full shadow-2xs"
           style={{
-            backgroundColor: isHovered ? `${color}20` : '#f8fafc',
-            color: isHovered ? color : '#64748b',
-            border: isHovered ? `1px solid ${color}45` : '1px solid #e2e8f0',
+            backgroundColor: isHovered ? `${color}20` : (isDarkMode ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc'),
+            color: isHovered ? color : (isDarkMode ? '#a1a1aa' : '#64748b'),
+            border: isHovered ? `1px solid ${color}45` : (isDarkMode ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0'),
             transform: isHovered ? 'translateY(-1px)' : 'none'
           }}
         >
@@ -280,6 +315,7 @@ function SkillCard({ skill, idx }) {
 export default function SkillsVisualization() {
   const portfolio = usePortfolio();
   const skills = portfolio?.skills || fallbackSkills;
+  const isDarkMode = portfolio?.isDarkMode ?? false;
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredSkills = skills.filter(
@@ -296,21 +332,21 @@ export default function SkillsVisualization() {
         transition={{ duration: 0.8 }}
         className="text-center mb-8 md:mb-12"
       >
-        <div className="inline-flex items-center gap-2 bg-amber-50/90 border border-amber-200/70 rounded-full px-5 py-2 mb-4 shadow-sm">
-          <Brain className="w-4 h-4 text-amber-600 shrink-0" />
-          <span className="text-xs sm:text-sm text-amber-800 font-semibold font-mono tracking-tight">
+        <div className="inline-flex items-center gap-2 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 rounded-full px-5 py-2 mb-4 shadow-sm">
+          <Brain className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          <span className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 font-semibold font-mono tracking-tight">
             Core Competencies
           </span>
         </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent tracking-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent tracking-tight">
           Technical Skills
         </h2>
-        <p className="font-sans text-sm sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="font-sans text-sm sm:text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
           Comprehensive technology stack across programming languages, AI/ML architectures, databases, and deployment platforms.
         </p>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 p-1.5 bg-gray-100/90 rounded-2xl border border-gray-200/60 max-w-fit mx-auto mt-6 mb-8 md:mb-12 shadow-inner">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 p-1.5 bg-gray-100/90 dark:bg-white/[0.05] rounded-2xl border border-gray-200/60 dark:border-white/[0.08] max-w-fit mx-auto mt-6 mb-8 md:mb-12 shadow-inner">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
@@ -318,13 +354,13 @@ export default function SkillsVisualization() {
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`relative px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-mono tracking-wider transition-colors duration-300 cursor-pointer ${
-                  isActive ? "text-amber-700" : "text-gray-600 hover:text-gray-900"
+                  isActive ? "text-amber-700 dark:text-amber-300" : "text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeSkillCategory"
-                    className="absolute inset-0 bg-white rounded-xl shadow-sm border border-gray-200/70 -z-10"
+                    className="absolute inset-0 bg-white dark:bg-amber-500/15 rounded-xl shadow-sm border border-gray-200/70 dark:border-amber-500/40 -z-10"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                   />
                 )}
@@ -339,7 +375,7 @@ export default function SkillsVisualization() {
       <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4 md:gap-5">
         <AnimatePresence>
           {filteredSkills.map((skill, idx) => (
-            <SkillCard key={skill.name} skill={skill} idx={idx} />
+            <SkillCard key={skill.name} skill={skill} idx={idx} isDarkMode={isDarkMode} />
           ))}
         </AnimatePresence>
       </motion.div>

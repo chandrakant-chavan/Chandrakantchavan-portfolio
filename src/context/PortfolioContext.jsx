@@ -68,6 +68,35 @@ export function PortfolioProvider({ children }) {
 
   const [showHeroBadges, setShowHeroBadges] = useState(false);
 
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('portfolio-theme-mode');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleDarkMode = () => setIsDarkMode((prev) => !prev);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDarkMode) {
+      root.classList.add('dark');
+      root.style.colorScheme = 'dark';
+    } else {
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+    }
+    try {
+      localStorage.setItem('portfolio-theme-mode', isDarkMode ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isDarkMode]);
+
   // Dynamic CSS Variables injection
   useEffect(() => {
     if (theme) {
@@ -95,7 +124,10 @@ export function PortfolioProvider({ children }) {
     theme,
     setTheme,
     showHeroBadges,
-    setShowHeroBadges
+    setShowHeroBadges,
+    isDarkMode,
+    setIsDarkMode,
+    toggleDarkMode
   };
 
   return (

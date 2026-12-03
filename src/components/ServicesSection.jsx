@@ -74,16 +74,16 @@ export default function ServicesSection() {
         transition={{ duration: 0.8 }}
         className="text-center mb-10 md:mb-16"
       >
-        <div className="inline-flex items-center gap-2 bg-amber-50/90 border border-amber-200/70 rounded-full px-5 py-2 mb-4 shadow-sm">
-          <Code className="w-4 h-4 text-amber-600 shrink-0" />
-          <span className="text-xs sm:text-sm text-amber-800 font-semibold font-mono tracking-tight">
+        <div className="inline-flex items-center gap-2 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 rounded-full px-5 py-2 mb-4 shadow-sm">
+          <Code className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          <span className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 font-semibold font-mono tracking-tight">
             Capabilities
           </span>
         </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent tracking-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent tracking-tight">
           Services & Solutions
         </h2>
-        <p className="font-sans text-sm sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="font-sans text-sm sm:text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
           Comprehensive digital solutions tailored to bring your ideas to life with modern architecture, rock-solid engineering, and creative excellence.
         </p>
       </motion.div>
@@ -111,7 +111,7 @@ export default function ServicesSection() {
               <TiltCard
                 maxTilt={4}
                 glareOpacity={0.08}
-                className="group relative bg-white rounded-3xl p-6 sm:p-7 md:p-8 border border-gray-100/90 shadow-[-3px_-3px_10px_rgba(255,255,255,1),3px_5px_18px_rgba(0,0,0,0.05)] hover:shadow-[-4px_-4px_14px_rgba(255,255,255,1),6px_10px_24px_rgba(245,158,11,0.12)] transition-all duration-300 flex flex-col justify-between h-full"
+                className="group relative bg-white dark:bg-[#111420] rounded-3xl p-6 sm:p-7 md:p-8 border border-gray-100/90 dark:border-white/[0.08] shadow-[-3px_-3px_10px_rgba(255,255,255,1),3px_5px_18px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:shadow-[-4px_-4px_14px_rgba(255,255,255,1),6px_10px_24px_rgba(245,158,11,0.12)] dark:hover:shadow-[0_14px_32px_rgba(245,158,11,0.14)] dark:hover:border-amber-500/35 transition-all duration-300 flex flex-col justify-between h-full"
               >
                 <div>
                   {/* Top Squircle Icon Badge */}
@@ -119,22 +119,22 @@ export default function ServicesSection() {
                     <Icon className="w-6 h-6 text-white" />
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-gray-900 mb-2.5 tracking-tight group-hover:text-amber-600 transition-colors">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2.5 tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                     {svc.title}
                   </h3>
 
-                  <p className="font-sans text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+                  <p className="font-sans text-xs sm:text-sm text-gray-600 dark:text-zinc-400 leading-relaxed mb-6">
                     {svc.description}
                   </p>
 
                   {/* KEY HIGHLIGHTS Label & Bullets */}
                   <div className="mb-6">
-                    <h4 className="font-mono text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-3">
+                    <h4 className="font-mono text-[11px] font-bold tracking-widest text-gray-400 dark:text-zinc-500 uppercase mb-3">
                       KEY HIGHLIGHTS
                     </h4>
                     <ul className="space-y-2.5">
                       {featList.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-center text-xs sm:text-sm font-sans text-gray-700">
+                        <li key={fIdx} className="flex items-center text-xs sm:text-sm font-sans text-gray-700 dark:text-zinc-300">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2.5 shrink-0" />
                           <span>{feat}</span>
                         </li>

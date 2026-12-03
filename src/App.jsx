@@ -95,7 +95,7 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900 overflow-x-hidden max-w-[100vw] relative" style={{ overflowX: "clip" }}>
+    <main className="min-h-screen bg-gray-50 dark:bg-[#07080d] text-gray-900 dark:text-zinc-100 overflow-x-hidden max-w-[100vw] relative transition-colors duration-300" style={{ overflowX: "clip" }}>
         {/* Desktop Visual Effects */}
       {!isMobile && (
         <>
@@ -129,27 +129,27 @@ export default function App() {
       <Hero />
 
       {/* About Section */}
-      <SectionWrapper id="about" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 relative">
+      <SectionWrapper id="about" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <AboutSection />
         </div>
       </SectionWrapper>
 
       {/* Work / Production Portfolio Section */}
-      <SectionWrapper id="work" className="py-12 md:py-24 px-4 sm:px-6 bg-white relative">
+      <SectionWrapper id="work" className="py-12 md:py-24 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 border border-amber-200/50 mb-3 uppercase tracking-wider font-mono">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/50 dark:border-amber-500/25 mb-3 uppercase tracking-wider font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
               Production Portfolio
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 md:mb-6 text-gray-900">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 md:mb-6 text-gray-900 dark:text-white">
               Featured{" "}
               <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">
                 Work
               </span>
             </h2>
-            <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
               A curated selection of production-grade systems showcasing my expertise in web engineering, AI architectures, and interactive 3D experiences.
             </p>
           </div>
@@ -158,35 +158,35 @@ export default function App() {
       </SectionWrapper>
 
       {/* Skills Section */}
-      <SectionWrapper id="skills" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 relative">
+      <SectionWrapper id="skills" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <SkillsVisualization />
         </div>
       </SectionWrapper>
 
       {/* Certifications Section */}
-      <SectionWrapper id="certifications" className="py-12 md:py-24 px-4 sm:px-6 bg-white relative">
+      <SectionWrapper id="certifications" className="py-12 md:py-24 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <CertificationsSection />
         </div>
       </SectionWrapper>
 
       {/* Services Section */}
-      <SectionWrapper id="services" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 relative">
+      <SectionWrapper id="services" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <ServicesSection />
         </div>
       </SectionWrapper>
 
       {/* Contact Section */}
-      <SectionWrapper id="contact" className="py-12 md:py-24 px-4 sm:px-6 bg-white relative">
+      <SectionWrapper id="contact" className="py-12 md:py-24 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-5xl mx-auto">
           <ContactSection />
         </div>
       </SectionWrapper>
 
       {/* Floating Right Navigation Pill (Desktop) */}
-      <div className="fixed right-4 sm:right-6 top-1/2 transform -translate-y-1/2 z-40 hidden lg:flex flex-col gap-2.5 p-1.5 bg-white/40 hover:bg-white/70 backdrop-blur-xl rounded-full border border-white/60 shadow-[0_8px_25px_rgba(0,0,0,0.06)] transition-all duration-300">
+      <div className="fixed right-4 sm:right-6 top-1/2 transform -translate-y-1/2 z-40 hidden lg:flex flex-col gap-2.5 p-1.5 bg-white/40 dark:bg-[#111420]/60 hover:bg-white/70 dark:hover:bg-[#111420]/90 backdrop-blur-xl rounded-full border border-white/60 dark:border-white/10 shadow-[0_8px_25px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)] transition-all duration-300">
         {navDots.map((dot) => {
           const isActive = activeSection === dot.id;
           const Icon = dot.icon;
@@ -197,12 +197,12 @@ export default function App() {
               className={`p-3 rounded-full transition-all duration-300 group relative flex items-center justify-center hover:scale-110 active:scale-95 cursor-pointer ${
                 isActive
                   ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/35 ring-2 ring-amber-400/50"
-                  : "bg-white border border-gray-100 text-gray-500 hover:text-amber-600 hover:bg-amber-50/60 shadow-sm"
+                  : "bg-white dark:bg-[#181c2b] border border-gray-100 dark:border-white/10 text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50/60 dark:hover:bg-amber-500/10 shadow-sm"
               }`}
               aria-label={`Jump to ${dot.label}`}
             >
               <Icon size={18} />
-              <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-gray-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 whitespace-nowrap shadow-xl pointer-events-none z-50 before:absolute before:left-full before:top-1/2 before:-translate-y-1/2 before:border-4 before:border-transparent before:border-l-gray-900">
+              <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-gray-900 dark:bg-zinc-800 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 whitespace-nowrap shadow-xl pointer-events-none z-50 before:absolute before:left-full before:top-1/2 before:-translate-y-1/2 before:border-4 before:border-transparent before:border-l-gray-900 dark:before:border-l-zinc-800">
                 {dot.label}
               </span>
             </button>
