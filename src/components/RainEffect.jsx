@@ -258,7 +258,7 @@ export default function RainEffect() {
             animate={{ x: "105vw" }}
             transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-amber-300/40 dark:border-amber-500/30 text-amber-700/80 dark:text-amber-300/90 font-mono text-[11px] font-semibold shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-amber-300/65 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-bold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>&lt;developer /&gt;</span>
             </div>
@@ -271,7 +271,7 @@ export default function RainEffect() {
             animate={{ x: "-20vw" }}
             transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-yellow-300/40 dark:border-yellow-500/30 text-yellow-700/80 dark:text-yellow-300/90 font-mono text-[11px] font-semibold shadow-sm">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-yellow-300/65 dark:border-yellow-500/40 text-yellow-700 dark:text-yellow-300 font-mono text-[11px] font-bold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
               <span>{`{ AI / ML }`}</span>
             </div>
