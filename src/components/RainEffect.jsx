@@ -6,8 +6,8 @@ import { usePortfolio } from '../context/PortfolioContext';
 export default function RainEffect() {
   const portfolio = usePortfolio();
   const showHeroBadges = portfolio?.showHeroBadges ?? false;
-  const setShowHeroBadges = portfolio?.setShowHeroBadges || (() => {});
-  
+  const setShowHeroBadges = portfolio?.setShowHeroBadges || (() => { });
+
   const canvasRef = useRef(null);
   const rainDropsRef = useRef([]);
   const splashParticlesRef = useRef([]);
@@ -231,7 +231,7 @@ export default function RainEffect() {
   }, [rainActive, rainDensity]);
 
   return (
-    <div 
+    <div
       className="fixed inset-0 pointer-events-none z-[80] overflow-hidden"
       style={{
         maxWidth: "100vw",
@@ -242,7 +242,7 @@ export default function RainEffect() {
     >
       {/* Floating Tech Atmosphere Badges */}
       {techAtmosphereActive && (
-        <div 
+        <div
           className="absolute inset-0 pointer-events-none overflow-hidden select-none block"
           style={{
             maxWidth: "100vw",
@@ -254,11 +254,11 @@ export default function RainEffect() {
           {/* Badge 1: <developer /> */}
           <motion.div
             className="absolute top-4 sm:top-7 select-none pointer-events-none will-change-transform"
-            initial={{ x: "-20vw" }}
+            initial={{ x: "-10vw" }}
             animate={{ x: "105vw" }}
-            transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 dark:bg-[#111420]/92 border border-amber-300/40 dark:border-amber-500/30 text-amber-700/80 dark:text-amber-300 font-mono text-[11px] font-semibold shadow-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 dark:bg-[#111420]/92 border border-amber-300/45 dark:border-amber-500/30 text-amber-700/85 dark:text-amber-300 font-mono text-[11px] font-semibold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>&lt;developer /&gt;</span>
             </div>
@@ -269,9 +269,9 @@ export default function RainEffect() {
             className="absolute top-10 sm:top-14 select-none pointer-events-none will-change-transform"
             initial={{ x: "105vw" }}
             animate={{ x: "-20vw" }}
-            transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 dark:bg-[#111420]/92 border border-yellow-300/40 dark:border-yellow-500/30 text-yellow-700/80 dark:text-yellow-300 font-mono text-[11px] font-semibold shadow-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 dark:bg-[#111420]/92 border border-yellow-300/45 dark:border-yellow-500/30 text-yellow-700/85 dark:text-yellow-300 font-mono text-[11px] font-semibold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
               <span>{`{ AI / ML }`}</span>
             </div>
@@ -280,11 +280,11 @@ export default function RainEffect() {
           {/* Badge 3: () => deploy() */}
           <motion.div
             className="absolute top-2 sm:top-4 select-none pointer-events-none will-change-transform"
-            initial={{ x: "-20vw" }}
+            initial={{ x: "-15vw" }}
             animate={{ x: "105vw" }}
-            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 10 }}
+            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 2 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-orange-300/35 dark:border-orange-500/30 text-orange-700/80 dark:text-orange-300 font-mono text-[10px] font-medium shadow-xs">
               <span>() =&gt; deploy()</span>
             </div>
           </motion.div>
@@ -294,13 +294,43 @@ export default function RainEffect() {
             className="absolute top-16 sm:top-24 select-none pointer-events-none will-change-transform"
             initial={{ x: "105vw" }}
             animate={{ x: "-20vw" }}
-            transition={{ duration: 95, repeat: Infinity, ease: "linear", delay: 8 }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear", delay: 4 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-cyan-300/40 dark:border-cyan-500/30 text-cyan-800/80 dark:text-cyan-300 font-mono text-[10px] font-medium shadow-xs">
               <span className="text-cyan-500">⚛</span>
               <span>React 19</span>
             </div>
           </motion.div>
+
+          {/* Badge 5: // 01001001 */}
+          <motion.div
+            className="absolute top-6 sm:top-10 select-none pointer-events-none will-change-transform"
+            initial={{ x: "-15vw" }}
+            animate={{ x: "105vw" }}
+            transition={{ duration: 85, repeat: Infinity, ease: "linear", delay: 5 }}
+          >
+            <div className="px-2 py-0.5 rounded-md bg-amber-50/85 dark:bg-[#111420]/90 border border-amber-200/45 dark:border-amber-500/25 text-amber-600/75 dark:text-amber-400/80 font-mono text-[9px] tracking-wider shadow-2xs">
+              // 01001001
+            </div>
+          </motion.div>
+
+          {/* Badge 6: λ full-stack */}
+          <motion.div
+            className="absolute top-8 sm:top-12 select-none pointer-events-none will-change-transform"
+            initial={{ x: "105vw" }}
+            animate={{ x: "-20vw" }}
+            transition={{ duration: 88, repeat: Infinity, ease: "linear", delay: 1 }}
+          >
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#111420]/90 border border-amber-300/40 dark:border-amber-500/30 text-amber-700/80 dark:text-amber-300 font-mono text-[10px] font-medium shadow-xs">
+              <span className="text-amber-500 font-bold">λ</span>
+              <span>full-stack</span>
+            </div>
+          </motion.div>
+
+          {/* Glowing ambient particle dots */}
+          <div className="absolute top-[16%] left-[20%] w-2 h-2 rounded-full bg-amber-400/40 blur-[1px] animate-pulse" />
+          <div className="absolute top-[25%] right-[25%] w-1.5 h-1.5 rounded-full bg-yellow-400/50 blur-[1px] animate-ping" />
+          <div className="absolute top-[12%] right-[33%] w-1 h-1 rounded-full bg-orange-400/45 blur-[0.5px] animate-pulse" />
         </div>
       )}
 
@@ -319,11 +349,10 @@ export default function RainEffect() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setSettingsOpen(!settingsOpen)}
-          className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer ${
-            rainActive
-              ? "bg-amber-50/90 dark:bg-[#111420]/90 text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-500/40 hover:bg-amber-100 dark:hover:bg-[#171b2b] shadow-amber-500/15"
-              : "bg-white/90 dark:bg-[#111420]/90 text-gray-400 dark:text-zinc-500 border-gray-200 dark:border-white/10 hover:text-gray-600 dark:hover:text-zinc-300"
-          }`}
+          className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer ${rainActive
+            ? "bg-amber-50/90 dark:bg-[#111420]/90 text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-500/40 hover:bg-amber-100 dark:hover:bg-[#171b2b] shadow-amber-500/15"
+            : "bg-white/90 dark:bg-[#111420]/90 text-gray-400 dark:text-zinc-500 border-gray-200 dark:border-white/10 hover:text-gray-600 dark:hover:text-zinc-300"
+            }`}
           title="Atmospheric Weather Controls"
           aria-label="Toggle weather effects"
         >
@@ -351,11 +380,10 @@ export default function RainEffect() {
                 </span>
                 <button
                   onClick={() => setRainActive(!rainActive)}
-                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                    rainActive
-                      ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
-                      : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
-                  }`}
+                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${rainActive
+                    ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
+                    : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
+                    }`}
                 >
                   {rainActive ? "Disable" : "Enable"}
                 </button>
@@ -375,11 +403,10 @@ export default function RainEffect() {
                         setRainDensity(d);
                         if (!rainActive) setRainActive(true);
                       }}
-                      className={`text-xs py-1.5 rounded-lg font-bold capitalize transition-all cursor-pointer ${
-                        rainDensity === d && rainActive
-                          ? "bg-white dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 shadow-xs scale-[1.02]"
-                          : "text-gray-500 dark:text-zinc-400 hover:text-gray-800 dark:hover:text-white"
-                      }`}
+                      className={`text-xs py-1.5 rounded-lg font-bold capitalize transition-all cursor-pointer ${rainDensity === d && rainActive
+                        ? "bg-white dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 shadow-xs scale-[1.02]"
+                        : "text-gray-500 dark:text-zinc-400 hover:text-gray-800 dark:hover:text-white"
+                        }`}
                     >
                       {d}
                     </button>
@@ -395,11 +422,10 @@ export default function RainEffect() {
                 </span>
                 <button
                   onClick={() => setTechAtmosphereActive(!techAtmosphereActive)}
-                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                    techAtmosphereActive
-                      ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
-                      : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
-                  }`}
+                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${techAtmosphereActive
+                    ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
+                    : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
+                    }`}
                 >
                   {techAtmosphereActive ? "Visible" : "Hidden"}
                 </button>
@@ -413,11 +439,10 @@ export default function RainEffect() {
                 </span>
                 <button
                   onClick={() => setShowHeroBadges(!showHeroBadges)}
-                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                    showHeroBadges
-                      ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
-                      : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
-                  }`}
+                  className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${showHeroBadges
+                    ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
+                    : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
+                    }`}
                 >
                   {showHeroBadges ? "Visible" : "Hidden"}
                 </button>
