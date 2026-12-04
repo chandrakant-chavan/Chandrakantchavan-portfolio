@@ -2,8 +2,10 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CloudRain, CloudOff, Sparkles, Droplets, Cpu, Layers } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import useIsMobile from '../hooks/useIsMobile';
 
 export default function RainEffect() {
+  const isMobile = useIsMobile();
   const portfolio = usePortfolio();
   const showHeroBadges = portfolio?.showHeroBadges ?? false;
   const setShowHeroBadges = portfolio?.setShowHeroBadges || (() => { });
@@ -13,6 +15,7 @@ export default function RainEffect() {
   const splashParticlesRef = useRef([]);
   const animFrameRef = useRef(undefined);
   const isTabVisibleRef = useRef(true);
+  const userToggledTechRef = useRef(false);
 
   const mousePosRef = useRef({
     x: -1000,
@@ -24,7 +27,13 @@ export default function RainEffect() {
   const [rainActive, setRainActive] = useState(true);
   const [rainDensity, setRainDensity] = useState("normal"); // light, normal, heavy
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [techAtmosphereActive, setTechAtmosphereActive] = useState(true);
+  const [techAtmosphereActive, setTechAtmosphereActive] = useState(() => !isMobile);
+
+  useEffect(() => {
+    if (!userToggledTechRef.current) {
+      setTechAtmosphereActive(!isMobile);
+    }
+  }, [isMobile]);
 
   const handleMouseMove = useCallback((e) => {
     const m = mousePosRef.current;
@@ -256,7 +265,7 @@ export default function RainEffect() {
             className="absolute top-4 sm:top-7 select-none pointer-events-none will-change-transform"
             initial={{ x: "-10vw" }}
             animate={{ x: "105vw" }}
-            transition={{ duration: 68, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-amber-300/65 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-bold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -269,7 +278,7 @@ export default function RainEffect() {
             className="absolute top-10 sm:top-14 select-none pointer-events-none will-change-transform"
             initial={{ x: "105vw" }}
             animate={{ x: "-20vw" }}
-            transition={{ duration: 72, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-yellow-300/65 dark:border-yellow-500/40 text-yellow-700 dark:text-yellow-300 font-mono text-[11px] font-bold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
@@ -282,7 +291,7 @@ export default function RainEffect() {
             className="absolute top-2 sm:top-4 select-none pointer-events-none will-change-transform"
             initial={{ x: "-15vw" }}
             animate={{ x: "105vw" }}
-            transition={{ duration: 74, repeat: Infinity, ease: "linear", delay: 10 }}
+            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 2 }}
           >
             <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300/85 font-mono text-[10px] font-medium shadow-xs">
               <span>() =&gt; deploy()</span>
@@ -294,7 +303,7 @@ export default function RainEffect() {
             className="absolute top-16 sm:top-24 select-none pointer-events-none will-change-transform"
             initial={{ x: "105vw" }}
             animate={{ x: "-20vw" }}
-            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 20 }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear", delay: 4 }}
           >
             <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300/85 font-mono text-[10px] font-medium shadow-xs">
               <span className="text-cyan-500">⚛</span>
@@ -307,7 +316,7 @@ export default function RainEffect() {
             className="absolute top-6 sm:top-10 select-none pointer-events-none will-change-transform"
             initial={{ x: "-15vw" }}
             animate={{ x: "105vw" }}
-            transition={{ duration: 78, repeat: Infinity, ease: "linear", delay: 20 }}
+            transition={{ duration: 85, repeat: Infinity, ease: "linear", delay: 5 }}
           >
             <div className="px-2 py-0.5 rounded-md bg-amber-50/60 dark:bg-[#111420]/65 backdrop-blur-xs border border-amber-200/30 dark:border-amber-500/25 text-amber-600/60 dark:text-amber-400/70 font-mono text-[9px] tracking-wider">
               // 01001001
@@ -319,7 +328,7 @@ export default function RainEffect() {
             className="absolute top-8 sm:top-12 select-none pointer-events-none will-change-transform"
             initial={{ x: "105vw" }}
             animate={{ x: "-20vw" }}
-            transition={{ duration: 76, repeat: Infinity, ease: "linear", delay: 10 }}
+            transition={{ duration: 88, repeat: Infinity, ease: "linear", delay: 1 }}
           >
             <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-amber-300/30 dark:border-amber-500/30 text-amber-700/70 dark:text-amber-300/80 font-mono text-[10px]">
               <span className="text-amber-500 font-bold">λ</span>
@@ -370,7 +379,7 @@ export default function RainEffect() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-3 sm:bottom-auto sm:top-full sm:mt-3 w-64 p-3.5 bg-white/95 dark:bg-[#111420]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 dark:border-white/10 text-gray-800 dark:text-zinc-200 space-y-3.5 z-50 select-none"
+              className="absolute right-0 top-full mt-3 w-64 p-3.5 bg-white/95 dark:bg-[#111420]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 dark:border-white/10 text-gray-800 dark:text-zinc-200 space-y-3.5 z-50 select-none"
             >
               {/* Header: Atmospheric FX */}
               <div className="flex items-center justify-between pb-2.5 border-b border-gray-100 dark:border-white/10">
@@ -421,7 +430,10 @@ export default function RainEffect() {
                   Tech Atmosphere
                 </span>
                 <button
-                  onClick={() => setTechAtmosphereActive(!techAtmosphereActive)}
+                  onClick={() => {
+                    userToggledTechRef.current = true;
+                    setTechAtmosphereActive((prev) => !prev);
+                  }}
                   className={`text-xs px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${techAtmosphereActive
                     ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 shadow-xs"
                     : "bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-zinc-400 hover:bg-gray-200 dark:hover:bg-white/20"
