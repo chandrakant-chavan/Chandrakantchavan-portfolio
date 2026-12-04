@@ -4,7 +4,7 @@ import Typewriter from './Typewriter';
 import useIsMobile from '../hooks/useIsMobile';
 import { usePortfolio } from '../context/PortfolioContext';
 import {
-  Code,
+  Code2,
   Layers,
   ChevronRight,
   Download
@@ -77,11 +77,11 @@ export default function Hero() {
                 {/* Float badge 1 */}
                 <div className="absolute -top-1 sm:top-1 md:top-0 lg:top-4 -left-6 sm:-left-12 md:-left-16 lg:-left-14 z-20 hidden min-[440px]:flex items-center gap-2 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-amber-200/70 dark:border-amber-500/30 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] animate-hero-float-1">
                   <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center text-white shadow-sm">
-                    <Code size={13} />
+                    <Code2 size={13} />
                   </div>
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] text-gray-600 dark:text-zinc-400 font-medium leading-none">Engineering</span>
-                    <span className="text-xs font-bold text-gray-800 dark:text-zinc-100 font-display">Edge AI & Full-Stack</span>
+                    <span className="text-xs font-bold text-gray-800 dark:text-zinc-100 font-display">Full-Stack &amp; AI</span>
                   </div>
                 </div>
 
