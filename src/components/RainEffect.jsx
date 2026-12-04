@@ -352,8 +352,8 @@ export default function RainEffect() {
         />
       )}
 
-      {/* Atmospheric FX Controller Pill (Top right desktop control matching user screenshot) */}
-      <div className="fixed top-20 right-4 sm:right-6 pointer-events-auto z-40">
+      {/* Atmospheric FX Controller Pill (Bottom-left on mobile, top-right on desktop) */}
+      <div className="fixed bottom-5 left-4 sm:bottom-auto sm:left-auto sm:top-20 sm:right-6 pointer-events-auto z-40">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -379,7 +379,7 @@ export default function RainEffect() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute right-0 top-full mt-3 w-64 p-3.5 bg-white/95 dark:bg-[#111420]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 dark:border-white/10 text-gray-800 dark:text-zinc-200 space-y-3.5 z-50 select-none"
+              className="absolute left-0 bottom-full mb-3 sm:left-auto sm:right-0 sm:bottom-auto sm:top-full sm:mt-3 w-64 p-3.5 bg-white/95 dark:bg-[#111420]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-amber-100 dark:border-white/10 text-gray-800 dark:text-zinc-200 space-y-3.5 z-50 select-none"
             >
               {/* Header: Atmospheric FX */}
               <div className="flex items-center justify-between pb-2.5 border-b border-gray-100 dark:border-white/10">
