@@ -59,7 +59,7 @@ export default function Footer() {
               <a
                 href={linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors text-sm font-semibold"
               >
                 LinkedIn
@@ -67,7 +67,7 @@ export default function Footer() {
               <a
                 href={github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-gray-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors text-sm font-semibold"
               >
                 GitHub

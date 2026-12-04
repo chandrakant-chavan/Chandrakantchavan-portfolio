@@ -169,7 +169,7 @@ export default function Navbar({ activeSection, setActiveSection }) {
           <a
             href={personalInfo.socials?.linkedin || "https://www.linkedin.com/in/chandrakant-chavan-5572563b3"}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             aria-label="Visit LinkedIn Profile"
             className="p-2 rounded-full text-gray-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 hover:scale-110 active:scale-95 transition-all duration-200"
             title="LinkedIn"
@@ -180,7 +180,7 @@ export default function Navbar({ activeSection, setActiveSection }) {
           <a
             href={personalInfo.socials?.github || "https://github.com/chandrakant-chavan"}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             aria-label="Visit GitHub Profile"
             className="p-2 rounded-full text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 hover:scale-110 active:scale-95 transition-all duration-200"
             title="GitHub"
