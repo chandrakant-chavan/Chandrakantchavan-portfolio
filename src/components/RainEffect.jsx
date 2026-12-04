@@ -249,7 +249,7 @@ export default function RainEffect() {
         contain: "paint"
       }}
     >
-      {/* Floating Tech Atmosphere Badges */}
+      {/* Floating Tech Atmosphere Badges (matched to reference repo) */}
       {techAtmosphereActive && (
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden select-none block"
@@ -260,50 +260,50 @@ export default function RainEffect() {
             contain: "paint"
           }}
         >
-          {/* Badge 1: <developer /> */}
+          {/* Tech Glyph 1: <developer /> - Upper Left to Right */}
           <motion.div
-            className="absolute top-4 sm:top-7 select-none pointer-events-none will-change-transform"
-            initial={{ x: "-10vw" }}
-            animate={{ x: "105vw" }}
+            className="absolute top-4 sm:top-7 select-none pointer-events-none"
+            initial={{ x: "-20vw" }}
+            animate={{ x: "110vw" }}
             transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-amber-300/65 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-bold shadow-sm">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-amber-300/40 dark:border-amber-500/35 text-amber-700/80 dark:text-amber-300/90 font-mono text-[11px] font-semibold shadow-sm hover:shadow-md transition-shadow">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>&lt;developer /&gt;</span>
+              <span>{"<developer />"}</span>
             </div>
           </motion.div>
 
-          {/* Badge 2: { AI / ML } */}
+          {/* Tech Glyph 2: { AI / ML } - Upper Right to Left */}
           <motion.div
-            className="absolute top-10 sm:top-14 select-none pointer-events-none will-change-transform"
-            initial={{ x: "105vw" }}
-            animate={{ x: "-20vw" }}
-            transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+            className="absolute top-10 sm:top-14 select-none pointer-events-none hidden sm:block"
+            initial={{ x: "110vw" }}
+            animate={{ x: "-25vw" }}
+            transition={{ duration: 75, repeat: Infinity, ease: "linear", delay: 5 }}
           >
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-yellow-300/65 dark:border-yellow-500/40 text-yellow-700 dark:text-yellow-300 font-mono text-[11px] font-bold shadow-sm">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-yellow-300/40 dark:border-yellow-500/35 text-yellow-700/80 dark:text-yellow-300/90 font-mono text-[11px] font-semibold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
-              <span>{`{ AI / ML }`}</span>
+              <span>{"{ AI / ML }"}</span>
             </div>
           </motion.div>
 
-          {/* Badge 3: () => deploy() */}
+          {/* Tech Glyph 3: () => deploy() - Gliding across center */}
           <motion.div
-            className="absolute top-2 sm:top-4 select-none pointer-events-none will-change-transform"
-            initial={{ x: "-15vw" }}
-            animate={{ x: "105vw" }}
-            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 2 }}
+            className="absolute top-2 sm:top-4 select-none pointer-events-none"
+            initial={{ x: "25vw" }}
+            animate={{ x: "115vw" }}
+            transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300/85 font-mono text-[10px] font-medium shadow-xs">
-              <span>() =&gt; deploy()</span>
+              <span>{"() => deploy()"}</span>
             </div>
           </motion.div>
 
-          {/* Badge 4: React 19 */}
+          {/* Tech Glyph 4: React 19 - Subtle drifting badge */}
           <motion.div
-            className="absolute top-16 sm:top-24 select-none pointer-events-none will-change-transform"
-            initial={{ x: "105vw" }}
+            className="absolute top-16 sm:top-24 select-none pointer-events-none hidden sm:block"
+            initial={{ x: "80vw" }}
             animate={{ x: "-20vw" }}
-            transition={{ duration: 90, repeat: Infinity, ease: "linear", delay: 4 }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300/85 font-mono text-[10px] font-medium shadow-xs">
               <span className="text-cyan-500">⚛</span>
@@ -311,24 +311,24 @@ export default function RainEffect() {
             </div>
           </motion.div>
 
-          {/* Badge 5: // 01001001 */}
+          {/* Tech Glyph 5: // 01001001 - Binary Matrix accent */}
           <motion.div
-            className="absolute top-6 sm:top-10 select-none pointer-events-none will-change-transform"
-            initial={{ x: "-15vw" }}
-            animate={{ x: "105vw" }}
-            transition={{ duration: 85, repeat: Infinity, ease: "linear", delay: 5 }}
+            className="absolute top-6 sm:top-10 select-none pointer-events-none"
+            initial={{ x: "50vw" }}
+            animate={{ x: "110vw" }}
+            transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
           >
             <div className="px-2 py-0.5 rounded-md bg-amber-50/60 dark:bg-[#111420]/65 backdrop-blur-xs border border-amber-200/30 dark:border-amber-500/25 text-amber-600/60 dark:text-amber-400/70 font-mono text-[9px] tracking-wider">
-              // 01001001
+              {"// 01001001"}
             </div>
           </motion.div>
 
-          {/* Badge 6: λ full-stack */}
+          {/* Tech Glyph 6: λ full-stack */}
           <motion.div
-            className="absolute top-8 sm:top-12 select-none pointer-events-none will-change-transform"
-            initial={{ x: "105vw" }}
-            animate={{ x: "-20vw" }}
-            transition={{ duration: 88, repeat: Infinity, ease: "linear", delay: 1 }}
+            className="absolute top-8 sm:top-12 select-none pointer-events-none"
+            initial={{ x: "95vw" }}
+            animate={{ x: "-25vw" }}
+            transition={{ duration: 88, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-amber-300/30 dark:border-amber-500/30 text-amber-700/70 dark:text-amber-300/80 font-mono text-[10px]">
               <span className="text-amber-500 font-bold">λ</span>
@@ -336,10 +336,10 @@ export default function RainEffect() {
             </div>
           </motion.div>
 
-          {/* Glowing ambient particle dots */}
-          <div className="absolute top-[16%] left-[20%] w-2 h-2 rounded-full bg-amber-400/40 blur-[1px] animate-pulse" />
-          <div className="absolute top-[25%] right-[25%] w-1.5 h-1.5 rounded-full bg-yellow-400/50 blur-[1px] animate-ping" />
-          <div className="absolute top-[12%] right-[33%] w-1 h-1 rounded-full bg-orange-400/45 blur-[0.5px] animate-pulse" />
+          {/* Subtle Ambient Tech Particles / Glowing Circuit Nodes */}
+          <div className="absolute top-1/6 left-1/5 w-2 h-2 rounded-full bg-amber-400/40 blur-[1px] animate-pulse" />
+          <div className="absolute top-1/4 right-1/4 w-1.5 h-1.5 rounded-full bg-yellow-400/50 blur-[1px] animate-ping" />
+          <div className="absolute top-1/8 right-1/3 w-1 h-1 rounded-full bg-orange-400/45 blur-[0.5px] animate-pulse" />
         </div>
       )}
 
