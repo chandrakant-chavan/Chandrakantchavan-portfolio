@@ -210,14 +210,6 @@ a {
   20%, 60% { transform: translateX(-6px); }
   40%, 80% { transform: translateX(6px); }
 }
-@keyframes tech-drift-ltr {
-  0% { transform: translate3d(-260px, 0, 0); }
-  100% { transform: translate3d(calc(100vw + 60px), 0, 0); }
-}
-@keyframes tech-drift-rtl {
-  0% { transform: translate3d(calc(100vw + 60px), 0, 0); }
-  100% { transform: translate3d(-260px, 0, 0); }
-}
 
 @layer utilities {
   .animate-float-gentle { animation: float-gentle 4s ease-in-out infinite; will-change: transform; }

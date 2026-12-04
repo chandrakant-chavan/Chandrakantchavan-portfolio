@@ -232,7 +232,7 @@ export default function RainEffect() {
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none z-[35] overflow-hidden"
+      className="fixed inset-0 pointer-events-none z-[80] overflow-hidden"
       style={{
         maxWidth: "100vw",
         width: "100vw",
@@ -240,7 +240,7 @@ export default function RainEffect() {
         contain: "paint"
       }}
     >
-      {/* Floating Tech Atmosphere Badges — 6 dedicated non-overlapping lanes below navbar */}
+      {/* Floating Tech Atmosphere Badges */}
       {techAtmosphereActive && (
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden select-none block"
@@ -251,69 +251,81 @@ export default function RainEffect() {
             contain: "paint"
           }}
         >
-          {/* Lane 1: <developer /> */}
-          <div
-            className="absolute left-0 top-[78px] sm:top-[84px] select-none pointer-events-none will-change-transform"
-            style={{ animation: "tech-drift-ltr 52s linear -8s infinite" }}
+          {/* Badge 1: <developer /> */}
+          <motion.div
+            className="absolute top-4 sm:top-7 select-none pointer-events-none will-change-transform"
+            initial={{ x: "-10vw" }}
+            animate={{ x: "105vw" }}
+            transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-amber-300/65 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-bold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>&lt;developer /&gt;</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Lane 2: { AI / ML } */}
-          <div
-            className="absolute left-0 top-[116px] sm:top-[122px] select-none pointer-events-none will-change-transform"
-            style={{ animation: "tech-drift-rtl 58s linear -16s infinite" }}
+          {/* Badge 2: { AI / ML } */}
+          <motion.div
+            className="absolute top-10 sm:top-14 select-none pointer-events-none will-change-transform"
+            initial={{ x: "105vw" }}
+            animate={{ x: "-20vw" }}
+            transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
           >
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf8] dark:bg-[#111420]/95 border border-yellow-300/65 dark:border-yellow-500/40 text-yellow-700 dark:text-yellow-300 font-mono text-[11px] font-bold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
               <span>{`{ AI / ML }`}</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Lane 3: () => deploy() */}
-          <div
-            className="absolute left-0 top-[154px] sm:top-[160px] select-none pointer-events-none will-change-transform"
-            style={{ animation: "tech-drift-ltr 64s linear -34s infinite" }}
+          {/* Badge 3: () => deploy() */}
+          <motion.div
+            className="absolute top-2 sm:top-4 select-none pointer-events-none will-change-transform"
+            initial={{ x: "-15vw" }}
+            animate={{ x: "105vw" }}
+            transition={{ duration: 80, repeat: Infinity, ease: "linear", delay: 2 }}
           >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-orange-300/35 dark:border-orange-500/30 text-orange-700/80 dark:text-orange-300/85 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-orange-300/30 dark:border-orange-500/30 text-orange-700/75 dark:text-orange-300/85 font-mono text-[10px] font-medium shadow-xs">
               <span>() =&gt; deploy()</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Lane 4: λ full-stack */}
-          <div
-            className="absolute left-0 top-[192px] sm:top-[198px] select-none pointer-events-none will-change-transform"
-            style={{ animation: "tech-drift-rtl 60s linear -44s infinite" }}
+          {/* Badge 4: React 19 */}
+          <motion.div
+            className="absolute top-16 sm:top-24 select-none pointer-events-none will-change-transform"
+            initial={{ x: "105vw" }}
+            animate={{ x: "-20vw" }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear", delay: 4 }}
           >
-            <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-amber-300/35 dark:border-amber-500/30 text-amber-700/75 dark:text-amber-300/85 font-mono text-[10px] shadow-xs">
-              <span className="text-amber-500 font-bold">λ</span>
-              <span>full-stack</span>
-            </div>
-          </div>
-
-          {/* Lane 5: React 19 */}
-          <div
-            className="hidden sm:block absolute left-0 top-[236px] select-none pointer-events-none will-change-transform"
-            style={{ animation: "tech-drift-ltr 70s linear -56s infinite" }}
-          >
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#111420]/75 backdrop-blur-md border border-cyan-300/40 dark:border-cyan-500/30 text-cyan-800/80 dark:text-cyan-300/85 font-mono text-[10px] font-medium shadow-xs">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-cyan-300/35 dark:border-cyan-500/30 text-cyan-800/75 dark:text-cyan-300/85 font-mono text-[10px] font-medium shadow-xs">
               <span className="text-cyan-500">⚛</span>
               <span>React 19</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Lane 6: // 01001001 */}
-          <div
-            className="hidden sm:block absolute left-0 top-[274px] select-none pointer-events-none will-change-transform"
-            style={{ animation: "tech-drift-rtl 66s linear -6s infinite" }}
+          {/* Badge 5: // 01001001 */}
+          <motion.div
+            className="absolute top-6 sm:top-10 select-none pointer-events-none will-change-transform"
+            initial={{ x: "-15vw" }}
+            animate={{ x: "105vw" }}
+            transition={{ duration: 85, repeat: Infinity, ease: "linear", delay: 5 }}
           >
-            <div className="px-2 py-0.5 rounded-md bg-amber-50/70 dark:bg-[#111420]/70 backdrop-blur-xs border border-amber-200/35 dark:border-amber-500/25 text-amber-600/65 dark:text-amber-400/75 font-mono text-[9px] tracking-wider">
+            <div className="px-2 py-0.5 rounded-md bg-amber-50/60 dark:bg-[#111420]/65 backdrop-blur-xs border border-amber-200/30 dark:border-amber-500/25 text-amber-600/60 dark:text-amber-400/70 font-mono text-[9px] tracking-wider">
               // 01001001
             </div>
-          </div>
+          </motion.div>
+
+          {/* Badge 6: λ full-stack */}
+          <motion.div
+            className="absolute top-8 sm:top-12 select-none pointer-events-none will-change-transform"
+            initial={{ x: "105vw" }}
+            animate={{ x: "-20vw" }}
+            transition={{ duration: 88, repeat: Infinity, ease: "linear", delay: 1 }}
+          >
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#111420]/70 backdrop-blur-md border border-amber-300/30 dark:border-amber-500/30 text-amber-700/70 dark:text-amber-300/80 font-mono text-[10px]">
+              <span className="text-amber-500 font-bold">λ</span>
+              <span>full-stack</span>
+            </div>
+          </motion.div>
 
           {/* Glowing ambient particle dots */}
           <div className="absolute top-[16%] left-[20%] w-2 h-2 rounded-full bg-amber-400/40 blur-[1px] animate-pulse" />
