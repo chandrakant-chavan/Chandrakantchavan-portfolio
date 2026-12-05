@@ -233,7 +233,7 @@ export default function Hero() {
                   window.scrollTo({ top, behavior: "smooth" });
                 }
               }}
-              className="group relative px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-white rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:from-amber-600 hover:to-yellow-600 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/45 cursor-pointer w-full min-[400px]:w-auto"
+              className="shimmer-hover-trigger overflow-hidden group relative px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-white rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:from-amber-600 hover:to-yellow-600 hover:scale-[1.03] active:scale-[0.96] transition-all duration-300 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/45 cursor-pointer w-full min-[400px]:w-auto"
             >
               <span>View My Work</span>
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -242,7 +242,7 @@ export default function Hero() {
             <a
               href={personalInfo.resumeUrl || "/resume.pdf"}
               download="Chandrakant_Chavan_Resume.pdf"
-              className="group px-6 sm:px-8 py-3.5 sm:py-4 border border-gray-200/80 dark:border-white/15 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-sm text-gray-900 dark:text-zinc-100 rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:border-amber-400 dark:hover:border-amber-400/60 hover:bg-white dark:hover:bg-[#161a29] hover:text-amber-600 dark:hover:text-amber-400 hover:scale-[1.02] active:scale-[0.98] shadow-sm dark:shadow-[0_4px_16px_rgba(0,0,0,0.35)] hover:shadow-md transition-all duration-300 cursor-pointer w-full min-[400px]:w-auto"
+              className="group px-6 sm:px-8 py-3.5 sm:py-4 border border-gray-200/80 dark:border-white/15 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-sm text-gray-900 dark:text-zinc-100 rounded-2xl font-bold font-display tracking-tight text-sm sm:text-base flex items-center justify-center gap-2 hover:border-amber-400 dark:hover:border-amber-400/60 hover:bg-white dark:hover:bg-[#161a29] hover:text-amber-600 dark:hover:text-amber-400 hover:scale-[1.03] active:scale-[0.96] shadow-sm dark:shadow-[0_4px_16px_rgba(0,0,0,0.35)] hover:shadow-md transition-all duration-300 cursor-pointer w-full min-[400px]:w-auto"
             >
               <Download className="w-5 h-5 text-amber-500 group-hover:translate-y-0.5 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-all" />
               <span>Resume</span>

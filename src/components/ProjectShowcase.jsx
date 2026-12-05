@@ -112,10 +112,10 @@ export default function ProjectShowcase() {
           return (
             <motion.div
               key={proj.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "120px" }}
-              transition={{ duration: 0.35, delay: Math.min(0.04 * idx, 0.16) }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
               className="h-full"
             >
               <TiltCard
@@ -137,7 +137,7 @@ export default function ProjectShowcase() {
                         decoding="async"
                         width="400"
                         height="225"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 transform-gpu"
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23374151" width="400" height="300"/%3E%3Ctext fill="%239CA3AF" font-family="sans-serif" font-size="18" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage unavailable%3C/text%3E%3C/svg%3E';
@@ -217,13 +217,17 @@ export default function ProjectShowcase() {
 
                     {/* Tech pills */}
                     <div className="flex flex-wrap gap-1.5 mb-4">
-                      {proj.technologies.slice(0, isMobile ? 3 : proj.technologies.length).map((tech) => (
-                        <span
+                      {proj.technologies.slice(0, isMobile ? 3 : proj.technologies.length).map((tech, techIdx) => (
+                        <motion.span
                           key={tech}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.3, delay: techIdx * 0.05 }}
                           className="font-mono px-2.5 py-1 bg-gray-50 dark:bg-white/[0.04] border border-gray-200/70 dark:border-white/10 text-gray-700 dark:text-zinc-300 text-[11px] font-medium rounded-lg shadow-sm hover:border-amber-300 dark:hover:border-amber-500/40 hover:bg-amber-50/60 dark:hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"
                         >
                           {tech}
-                        </span>
+                        </motion.span>
                       ))}
                       {isMobile && proj.technologies.length > 3 && (
                         <span className="font-mono px-2.5 py-1 bg-gray-50 dark:bg-white/[0.04] border border-gray-200/70 dark:border-white/10 text-gray-500 dark:text-zinc-400 text-[11px] font-medium rounded-lg shadow-sm">
@@ -303,10 +307,10 @@ export default function ProjectShowcase() {
               </div>
 
               <motion.div
-                initial={{ scale: 0.95, opacity: 0, y: 14 }}
+                initial={{ scale: 0.9, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.95, opacity: 0, y: 14 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
                 className="relative max-w-5xl w-full bg-white dark:bg-[#0e111b] border border-gray-200/80 dark:border-white/10 rounded-3xl overflow-y-auto lg:overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col lg:flex-row max-h-[92vh]"
                 onClick={(e) => e.stopPropagation()}
               >

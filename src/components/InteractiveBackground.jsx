@@ -8,8 +8,8 @@ export default function InteractiveBackground() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springX = useSpring(mouseX, { stiffness: 60, damping: 25 });
-  const springY = useSpring(mouseY, { stiffness: 60, damping: 25 });
+  const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
+  const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
 
   const handleMouseMove = useCallback((e) => {
     // Subtle parallax offset (-25px to +25px)
@@ -53,26 +53,26 @@ export default function InteractiveBackground() {
         }}
       />
 
-      {/* Floating subtle ambient particles */}
-      {[...Array(4)].map((_, i) => (
+      {/* Floating orbs matching reference portfolio */}
+      {[...Array(5)].map((_, i) => (
         <motion.div
           key={i}
-          className="fixed w-2 h-2 bg-amber-400 rounded-full opacity-35 will-change-transform"
+          className="fixed w-2 h-2 bg-amber-400 rounded-full opacity-40 will-change-transform"
           style={{
-            left: `${20 + 20 * i}%`,
-            top: `${25 + (i % 2) * 45}%`
+            left: `${20 + 15 * i}%`,
+            top: `${30 + (i % 2) * 40}%`
           }}
           animate={{
-            x: [0, 20, -15, 0],
-            y: [0, -15, 20, 0],
-            scale: [1, 1.15, 0.9, 1],
-            opacity: [0.3, 0.6, 0.25, 0.3]
+            x: [0, 30, -20, 0],
+            y: [0, -20, 30, 0],
+            scale: [1, 1.2, 0.8, 1],
+            opacity: [0.4, 0.8, 0.3, 0.4]
           }}
           transition={{
-            duration: 10 + 2 * i,
+            duration: 8 + 2 * i,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 0.8 * i
+            delay: 0.5 * i
           }}
         />
       ))}

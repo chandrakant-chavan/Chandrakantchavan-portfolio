@@ -6,11 +6,11 @@ export default function MouseFollower() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const springXFast = useSpring(mouseX, { stiffness: 600, damping: 35, mass: 0.1 });
-  const springYFast = useSpring(mouseY, { stiffness: 600, damping: 35, mass: 0.1 });
+  const springXFast = useSpring(mouseX, { stiffness: 500, damping: 30 });
+  const springYFast = useSpring(mouseY, { stiffness: 500, damping: 30 });
 
-  const springXSlow = useSpring(mouseX, { stiffness: 180, damping: 24, mass: 0.3 });
-  const springYSlow = useSpring(mouseY, { stiffness: 180, damping: 24, mass: 0.3 });
+  const springXSlow = useSpring(mouseX, { stiffness: 150, damping: 20 });
+  const springYSlow = useSpring(mouseY, { stiffness: 150, damping: 20 });
 
   useEffect(() => {
     const handleMove = (e) => {

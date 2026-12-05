@@ -60,10 +60,10 @@ export default function CertificationsSection() {
         {certifications.map((cert, idx) => (
           <motion.div
             key={cert.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "120px" }}
-            transition={{ duration: 0.35, delay: Math.min(0.03 * idx, 0.15) }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: idx * 0.08 }}
             className="h-full"
           >
             <TiltCard
@@ -82,7 +82,7 @@ export default function CertificationsSection() {
                         width="400"
                         height="280"
                         decoding="async"
-                        className="w-full h-36 md:h-44 object-contain object-center rounded-xl group-hover:scale-105 transition-transform duration-500 bg-white transform-gpu"
+                        className="w-full h-36 md:h-44 object-contain object-center rounded-xl group-hover:scale-105 transition-transform duration-700 bg-white transform-gpu"
                         loading="eager"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
@@ -138,10 +138,10 @@ export default function CertificationsSection() {
             onClick={() => setSelectedCert(null)}
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 14 }}
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 14 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="relative max-w-4xl w-full bg-white dark:bg-[#111420] rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] border border-gray-100 dark:border-white/10"
               onClick={(e) => e.stopPropagation()}
             >

@@ -102,10 +102,10 @@ export default function ServicesSection() {
           return (
             <motion.div
               key={svc.id || idx}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "100px" }}
-              transition={{ duration: 0.35, delay: Math.min(0.04 * idx, 0.16) }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
               className="h-full"
             >
               <TiltCard
@@ -115,7 +115,7 @@ export default function ServicesSection() {
               >
                 <div>
                   {/* Top Squircle Icon Badge */}
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${gradient} text-white shadow-md shadow-amber-500/20 mb-6 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300`}>
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${gradient} text-white shadow-md shadow-amber-500/20 mb-6 group-hover:scale-105 group-hover:rotate-6 transition-transform duration-300`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
 
@@ -143,19 +143,48 @@ export default function ServicesSection() {
                   </div>
                 </div>
 
-                {/* Wide Amber Inquire Button (Matching Reference Screenshot) */}
-                <button
+                {/* Wide Amber Inquire Button (Matching Reference Animation) */}
+                <motion.button
                   onClick={() => handleSelectService(svc.title)}
-                  className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-md shadow-amber-500/20 hover:shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer mt-auto"
+                  className="shimmer-hover-trigger w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-bold font-display text-xs sm:text-sm shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/35 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer mt-auto"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   <span>Inquire About Service</span>
-                  <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
-                </button>
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                </motion.button>
               </TiltCard>
             </motion.div>
           );
         })}
       </div>
+
+      {/* Call to Action Banner matching reference portfolio */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+        className="text-center mt-12 md:mt-16"
+      >
+        <motion.button
+          onClick={() => handleSelectService("New Project Consultation")}
+          className="shimmer-hover-trigger px-8 py-4 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-white rounded-2xl font-bold font-display text-sm sm:text-base hover:from-amber-600 hover:to-yellow-600 shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/40 transition-all duration-300 cursor-pointer inline-flex items-center gap-3 mx-auto"
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.96 }}
+        >
+          <span>Start Your Project</span>
+          <motion.span
+            animate={{ x: [0, 5, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            →
+          </motion.span>
+        </motion.button>
+        <p className="font-sans text-gray-600 dark:text-zinc-400 text-sm mt-4 font-medium">
+          Let&apos;s discuss how I can help bring your vision to life.
+        </p>
+      </motion.div>
     </div>
   );
 }
