@@ -358,8 +358,8 @@ export default function RainEffect() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setSettingsOpen(!settingsOpen)}
-          className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full border transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer ${rainActive
-            ? "bg-amber-50/90 dark:bg-[#111420]/90 text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-500/40 hover:bg-amber-100 dark:hover:bg-[#171b2b] shadow-amber-500/15"
+          className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full backdrop-blur-md border transition-all duration-300 shadow-lg flex items-center justify-center cursor-pointer ${rainActive
+            ? "bg-white/95 sm:bg-amber-50/90 dark:bg-[#111420]/90 text-amber-500 dark:text-amber-400 border-amber-200/80 sm:border-amber-300 dark:border-amber-500/40 hover:bg-white sm:hover:bg-amber-100 dark:hover:bg-[#171b2b] shadow-amber-500/10 sm:shadow-amber-500/15"
             : "bg-white/90 dark:bg-[#111420]/90 text-gray-400 dark:text-zinc-500 border-gray-200 dark:border-white/10 hover:text-gray-600 dark:hover:text-zinc-300"
             }`}
           title="Atmospheric Weather Controls"
