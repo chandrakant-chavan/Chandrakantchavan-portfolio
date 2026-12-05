@@ -46,6 +46,9 @@ function Brain({ size = 22, ...props }) {
   );
 }
 
+const techChipBase =
+  "font-mono px-2 py-0.5 rounded-md text-xs font-semibold inline-block border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm cursor-default";
+
 const coreValues = [
   {
     icon: Heart,
@@ -97,48 +100,80 @@ export default function AboutSection() {
     <div className="relative w-full max-w-7xl mx-auto">
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         className="text-center mb-10 md:mb-16"
       >
-        <div className="inline-flex items-center gap-2 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 rounded-full px-5 py-2 mb-4 shadow-sm">
+        <motion.div
+          whileHover={{ scale: 1.04, y: -2 }}
+          transition={{ type: "spring", stiffness: 350, damping: 22 }}
+          className="inline-flex items-center gap-2 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 rounded-full px-5 py-2 mb-4 shadow-sm cursor-default"
+        >
           <User className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           <span className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 font-semibold font-mono tracking-tight">
             Biography & Background
           </span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent tracking-tight">
+        </motion.div>
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent tracking-tight"
+        >
           About Me
-        </h2>
-        <p className="font-sans text-sm sm:text-lg text-gray-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="font-sans text-sm sm:text-lg text-gray-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed"
+        >
           An AI/ML-focused software engineer specializing in{" "}
           <span className="bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-400 dark:to-yellow-400 bg-clip-text text-transparent font-semibold">
             real-time computer vision & Edge AI
           </span>{" "}
           alongside modern full-stack web engineering.
-        </p>
+        </motion.p>
       </motion.div>
 
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
         {/* Left Column: My Journey & Values */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -36 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "80px" }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-6"
         >
           {/* Card: My Journey */}
-          <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] relative overflow-hidden transition-colors duration-300">
-            <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600" />
+          <motion.div
+            whileHover={{ y: -3 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
+            className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:border-amber-200/70 dark:hover:border-amber-500/30 hover:shadow-[-4px_-4px_14px_rgba(255,255,255,1),6px_10px_24px_rgba(245,158,11,0.08)] relative overflow-hidden transition-all duration-300"
+          >
+            <motion.div
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600 origin-top"
+            />
             <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               My Journey
             </h3>
             <div className="space-y-5 text-gray-700 dark:text-zinc-300 font-sans text-sm md:text-base">
-              <p className="leading-relaxed">
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="leading-relaxed"
+              >
                 <span className="font-display bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-400 dark:to-yellow-400 bg-clip-text text-transparent font-bold text-lg">
                   Hi, I'm Chandrakant Chavan
                 </span>{" "}
@@ -147,24 +182,30 @@ export default function AboutSection() {
                   BCA graduate (2026)
                 </span>{" "}
                 with hands-on experience in real-time computer vision (
-                <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/35`}>
                   YOLOv11
                 </span>
                 ,{" "}
-                <span className="font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-500/15 border-emerald-200/70 dark:border-emerald-500/35`}>
                   PyTorch
                 </span>
                 ,{" "}
-                <span className="font-mono text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border border-yellow-200/70 dark:border-yellow-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border-yellow-200/70 dark:border-yellow-500/35`}>
                   ONNX Runtime Web
                 </span>
                 , SAHI),{" "}
-                <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/35`}>
                   Python / FastAPI
                 </span>
                 , and modern frontend technologies.
-              </p>
-              <p className="leading-relaxed">
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="leading-relaxed"
+              >
                 Graduated with a{" "}
                 <span className="font-semibold text-gray-900 dark:text-white">
                   Bachelor of Computer Applications (BCA)
@@ -175,22 +216,28 @@ export default function AboutSection() {
                 </span>{" "}
                 (affiliated with Rani Channamma University, Belagavi, RCUB, Karnataka) with an academic aggregate of{" "}
                 <span className="font-bold text-amber-600 dark:text-amber-400">7.94 CGPA</span>. My core foundation includes Data Structures & Algorithms, DBMS, Web Technologies, Software Engineering, OOP, and AI.
-              </p>
-              <p className="leading-relaxed">
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="leading-relaxed"
+              >
                 Completed an internship as a{" "}
                 <span className="font-bold text-amber-600 dark:text-amber-400">
                   Java Full Stack Intern at MTD, Mysuru
                 </span>
                 , developing full-stack web modules using{" "}
-                <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/35`}>
                   React.js
                 </span>
                 ,{" "}
-                <span className="font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-500/15 border-emerald-200/70 dark:border-emerald-500/35`}>
                   Spring Boot
                 </span>
                 , and{" "}
-                <span className="font-mono text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border border-yellow-200/70 dark:border-yellow-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                <span className={`${techChipBase} text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border-yellow-200/70 dark:border-yellow-500/35`}>
                   MongoDB
                 </span>
                 . Architected cutting-edge solutions including{" "}
@@ -198,9 +245,9 @@ export default function AboutSection() {
                   NeuralEye 3D Intelligence
                 </span>{" "}
                 (35+ FPS Edge AI object detection), Campus Helpdesk System with role-based access, FitForge, and CrazyBoy Creative AI Prompts.
-              </p>
+              </motion.p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Core Values */}
           <div className="space-y-3.5">
@@ -212,14 +259,14 @@ export default function AboutSection() {
               return (
                 <motion.div
                   key={val.title}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "60px" }}
-                  transition={{ duration: 0.35, delay: Math.min(0.06 * idx, 0.18) }}
-                  whileHover={{ y: -3, scale: 1.01 }}
-                  className="flex items-start gap-4 p-4 sm:p-5 bg-white dark:bg-[#111420] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
+                  initial={{ opacity: 0, x: -24, y: 10 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: 0.09 * idx, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -4, x: 4, scale: 1.01 }}
+                  className="flex items-start gap-4 p-4 sm:p-5 bg-white dark:bg-[#111420] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:border-amber-200/70 hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                 >
-                  <div className="p-3 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/50 dark:border-amber-500/25 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 group-hover:scale-110 group-hover:bg-amber-100/80 dark:group-hover:bg-amber-500/20 transition-all">
+                  <div className="p-3 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/50 dark:border-amber-500/25 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-amber-100/80 dark:group-hover:bg-amber-500/20 transition-all duration-300">
                     <Icon size={20} />
                   </div>
                   <div>
@@ -238,13 +285,13 @@ export default function AboutSection() {
 
         {/* Right Column: Work Experience Highlight */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: 36 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "80px" }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-6"
         >
-          <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300">
+          <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:border-amber-200/70 dark:hover:border-amber-500/30 transition-all duration-300">
             <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               Verified Industry Experience
             </h3>
@@ -254,13 +301,14 @@ export default function AboutSection() {
                 return (
                   <motion.div
                     key={exp.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    className="flex items-start gap-4 p-5 bg-white dark:bg-white/[0.03] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] dark:hover:border-amber-500/35 hover:-translate-y-0.5 transition-all duration-300 group"
+                    initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    className="flex items-start gap-4 p-5 bg-white dark:bg-white/[0.03] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:border-amber-200/80 hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                   >
-                    <div className="p-3 rounded-full bg-gray-50 dark:bg-white/[0.05] border border-gray-100 dark:border-white/[0.08] group-hover:scale-110 transition-transform duration-300 shrink-0">
+                    <div className="p-3 rounded-full bg-gray-50 dark:bg-white/[0.05] border border-gray-100 dark:border-white/[0.08] group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shrink-0">
                       <Icon size={22} style={{ color: exp.color }} />
                     </div>
                     <div className="flex-1">
@@ -268,7 +316,7 @@ export default function AboutSection() {
                         <h4 className="font-display font-semibold text-gray-900 dark:text-white text-base sm:text-lg group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-300">
                           {exp.title}
                         </h4>
-                        <span className="font-mono text-xs font-bold px-3 py-1 rounded-full text-white shadow-sm bg-gradient-to-r from-amber-500 to-yellow-500 whitespace-nowrap shrink-0 self-start tracking-wide">
+                        <span className="font-mono text-xs font-bold px-3 py-1 rounded-full text-white shadow-sm bg-gradient-to-r from-amber-500 to-yellow-500 whitespace-nowrap shrink-0 self-start tracking-wide group-hover:scale-105 group-hover:shadow-md transition-all duration-300">
                           {exp.year}
                         </span>
                       </div>
@@ -287,11 +335,13 @@ export default function AboutSection() {
             {statsData.map((stat, idx) => (
               <motion.div
                 key={stat.label + idx}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 * idx }}
-                className="relative overflow-hidden bg-white dark:bg-[#111420] rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] dark:hover:border-amber-500/35 hover:-translate-y-1 text-center transition-all duration-300 group before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-400 before:to-yellow-500 before:opacity-0 group-hover:before:opacity-100 before:transition-opacity"
+                initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.08 * idx }}
+                whileHover={{ y: -5, scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                className="relative overflow-hidden bg-white dark:bg-[#111420] rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:border-amber-200/70 hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 text-center transition-all duration-300 group cursor-default before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-400 before:to-yellow-500 before:opacity-0 group-hover:before:opacity-100 before:transition-opacity"
               >
                 <div
                   className={`text-3xl md:text-4xl font-display font-extrabold tracking-tight mb-1.5 group-hover:scale-105 transition-transform duration-300 ${stat.statClass}`}
@@ -308,11 +358,12 @@ export default function AboutSection() {
 
           {/* Languages Known Card matching exact user screenshot */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="bg-white dark:bg-[#111420] rounded-3xl p-5 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] dark:hover:border-amber-500/35 transition-all duration-300"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -3 }}
+            className="bg-white dark:bg-[#111420] rounded-3xl p-5 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:border-amber-200/70 hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300"
           >
             <div className="flex items-center gap-2.5 mb-4">
               <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
@@ -324,9 +375,14 @@ export default function AboutSection() {
             </div>
 
             <div className="flex flex-wrap gap-2 md:gap-3">
-              {languages.map((lang) => (
-                <span
+              {languages.map((lang, idx) => (
+                <motion.span
                   key={lang.name}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: 0.06 * idx }}
+                  whileHover={{ y: -2, scale: 1.04 }}
                   className="inline-flex items-center gap-2 px-3.5 py-2 bg-gray-50/80 dark:bg-white/[0.04] hover:bg-amber-50/70 dark:hover:bg-amber-500/10 border border-gray-200/70 dark:border-white/10 hover:border-amber-300 dark:hover:border-amber-500/40 rounded-xl text-sm font-semibold text-gray-800 dark:text-zinc-200 hover:text-amber-800 dark:hover:text-amber-300 shadow-sm transition-all duration-200 cursor-default"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
@@ -334,7 +390,7 @@ export default function AboutSection() {
                   <span className="text-[11px] font-mono font-normal text-gray-600 dark:text-zinc-400 ml-0.5">
                     ({lang.level})
                   </span>
-                </span>
+                </motion.span>
               ))}
             </div>
 
