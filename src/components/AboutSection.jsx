@@ -5,7 +5,6 @@ import {
   Heart,
   Target,
   Sparkles,
-  Award,
   Terminal,
   Cpu,
   Layers,
@@ -27,20 +26,20 @@ const experiences = [
     title: "AI/ML & Edge AI Architect — NeuralEye 3D",
     description: "Architected a hybrid Edge AI platform integrating YOLOv11, ONNX Runtime Web, WebAssembly SIMD, WebGPU, and multi-threaded Web Workers for real-time browser object detection achieving 35+ FPS and sub-30ms latency.",
     year: "Nov 2026 – Present",
-    color: "#eab308"
+    color: "#8b5cf6"
   },
   {
     icon: Layers,
     title: "Full-Stack Project Developer & AI Creator",
     description: "Built Campus Helpdesk System with role-based access, FitForge personal workout trainer with MySQL analytics, and CrazyBoy Creative AI Prompts with OpenAI image-to-prompt generation.",
     year: "2025 – 2026",
-    color: "#f97316"
+    color: "#ef4444"
   }
 ];
 
-function Brain(props) {
+function Brain({ size = 22, ...props }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z" />
       <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z" />
     </svg>
@@ -147,7 +146,23 @@ export default function AboutSection() {
                 <span className="font-semibold text-amber-700 dark:text-amber-300">
                   BCA graduate (2026)
                 </span>{" "}
-                with hands-on experience in real-time computer vision (YOLOv11, PyTorch, ONNX Runtime Web, SAHI), Python/FastAPI, and modern frontend technologies.
+                with hands-on experience in real-time computer vision (
+                <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  YOLOv11
+                </span>
+                ,{" "}
+                <span className="font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  PyTorch
+                </span>
+                ,{" "}
+                <span className="font-mono text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border border-yellow-200/70 dark:border-yellow-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  ONNX Runtime Web
+                </span>
+                , SAHI),{" "}
+                <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  Python / FastAPI
+                </span>
+                , and modern frontend technologies.
               </p>
               <p className="leading-relaxed">
                 Graduated with a{" "}
@@ -166,7 +181,19 @@ export default function AboutSection() {
                 <span className="font-bold text-amber-600 dark:text-amber-400">
                   Java Full Stack Intern at MTD, Mysuru
                 </span>
-                , developing full-stack web modules using React.js, Spring Boot, and MongoDB. Architected cutting-edge solutions including{" "}
+                , developing full-stack web modules using{" "}
+                <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  React.js
+                </span>
+                ,{" "}
+                <span className="font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  Spring Boot
+                </span>
+                , and{" "}
+                <span className="font-mono text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border border-yellow-200/70 dark:border-yellow-500/35 px-2 py-0.5 rounded-md text-xs font-semibold inline-block">
+                  MongoDB
+                </span>
+                . Architected cutting-edge solutions including{" "}
                 <span className="font-bold text-yellow-600 dark:text-yellow-400">
                   NeuralEye 3D Intelligence
                 </span>{" "}
@@ -192,7 +219,7 @@ export default function AboutSection() {
                   whileHover={{ y: -3, scale: 1.01 }}
                   className="flex items-start gap-4 p-4 sm:p-5 bg-white dark:bg-[#111420] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/25 flex items-center justify-center text-amber-600 dark:text-amber-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="p-3 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/50 dark:border-amber-500/25 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 group-hover:scale-110 group-hover:bg-amber-100/80 dark:group-hover:bg-amber-500/20 transition-all">
                     <Icon size={20} />
                   </div>
                   <div>
@@ -217,36 +244,39 @@ export default function AboutSection() {
           transition={{ duration: 0.45 }}
           className="space-y-6"
         >
-          <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300">
-            <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight flex items-center gap-2">
-              <Award className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+          <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300">
+            <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               Verified Industry Experience
             </h3>
             <div className="space-y-4">
               {experiences.map((exp, idx) => {
                 const Icon = exp.icon;
                 return (
-                  <div
-                    key={idx}
-                    className="p-4 sm:p-5 rounded-2xl bg-gray-50/80 dark:bg-white/[0.03] border border-gray-100/90 dark:border-white/[0.06] hover:border-amber-200/80 dark:hover:border-amber-500/35 hover:bg-amber-50/30 dark:hover:bg-amber-500/[0.06] transition-all duration-300"
+                  <motion.div
+                    key={exp.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: idx * 0.1 }}
+                    className="flex items-start gap-4 p-5 bg-white dark:bg-white/[0.03] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] dark:hover:border-amber-500/35 hover:-translate-y-0.5 transition-all duration-300 group"
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                          <Icon size={18} />
-                        </div>
-                        <span className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-200/60 dark:border-amber-500/25">
+                    <div className="p-3 rounded-full bg-gray-50 dark:bg-white/[0.05] border border-gray-100 dark:border-white/[0.08] group-hover:scale-110 transition-transform duration-300 shrink-0">
+                      <Icon size={22} style={{ color: exp.color }} />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
+                        <h4 className="font-display font-semibold text-gray-900 dark:text-white text-base sm:text-lg group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-300">
+                          {exp.title}
+                        </h4>
+                        <span className="font-mono text-xs font-bold px-3 py-1 rounded-full text-white shadow-sm bg-gradient-to-r from-amber-500 to-yellow-500 whitespace-nowrap shrink-0 self-start tracking-wide">
                           {exp.year}
                         </span>
                       </div>
+                      <p className="font-sans text-xs sm:text-sm text-gray-600 dark:text-zinc-400 leading-relaxed">
+                        {exp.description}
+                      </p>
                     </div>
-                    <h4 className="font-display font-bold text-sm sm:text-base text-gray-900 dark:text-white mb-1">
-                      {exp.title}
-                    </h4>
-                    <p className="font-sans text-xs sm:text-sm text-gray-600 dark:text-zinc-400 leading-relaxed">
-                      {exp.description}
-                    </p>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
