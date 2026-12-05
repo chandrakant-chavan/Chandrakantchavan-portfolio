@@ -352,23 +352,23 @@ export default function RainEffect() {
         />
       )}
 
-      {/* Atmospheric FX Controller Pill (Bottom-left on mobile, top-right on desktop) */}
-      <div className="fixed bottom-5 left-4 sm:bottom-auto sm:left-auto sm:top-20 sm:right-6 pointer-events-auto z-40">
+      {/* Atmospheric FX Controller Pill (Mobile: bottom-20 left-4 compact p-2; Desktop: top-right) */}
+      <div className="fixed bottom-20 left-4 sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto pointer-events-auto z-40">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setSettingsOpen(!settingsOpen)}
-          className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer ${rainActive
-            ? "bg-amber-50/90 dark:bg-[#111420]/90 text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-500/40 hover:bg-amber-100 dark:hover:bg-[#171b2b] shadow-amber-500/15"
-            : "bg-white/90 dark:bg-[#111420]/90 text-gray-400 dark:text-zinc-500 border-gray-200 dark:border-white/10 hover:text-gray-600 dark:hover:text-zinc-300"
+          className={`p-2 sm:p-0 sm:w-11 sm:h-11 rounded-full backdrop-blur-md shadow-lg border transition-all duration-300 flex items-center justify-center cursor-pointer ${rainActive
+            ? "bg-white/90 dark:bg-[#111420]/90 text-amber-600 dark:text-amber-400 border-amber-200/80 dark:border-amber-500/40 shadow-amber-500/10 hover:bg-white dark:hover:bg-[#171b2b]"
+            : "bg-gray-900/80 dark:bg-[#111420]/90 text-gray-400 dark:text-zinc-500 border-gray-700 dark:border-white/10 hover:text-white dark:hover:text-zinc-300"
             }`}
           title="Atmospheric Weather Controls"
           aria-label="Toggle weather effects"
         >
           {rainActive ? (
-            <CloudRain className="w-5 h-5 text-amber-500 dark:text-amber-400" />
+            <CloudRain className="w-4 h-4 sm:w-5 sm:h-5 animate-pulse text-amber-500 dark:text-amber-400" />
           ) : (
-            <CloudOff className="w-5 h-5" />
+            <CloudOff className="w-4 h-4 sm:w-5 sm:h-5" />
           )}
         </motion.button>
 
