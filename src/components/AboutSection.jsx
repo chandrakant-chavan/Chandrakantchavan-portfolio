@@ -156,13 +156,7 @@ export default function AboutSection() {
             transition={{ type: "spring", stiffness: 280, damping: 24 }}
             className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:border-amber-200/70 dark:hover:border-amber-500/30 hover:shadow-[-4px_-4px_14px_rgba(255,255,255,1),6px_10px_24px_rgba(245,158,11,0.08)] relative overflow-hidden transition-all duration-300"
           >
-            <motion.div
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600 origin-top"
-            />
+            <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600" />
             <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               My Journey
             </h3>
