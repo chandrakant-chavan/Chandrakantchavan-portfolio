@@ -353,7 +353,7 @@ export default function RainEffect() {
       )}
 
       {/* Atmospheric FX Controller Pill (Bottom-left on mobile, top-right on desktop) */}
-      <div className="fixed bottom-16 left-4 sm:bottom-auto sm:left-auto sm:top-20 sm:right-6 pointer-events-auto z-40">
+      <div className="fixed bottom-20 left-4 sm:bottom-auto sm:left-auto sm:top-20 sm:right-6 pointer-events-auto z-40">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
