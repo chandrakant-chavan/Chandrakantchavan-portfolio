@@ -369,7 +369,7 @@ export default function ResumeChatbot() {
               alt="Ask Chandrakant AI"
               width="82"
               height="90"
-              className="w-[72px] h-[72px] sm:w-[82px] sm:h-[82px] object-contain drop-shadow-[0_8px_16px_rgba(245,158,11,0.4)] group-hover:drop-shadow-[0_12px_22px_rgba(245,158,11,0.55)] group-hover:scale-105 transition-all duration-300"
+              className="w-[56px] h-[56px] sm:w-[82px] sm:h-[82px] object-contain drop-shadow-[0_8px_16px_rgba(245,158,11,0.4)] group-hover:drop-shadow-[0_12px_22px_rgba(245,158,11,0.55)] group-hover:scale-105 transition-all duration-300"
             />
           </div>
         )}
