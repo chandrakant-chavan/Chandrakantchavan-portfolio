@@ -141,16 +141,19 @@ export default function AboutSection() {
       </motion.div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start overflow-x-clip">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
         {/* Left Column: My Journey & Values */}
-        <div className="space-y-6">
-          {/* Card: My Journey (slides gently from outside left to original position) */}
+        <motion.div
+          initial={{ opacity: 0, x: -36 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-6"
+        >
+          {/* Card: My Journey */}
           <motion.div
-            initial={{ opacity: 0, x: -65 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -3, transition: { type: "spring", stiffness: 300, damping: 24 } }}
+            whileHover={{ y: -3 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
             className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:border-amber-200/70 dark:hover:border-amber-500/30 hover:shadow-[-4px_-4px_14px_rgba(255,255,255,1),6px_10px_24px_rgba(245,158,11,0.08)] relative overflow-hidden transition-all duration-300"
           >
             <motion.div
@@ -256,11 +259,11 @@ export default function AboutSection() {
               return (
                 <motion.div
                   key={val.title}
-                  initial={{ opacity: 0, x: -45 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: 0.08 * idx, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -4, x: 4, scale: 1.01, transition: { type: "spring", stiffness: 350, damping: 22 } }}
+                  initial={{ opacity: 0, x: -24, y: 10 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: 0.09 * idx, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -4, x: 4, scale: 1.01 }}
                   className="flex items-start gap-4 p-4 sm:p-5 bg-white dark:bg-[#111420] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:border-amber-200/70 hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                 >
                   <div className="p-3 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/50 dark:border-amber-500/25 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-amber-100/80 dark:group-hover:bg-amber-500/20 transition-all duration-300">
@@ -278,17 +281,17 @@ export default function AboutSection() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Work Experience Highlight */}
-        <div className="space-y-6">
-          <motion.div
-            initial={{ opacity: 0, x: 65 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:border-amber-200/70 dark:hover:border-amber-500/30 transition-all duration-300"
-          >
+        <motion.div
+          initial={{ opacity: 0, x: 36 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-6"
+        >
+          <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:border-amber-200/70 dark:hover:border-amber-500/30 transition-all duration-300">
             <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               Verified Industry Experience
             </h3>
@@ -298,11 +301,11 @@ export default function AboutSection() {
                 return (
                   <motion.div
                     key={exp.title}
-                    initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 24, scale: 0.98 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: false, amount: 0.2 }}
-                    transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    whileHover={{ y: -4, scale: 1.01, transition: { type: "spring", stiffness: 340, damping: 22 } }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{ y: -4, scale: 1.01 }}
                     className="flex items-start gap-4 p-5 bg-white dark:bg-white/[0.03] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:border-amber-200/80 hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                   >
                     <div className="p-3 rounded-full bg-gray-50 dark:bg-white/[0.05] border border-gray-100 dark:border-white/[0.08] group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shrink-0">
@@ -325,7 +328,7 @@ export default function AboutSection() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* 4 Colorful Metric Cards matching exact user design */}
           <div className="grid grid-cols-2 gap-4">
@@ -357,9 +360,9 @@ export default function AboutSection() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -3, transition: { type: "spring", stiffness: 300, damping: 24 } }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -3 }}
             className="bg-white dark:bg-[#111420] rounded-3xl p-5 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:border-amber-200/70 hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300"
           >
             <div className="flex items-center gap-2.5 mb-4">
@@ -377,7 +380,7 @@ export default function AboutSection() {
                   key={lang.name}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.35, delay: 0.06 * idx }}
                   whileHover={{ y: -2, scale: 1.04 }}
                   className="inline-flex items-center gap-2 px-3.5 py-2 bg-gray-50/80 dark:bg-white/[0.04] hover:bg-amber-50/70 dark:hover:bg-amber-500/10 border border-gray-200/70 dark:border-white/10 hover:border-amber-300 dark:hover:border-amber-500/40 rounded-xl text-sm font-semibold text-gray-800 dark:text-zinc-200 hover:text-amber-800 dark:hover:text-amber-300 shadow-sm transition-all duration-200 cursor-default"
@@ -395,7 +398,7 @@ export default function AboutSection() {
               Multilingual proficiency enabling seamless communication with international clients and multidisciplinary agile teams.
             </p>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* 3D Timeline Section */}
