@@ -198,7 +198,7 @@ export default function Hero() {
             <span className="font-mono text-[11px] min-[380px]:text-xs sm:text-sm text-amber-700 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/30 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md font-semibold inline-block my-0.5 shadow-sm">
               scalable web applications
             </span>{" "}
-            with React, Node.js, and Flask, backed by 2+ internships and 6+ deployed projects.
+            with React, Node.js, and Flask, backed by 2 internships and 6+ deployed projects.
           </p>
 
           {/* Action buttons (Exactly matching Image 4) */}
