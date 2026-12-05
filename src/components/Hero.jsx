@@ -38,7 +38,7 @@ export default function Hero() {
   };
 
   const heroContent = (
-    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-14 md:pb-16 overflow-x-hidden max-w-[100vw] bg-gradient-to-br from-white via-amber-50/30 to-gray-50 dark:from-[#07080d] dark:via-[#0d0b14] dark:to-[#07080d] transition-colors duration-300" style={{ overflowX: "clip", contain: "paint" }}>
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-14 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-14 md:pb-16 overflow-x-hidden max-w-[100vw] bg-gradient-to-br from-white via-amber-50/30 to-gray-50 dark:from-[#07080d] dark:via-[#0d0b14] dark:to-[#07080d] transition-colors duration-300" style={{ overflowX: "clip", contain: "paint" }}>
       {/* Background patterns and glowing orbs */}
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]">
@@ -61,10 +61,10 @@ export default function Hero() {
       </div>
 
       {/* Main Grid */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-12 items-center lg:items-end">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-8 lg:gap-12 items-center lg:items-end">
         {/* Profile Image (Right on desktop, top on mobile) */}
-        <div className="flex justify-center items-end relative order-1 lg:order-2 py-2 sm:py-4 lg:py-0 pb-1.5 sm:pb-2.5 lg:pb-3 w-full">
-          <div className="relative flex items-end justify-center transition-all duration-500 w-full max-w-[250px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] -translate-y-1 sm:-translate-y-2 lg:-translate-y-2.5">
+        <div className="flex justify-center items-end relative order-1 lg:order-2 py-1 sm:py-4 lg:py-0 pb-1 sm:pb-2.5 lg:pb-3 w-full">
+          <div className="relative flex items-end justify-center transition-all duration-500 w-full max-w-[195px] min-[380px]:max-w-[215px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] sm:-translate-y-2 lg:-translate-y-2.5">
             {/* Glowing blur under profile */}
             <div
               aria-hidden="true"
@@ -111,7 +111,7 @@ export default function Hero() {
                 decoding="async"
                 width="720"
                 height="1127"
-                className="relative z-10 select-none w-full max-w-[250px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
+                className="relative z-10 select-none w-full max-w-[195px] min-[380px]:max-w-[215px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
                 style={{
                   height: "auto",
                   aspectRatio: "var(--hero-profile-ratio, 720 / 1127)",
@@ -131,7 +131,7 @@ export default function Hero() {
         </div>
 
         {/* Text & CTAs (Left on desktop) */}
-        <div className="text-center lg:text-left order-2 lg:order-1 space-y-3 sm:space-y-4 md:space-y-5 py-1 sm:py-2 lg:py-4 relative">
+        <div className="text-center lg:text-left order-2 lg:order-1 space-y-2.5 sm:space-y-4 md:space-y-5 py-0 sm:py-2 lg:py-4 relative">
           {/* Status pill */}
           <div className="inline-flex items-center gap-2 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-md border border-amber-200/70 dark:border-amber-500/30 rounded-full px-4 sm:px-5 py-1.5 sm:py-2 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:shadow-md transition-all group cursor-default">
             <span className="relative flex h-2.5 w-2.5 shrink-0">
@@ -143,36 +143,20 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Heading (Ultra-impactful, large cinematic typography that NEVER splits or cuts off) */}
-          <div
-            className="relative z-10 w-full"
-            style={{
-              marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)"
-            }}
-          >
+          {/* Heading (Single-line on mobile to fit full fold cleanly, stacked giant typography on desktop) */}
+          <div className="relative z-10 w-full mt-1 sm:mt-[clamp(0.85rem,1.8vw,1.35rem)]">
             <h1
-              className="font-black text-center lg:text-left font-display uppercase select-none"
+              className="font-black text-center lg:text-left font-display uppercase select-none flex flex-nowrap items-baseline justify-center gap-1.5 sm:block"
               style={{
                 lineHeight: 1
               }}
             >
-              <span
-                className="block text-gray-950 dark:text-white font-black whitespace-nowrap transition-colors duration-300"
-                style={{
-                  fontSize: "clamp(2.45rem, 6.2vw, 6.2rem)",
-                  lineHeight: 0.9,
-                  letterSpacing: "-0.035em"
-                }}
-              >
+              <span className="inline sm:block text-gray-950 dark:text-white font-black whitespace-nowrap transition-colors duration-300 [font-size:clamp(1.45rem,6.2vw,2.15rem)] sm:[font-size:clamp(2.45rem,6.2vw,6.2rem)] leading-[1.02] sm:leading-[0.9] tracking-[-0.03em] sm:tracking-[-0.035em]">
                 {personalInfo.name || "CHANDRAKANT"}
               </span>
               <span
-                className="block font-black text-transparent bg-clip-text whitespace-nowrap"
+                className="inline sm:block font-black text-transparent bg-clip-text whitespace-nowrap [font-size:clamp(1.45rem,6.2vw,2.15rem)] sm:[font-size:clamp(3.1rem,8.4vw,8.0rem)] leading-[1.02] sm:leading-[0.9] tracking-[-0.03em] sm:tracking-[-0.035em] sm:mt-[clamp(0.85rem,1.8vw,1.35rem)]"
                 style={{
-                  fontSize: "clamp(3.1rem, 8.4vw, 8.0rem)",
-                  lineHeight: 0.9,
-                  letterSpacing: "-0.035em",
-                  marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)",
                   background: "linear-gradient(90deg, #d97706 0%, #f59e0b 22%, #eab308 50%, #f59e0b 78%, #d97706 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent"
@@ -184,12 +168,7 @@ export default function Hero() {
           </div>
 
           {/* Typewriter role line */}
-          <div
-            className="text-base min-[380px]:text-lg sm:text-2xl md:text-3xl lg:text-4xl flex justify-center lg:justify-start items-center leading-none"
-            style={{
-              marginTop: "clamp(0.85rem, 1.8vw, 1.35rem)"
-            }}
-          >
+          <div className="text-base min-[380px]:text-lg sm:text-2xl md:text-3xl lg:text-4xl flex justify-center lg:justify-start items-center leading-none mt-1 sm:mt-[clamp(0.85rem,1.8vw,1.35rem)]">
             <span className="text-gray-600 dark:text-zinc-400 mr-2 font-light">Digital</span>
             <Typewriter
               texts={personalInfo.typewriterTexts || [
