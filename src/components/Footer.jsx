@@ -12,7 +12,7 @@ export default function Footer() {
   const linkedin = personalInfo?.socials?.linkedin || 'https://www.linkedin.com/in/chandrakant-chavan-5572563b3';
 
   return (
-    <footer className="border-t border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#07080d] transition-colors duration-300">
+    <footer className="bg-white dark:bg-[#07080d] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Col 1: Bio */}

@@ -11,6 +11,7 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import RainEffect from './components/RainEffect';
+import SectionDivider from './components/SectionDivider';
 import useIsMobile from './hooks/useIsMobile';
 import { projects as initialProjects, certifications as initialCertifications } from './data/portfolioData';
 import {
@@ -157,15 +158,19 @@ export default function App() {
       {/* Hero Section */}
       <Hero />
 
+      <SectionDivider variant="heroToAbout" />
+
       {/* About Section */}
-      <SectionWrapper id="about" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
+      <SectionWrapper id="about" className="py-10 md:py-20 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <AboutSection />
         </div>
       </SectionWrapper>
 
+      <SectionDivider variant="grayToWhite" />
+
       {/* Work / Production Portfolio Section */}
-      <SectionWrapper id="work" className="py-12 md:py-24 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
+      <SectionWrapper id="work" className="py-10 md:py-20 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/50 dark:border-amber-500/25 mb-3 uppercase tracking-wider font-mono">
@@ -186,33 +191,43 @@ export default function App() {
         </div>
       </SectionWrapper>
 
+      <SectionDivider variant="whiteToGray" />
+
       {/* Skills Section */}
-      <SectionWrapper id="skills" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
+      <SectionWrapper id="skills" className="py-10 md:py-20 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <SkillsVisualization />
         </div>
       </SectionWrapper>
 
+      <SectionDivider variant="grayToWhite" />
+
       {/* Certifications Section */}
-      <SectionWrapper id="certifications" className="py-12 md:py-24 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
+      <SectionWrapper id="certifications" className="py-10 md:py-20 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <CertificationsSection />
         </div>
       </SectionWrapper>
 
+      <SectionDivider variant="whiteToGray" />
+
       {/* Services Section */}
-      <SectionWrapper id="services" className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
+      <SectionWrapper id="services" className="py-10 md:py-20 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <ServicesSection />
         </div>
       </SectionWrapper>
 
+      <SectionDivider variant="grayToWhite" />
+
       {/* Contact Section */}
-      <SectionWrapper id="contact" className="py-12 md:py-24 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
+      <SectionWrapper id="contact" className="py-10 md:py-20 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-5xl mx-auto">
           <ContactSection />
         </div>
       </SectionWrapper>
+
+      <SectionDivider variant="whiteToFooter" />
 
       {/* Floating Right Navigation Pill (Desktop) */}
       <div className="fixed right-4 sm:right-6 top-1/2 transform -translate-y-1/2 z-40 hidden lg:flex flex-col gap-2.5 p-1.5 bg-white/40 dark:bg-[#111420]/60 hover:bg-white/70 dark:hover:bg-[#111420]/90 backdrop-blur-xl rounded-full border border-white/60 dark:border-white/10 shadow-[0_8px_25px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_25px_rgba(0,0,0,0.45)] transition-all duration-300">
