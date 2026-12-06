@@ -108,18 +108,18 @@ export default function Hero() {
                 alt={`${personalInfo.name} ${personalInfo.lastName} - Full Stack Developer`}
                 loading="eager"
                 fetchPriority="high"
-                decoding="async"
-                width="720"
-                height="1127"
+                decoding="sync"
+                width="1223"
+                height="1920"
                 className="relative z-10 select-none w-full max-w-[190px] min-[380px]:max-w-[215px] sm:max-w-[300px] md:max-w-[370px] lg:max-w-[420px] xl:max-w-[450px] transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
                 style={{
                   height: "auto",
-                  aspectRatio: "var(--hero-profile-ratio, 720 / 1127)",
+                  aspectRatio: "var(--hero-profile-ratio, 1223 / 1920)",
                   borderRadius: "var(--hero-profile-radius, 28px)",
                   maxWidth: "var(--hero-profile-size, 450px)",
                   filter: "drop-shadow(0 15px 25px rgba(245, 158, 11, 0.18)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08))",
-                  maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%)",
-                  WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%)",
+                  maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 91%, rgba(0,0,0,0) 100%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 91%, rgba(0,0,0,0) 100%)",
                   transform: "translateZ(0)"
                 }}
                 onError={(e) => {
