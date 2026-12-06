@@ -161,16 +161,16 @@ export default function App() {
       <SectionDivider variant="heroToAbout" />
 
       {/* About Section */}
-      <SectionWrapper id="about" className="py-10 md:py-20 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
+      <SectionWrapper id="about" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <AboutSection />
         </div>
       </SectionWrapper>
 
-      <SectionDivider variant="grayToWhite" />
+      <SectionDivider variant="grayToWhite" flip />
 
       {/* Work / Production Portfolio Section */}
-      <SectionWrapper id="work" className="py-10 md:py-20 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
+      <SectionWrapper id="work" className="py-10 md:py-16 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/50 dark:border-amber-500/25 mb-3 uppercase tracking-wider font-mono">
@@ -194,16 +194,16 @@ export default function App() {
       <SectionDivider variant="whiteToGray" />
 
       {/* Skills Section */}
-      <SectionWrapper id="skills" className="py-10 md:py-20 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
+      <SectionWrapper id="skills" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <SkillsVisualization />
         </div>
       </SectionWrapper>
 
-      <SectionDivider variant="grayToWhite" />
+      <SectionDivider variant="grayToWhite" flip />
 
       {/* Certifications Section */}
-      <SectionWrapper id="certifications" className="py-10 md:py-20 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
+      <SectionWrapper id="certifications" className="py-10 md:py-16 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <CertificationsSection />
         </div>
@@ -212,16 +212,16 @@ export default function App() {
       <SectionDivider variant="whiteToGray" />
 
       {/* Services Section */}
-      <SectionWrapper id="services" className="py-10 md:py-20 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
+      <SectionWrapper id="services" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <ServicesSection />
         </div>
       </SectionWrapper>
 
-      <SectionDivider variant="grayToWhite" />
+      <SectionDivider variant="grayToWhite" flip />
 
       {/* Contact Section */}
-      <SectionWrapper id="contact" className="py-10 md:py-20 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
+      <SectionWrapper id="contact" className="py-10 md:py-16 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-5xl mx-auto">
           <ContactSection />
         </div>

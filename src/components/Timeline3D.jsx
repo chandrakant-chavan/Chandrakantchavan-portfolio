@@ -85,7 +85,7 @@ export default function Timeline3D() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-4xl mx-auto py-12 px-4 md:px-0 mt-8"
+      className="relative w-full max-w-4xl mx-auto pt-10 pb-2 px-4 md:px-0 mt-6"
       style={{ position: "relative" }}
     >
       <div className="text-center mb-14">
