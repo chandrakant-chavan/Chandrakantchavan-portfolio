@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects as fallbackProjects } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -68,6 +68,35 @@ export default function ProjectShowcase() {
   const portfolio = usePortfolio();
   const projects = portfolio?.projects || fallbackProjects;
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const isWebOrAi = (type) => {
+    const t = (type || '').toLowerCase();
+    return t === 'web' || t === 'ai/ml' || t === 'aiml' || t === 'ai';
+  };
+
+  const filteredProjects = useMemo(() => {
+    return projects.filter((p) => {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'fullstack') return (p.type || '').toLowerCase() === 'fullstack';
+      if (activeFilter === 'web') return isWebOrAi(p.type);
+      return true;
+    });
+  }, [projects, activeFilter]);
+
+  const filterOptions = useMemo(() => [
+    { id: 'all', label: 'All Systems', count: projects.length },
+    {
+      id: 'fullstack',
+      label: 'Full-Stack',
+      count: projects.filter((p) => (p.type || '').toLowerCase() === 'fullstack').length,
+    },
+    {
+      id: 'web',
+      label: 'Web & AI',
+      count: projects.filter((p) => isWebOrAi(p.type)).length,
+    },
+  ], [projects]);
 
   useEffect(() => {
     document.body.style.overflow = selectedProject ? "hidden" : "";
@@ -86,19 +115,69 @@ export default function ProjectShowcase() {
 
   return (
     <div className="w-full">
+      {/* Interactive Filter Tabs with Sliding Spring Pill */}
+      <div className="flex justify-center mb-8 md:mb-10">
+        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-gray-100/90 dark:bg-white/[0.04] rounded-2xl border border-gray-200/70 dark:border-white/10 shadow-inner dark:shadow-none">
+          {filterOptions.map((tab) => {
+            const isSelected = activeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveFilter(tab.id)}
+                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold font-mono tracking-wide transition-colors duration-200 cursor-pointer flex items-center gap-2 ${
+                  isSelected
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                }`}
+              >
+                {isSelected && (
+                  <motion.div
+                    layoutId="activeProjectFilter"
+                    className="absolute inset-0 bg-white dark:bg-[#161a29] rounded-xl shadow-sm border border-amber-200/70 dark:border-amber-500/35"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
+                <span
+                  className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-md ${
+                    isSelected
+                      ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                      : 'bg-gray-200/70 dark:bg-white/[0.08] text-gray-600 dark:text-zinc-400'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Project Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        {projects.map((proj, idx) => {
-          const TypeIcon = typeIcons[proj.type] || Globe;
-          return (
-            <motion.div
-              key={proj.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="h-full"
-            >
+      <motion.div
+        layout
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        style={{ perspective: 1200 }}
+      >
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((proj, idx) => {
+            const TypeIcon = typeIcons[proj.type] || Globe;
+            return (
+              <motion.div
+                layout
+                key={proj.id}
+                initial={{ opacity: 0, y: 28, rotateX: 6, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.5,
+                  delay: Math.min(idx, 5) * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="h-full"
+              >
               <TiltCard
                 maxTilt={5}
                 glareOpacity={0.15}
@@ -239,7 +318,8 @@ export default function ProjectShowcase() {
             </motion.div>
           );
         })}
-      </div>
+        </AnimatePresence>
+      </motion.div>
 
       {/* GitHub Projects CTA */}
       <motion.div
