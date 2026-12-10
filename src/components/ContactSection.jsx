@@ -202,9 +202,18 @@ export default function ContactSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_18px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-colors duration-300"
           >
-            <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
-              Direct Contacts
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white tracking-tight">
+                Direct Contacts
+              </h3>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold uppercase tracking-wider">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                Available · &lt;24h Reply
+              </span>
+            </div>
             <div className="space-y-3.5">
               {directContacts.map((contact, idx) => {
                 const Icon = contact.icon;
