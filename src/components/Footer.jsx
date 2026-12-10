@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Footer() {
@@ -135,26 +135,8 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-100 dark:border-white/[0.08] mt-8 pt-8 text-center text-xs text-gray-500 dark:text-zinc-500 font-sans flex items-center justify-center gap-1 flex-wrap">
-          <span>© 2026 Chandrakant Chavan. All rights reserved.</span>
-          <span
-            onClick={() => {
-              secretClickRef.current += 1;
-              if (secretTimerRef.current) clearTimeout(secretTimerRef.current);
-              if (secretClickRef.current >= 5) {
-                secretClickRef.current = 0;
-                window.location.href = atob('L0NoYXZhbjE1MDgwNUBwb3J0Zm9saW8=');
-              } else {
-                secretTimerRef.current = setTimeout(() => {
-                  secretClickRef.current = 0;
-                }, 2000);
-              }
-            }}
-            className="text-gray-400/40 px-1 select-none cursor-default"
-          >
-            •
-          </span>
-          <span>Crafted with passion and code.</span>
+        <div className="border-t border-gray-200/70 dark:border-white/[0.08] mt-8 pt-8 text-center text-xs text-gray-500 dark:text-zinc-500 font-sans">
+          <p>© 2026 Chandrakant Chavan. All rights reserved. Crafted with passion and code.</p>
         </div>
       </div>
     </footer>
