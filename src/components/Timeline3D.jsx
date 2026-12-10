@@ -155,19 +155,19 @@ export default function Timeline3D() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="text-center max-w-2xl mx-auto mb-8 md:mb-10 px-2"
+        className="text-center max-w-3xl mx-auto mb-8 md:mb-10 px-2"
       >
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 text-amber-700 dark:text-amber-400 text-[11px] font-bold tracking-[0.14em] uppercase mb-4">
           <GitBranch className="w-3.5 h-3.5" />
           <span>Milestones &amp; Evolution</span>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+        <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-gray-900 dark:text-white">
           Education &amp; Career{" "}
           <span className="text-amber-500">Journey</span>
         </h3>
 
-        <p className="mt-3 text-sm sm:text-[15px] text-gray-600 dark:text-zinc-400 leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto">
           An interactive progression pipeline from Computer Science fundamentals through full-stack
           and applied AI engineering to production systems.
         </p>
@@ -179,7 +179,7 @@ export default function Timeline3D() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-5xl mx-auto rounded-2xl border border-gray-200/85 dark:border-white/10 bg-white dark:bg-[#111420] shadow-xl shadow-gray-200/45 dark:shadow-black/35 overflow-hidden"
+        className="w-full max-w-7xl mx-auto rounded-2xl border border-gray-200/85 dark:border-white/10 bg-white dark:bg-[#111420] shadow-xl shadow-gray-200/45 dark:shadow-black/35 overflow-hidden"
       >
         {/* Top Toolbar */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-gray-100 dark:border-white/[0.06] bg-gray-50/70 dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
@@ -235,7 +235,7 @@ export default function Timeline3D() {
           direction="auto"
           theme={isDarkMode ? "dark" : "light"}
           accentColor="#f59e0b"
-          nodeWidth={196}
+          nodeWidth={228}
           radius={14}
           speed={1}
           pace={1}

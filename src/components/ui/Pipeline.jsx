@@ -400,7 +400,7 @@ const Pipeline = forwardRef(function Pipeline(
           : Math.max(150, Math.floor((availableW - (numLayers - 1) * 28) / numLayers));
       const gapX =
         numLayers > 1
-          ? Math.min(72, Math.max(28, Math.floor((availableW - numLayers * effNodeW) / (numLayers - 1))))
+          ? Math.min(84, Math.max(28, Math.floor((availableW - numLayers * effNodeW) / (numLayers - 1))))
           : 0;
 
       const totalGraphW = numLayers * effNodeW + (numLayers - 1) * gapX;
