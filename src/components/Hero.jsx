@@ -153,7 +153,7 @@ export default function Hero() {
             >
               <span className="inline sm:block text-gray-950 dark:text-white font-black whitespace-nowrap transition-colors duration-300 [font-size:clamp(1.56rem,6.7vw,2.35rem)] sm:[font-size:clamp(2.45rem,6.2vw,6.2rem)] leading-[1.02] sm:leading-[0.9] tracking-[-0.035em]">
                 {personalInfo.name || "CHANDRAKANT"}
-              </span>
+              </span>{" "}
               <span
                 className="inline sm:block font-black text-transparent bg-clip-text whitespace-nowrap [font-size:clamp(1.56rem,6.7vw,2.35rem)] sm:[font-size:clamp(3.1rem,8.4vw,8.0rem)] leading-[1.02] sm:leading-[0.9] tracking-[-0.035em] sm:mt-[clamp(0.85rem,1.8vw,1.35rem)]"
                 style={{
