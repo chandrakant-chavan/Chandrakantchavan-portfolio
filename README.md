@@ -12,7 +12,7 @@ A modern, interactive portfolio website showcasing my skills, projects, certific
 ## ✨ Features
 
 - **Interactive Animations** - Smooth scroll reveals, shimmer sweeps, and spring transitions using Framer Motion
-- **3D Elements** - Eye-catching 3D tilt cards (`TiltCard`), interactive cursor aura, and scroll-linked `Timeline3D`
+- **3D & Interactive Elements** - Eye-catching 3D tilt cards (`TiltCard`), interactive cursor aura, and an interactive DAG Career Pipeline (`Timeline3D`)
 - **Dark & Light Mode** - Seamless theme switcher persisted across sessions
 - **Atmospheric FX** - Toggleable interactive rain simulation and floating Tech Atmosphere controls
 - **Responsive Design** - Fully optimized for desktop, tablet, and mobile devices
@@ -46,8 +46,8 @@ A modern, interactive portfolio website showcasing my skills, projects, certific
 
 1. Clone the repository
 ```bash
-git clone https://github.com/chandrakant-chavan/Chandrakant-portfolio.git
-cd Chandrakant-portfolio
+git clone https://github.com/chandrakant-chavan/Chandrakantchavan-portfolio.git
+cd Chandrakantchavan-portfolio
 ```
 
 2. Install dependencies
@@ -83,6 +83,7 @@ The optimized production build will be generated in the `dist` folder.
 │   │   ├── ServicesSection.jsx
 │   │   ├── ContactSection.jsx
 │   │   ├── Timeline3D.jsx
+│   │   ├── ui/Pipeline.jsx
 │   │   ├── RainEffect.jsx
 │   │   ├── ResumeChatbot.jsx
 │   │   ├── SectionDivider.jsx
