@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AboutSection from './components/AboutSection';
 import BackToTop from './components/BackToTop';
 import RainEffect from './components/RainEffect';
 import SectionDivider from './components/SectionDivider';
@@ -16,8 +17,7 @@ import {
   Mail
 } from 'lucide-react';
 
-// Below-the-fold sections lazy loaded so Hero paints instantaneously
-const AboutSection = lazy(() => import('./components/AboutSection'));
+// Below-the-fold heavy sections lazy loaded so Hero & About biography mount immediately
 const ProjectShowcase = lazy(() => import('./components/ProjectShowcase'));
 const SkillsVisualization = lazy(() => import('./components/SkillsVisualization'));
 const CertificationsSection = lazy(() => import('./components/CertificationsSection'));
@@ -122,7 +122,6 @@ export default function App() {
       if (cancelled) return;
       // Warm lazy component chunks in scroll order
       Promise.allSettled([
-        import('./components/AboutSection'),
         import('./components/ProjectShowcase'),
         import('./components/SkillsVisualization'),
         import('./components/CertificationsSection'),
@@ -202,9 +201,7 @@ export default function App() {
       {/* About Section */}
       <SectionWrapper id="about" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <Suspense fallback={<div className="min-h-[360px]" />}>
-            <AboutSection />
-          </Suspense>
+          <AboutSection />
         </div>
       </SectionWrapper>
 
