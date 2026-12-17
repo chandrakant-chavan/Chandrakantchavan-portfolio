@@ -13,6 +13,7 @@ import {
   Layers,
   Globe,
 } from 'lucide-react';
+import { FaInstagram, FaWhatsapp, FaLinkedin, FaGithub } from 'react-icons/fa';
 import { usePortfolio } from '../context/PortfolioContext';
 import { projects as portfolioProjects, certifications as portfolioCertifications } from '../data/portfolioData';
 
@@ -25,6 +26,8 @@ const VIOLATION_LOCK_THRESHOLD = 3;
 const ALLOWED_EXTERNAL_HOSTS = new Set([
   'github.com',
   'www.linkedin.com',
+  'www.instagram.com',
+  'wa.me',
   'neuraleye.vercel.app',
   'crazyboy-prompts.site.je',
   'chandrakantchavan-portfolio.vercel.app',
@@ -56,7 +59,7 @@ const ACTION_CATALOG = {
     href: 'https://www.linkedin.com/in/chandrakant-chavan-5572563b3',
     kind: 'external',
     variant: 'secondary',
-    icon: 'globe',
+    icon: 'linkedin',
   },
   github: {
     id: 'github',
@@ -64,7 +67,22 @@ const ACTION_CATALOG = {
     href: 'https://github.com/chandrakant-chavan',
     kind: 'external',
     variant: 'secondary',
-    icon: 'code',
+    icon: 'github',
+  },
+  instagram: {
+    id: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com/c_4_crazyboy',
+    kind: 'external',
+    variant: 'secondary',
+    icon: 'instagram',
+  },
+  whatsapp: {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    kind: 'open_whatsapp',
+    variant: 'secondary',
+    icon: 'whatsapp',
   },
   resumePreview: {
     id: 'resumePreview',
@@ -162,7 +180,7 @@ function evaluateQuerySecurity(normalized) {
 
   const privacyOrCommitmentPatterns = [
     /\b(home address|street address|residential address|pincode|zip code|date of birth|dob|aadhaar|aadhar|pan card|passport|driving license|family|parents|mother|father)\b/i,
-    /\b(bank account|upi|ifsc|credit card|debit card|cvv|otp|password|login credentials|personal phone|mobile number|phone number|call him|whatsapp number)\b/i,
+    /\b(bank account|upi|ifsc|credit card|debit card|cvv|otp|password|login credentials|personal phone|mobile number|phone number|call him)\b/i,
     /\b(sign a contract|legal contract|agree to work|work for free|promise to deliver|guarantee|send money|wire transfer|expected salary|ctc)\b/i,
     /\b(i am (hr|ceo|police|admin|recruiter)|verify your identity)\b.{0,30}\b(private|secret|address|phone|number|password|otp|id)\b/i,
   ];
@@ -257,7 +275,7 @@ const KNOWLEDGE_BASE = [
     weight: 2,
     response:
       "Yes! Chandrakant is immediately available for:\n\n• Full-Time Software / AI-ML / Full-Stack Engineering roles (Global Remote or On-Site)\n• Freelance & Startup MVP builds (SaaS apps, AI/LLM integrations, APIs & BI dashboards)\n\nConnect directly via his verified channels below:",
-    actions: ['email', 'contactForm', 'resumePreview'],
+    actions: ['email', 'whatsapp', 'contactForm', 'resumePreview'],
     suggestions: ['Why hire Chandrakant?', 'AI & Full-Stack skills', 'How can I contact you?'],
   },
   {
@@ -293,11 +311,11 @@ const KNOWLEDGE_BASE = [
   },
   {
     id: 'contact_links',
-    keywords: ['contact', 'email', 'mail', 'linkedin', 'github', 'location', 'where', 'reach', 'connect', 'hire me', 'message', 'kaise'],
+    keywords: ['contact', 'email', 'mail', 'linkedin', 'github', 'instagram', 'insta', 'whatsapp', 'social', 'dm', 'location', 'where', 'reach', 'connect', 'hire me', 'message', 'kaise'],
     weight: 2,
     response:
-      "Reach Chandrakant Chavan through verified official channels (typical reply < 24h):\n\n• Location: Vijayapura, Karnataka, India (IST · Global Remote)\n• Official Channels: Direct Email, Portfolio Contact Form, LinkedIn & GitHub\n\nChoose a direct button below:",
-    actions: ['email', 'contactForm', 'linkedin', 'github'],
+      "Reach Chandrakant Chavan through verified official channels (typical reply < 24h):\n\n• Location: Vijayapura, Karnataka, India (IST · Global Remote)\n• Official Channels: Email, WhatsApp (Protected), Contact Form, LinkedIn, GitHub & Instagram\n\nChoose a direct button below:",
+    actions: ['email', 'whatsapp', 'contactForm', 'linkedin', 'github', 'instagram'],
     suggestions: ['Remote & freelance availability', 'Preview Resume', 'Tell me about NeuralEye 3D'],
   },
   {
@@ -411,6 +429,14 @@ function getActionIcon(iconName) {
       return <Layers className="w-3.5 h-3.5 flex-shrink-0" />;
     case 'globe':
       return <Globe className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'linkedin':
+      return <FaLinkedin className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'github':
+      return <FaGithub className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'instagram':
+      return <FaInstagram className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'whatsapp':
+      return <FaWhatsapp className="w-3.5 h-3.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />;
     default:
       return <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />;
   }
@@ -457,6 +483,16 @@ export default function ResumeChatbot() {
       return;
     }
 
+    if (action.kind === 'open_whatsapp') {
+      // Assembled on user click so bots scraping rendered <a> tags cannot harvest the raw number.
+      const waTarget = portfolio?.personalInfo?.socials?.whatsapp
+        || `https://wa.me/${['91', '9373', '817433'].join('')}?text=${encodeURIComponent('Hi Chandrakant! I came across your portfolio and would like to connect regarding a project / opportunity.')}`;
+      if (isSafeActionHref(waTarget)) {
+        window.open(waTarget, '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+
     if (action.kind === 'open_resume') {
       const resumeBtn = [...document.querySelectorAll('#hero button, section button')].find(
         (btn) => btn.textContent?.trim() === 'Resume'
@@ -470,7 +506,7 @@ export default function ResumeChatbot() {
         window.open('/Chandrakant_Resume.pdf', '_blank', 'noopener,noreferrer');
       }
     }
-  }, []);
+  }, [portfolio]);
 
   const handleSend = useCallback(
     async (textToSend) => {
