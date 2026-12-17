@@ -27,7 +27,7 @@ export default function Hero() {
     statusText: "Available for freelance & full-time",
     bio: "AI/ML-focused Software Developer and BCA Graduate (2026) with hands-on experience in full-stack development and real-time computer vision applications. Experienced in building Edge AI solutions using YOLOv11, PyTorch, ONNX Runtime Web and FastAPI, with expertise in Python, React.js, Java, and modern backend technologies. Skilled in real-time object detection, browser-based AI inference, RESTful API development, database integration, and responsive web application development.",
     profileImage: "/profile.webp",
-    resumeUrl: "/resume.pdf",
+    resumeUrl: "/Chandrakant_Resume.pdf",
     typewriterTexts: [
       "AI/ML Engineer",
       "Full-Stack Developer",
@@ -275,7 +275,7 @@ export default function Hero() {
         <ResumeModal
           isOpen={resumeOpen}
           onClose={() => setResumeOpen(false)}
-          resumeUrl={personalInfo.resumeUrl || "/resume.pdf"}
+          resumeUrl={personalInfo.resumeUrl || "/Chandrakant_Resume.pdf"}
           isMobile={isMobile}
         />
       )}

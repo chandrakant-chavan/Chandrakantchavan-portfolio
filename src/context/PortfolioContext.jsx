@@ -19,7 +19,7 @@ export const defaultPersonalInfo = {
   bio: "Full-Stack Developer & AI/ML Engineer. Building digital experiences that solve real-world problems with cutting-edge technology.",
   profileImage: "/profile.webp",
   logoImage: "/clogo.webp",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/Chandrakant_Resume.pdf",
   typewriterTexts: [
     "AI/ML Engineer",
     "Full-Stack Developer",

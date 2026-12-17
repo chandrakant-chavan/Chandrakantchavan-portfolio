@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import * as pdfjsLib from "pdfjs-dist/build/pdf.mjs";
-import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf.mjs";
+import pdfWorkerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
 import {
   Award,
   Briefcase,
@@ -59,32 +59,46 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
     return () => ro.disconnect();
   }, []);
 
-  // Load PDF document once per URL
+  // Load PDF document via standard fetch + Uint8Array so range/plugin blockers cannot fail
   useEffect(() => {
     let cancelled = false;
+    let activeTask = null;
     setStatus("loading");
     setNumPages(0);
 
-    const loadingTask = pdfjsLib.getDocument(url);
-    loadingTask.promise
-      .then((pdf) => {
-        if (cancelled) {
-          pdf.destroy();
-          return;
-        }
-        pdfDocRef.current = pdf;
-        setNumPages(pdf.numPages);
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setStatus("error");
-        }
+    const loadPdf = async () => {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const buffer = await response.arrayBuffer();
+      if (cancelled) return;
+
+      activeTask = pdfjsLib.getDocument({
+        data: new Uint8Array(buffer),
+        useWorkerFetch: false,
       });
+      const pdf = await activeTask.promise;
+      if (cancelled) {
+        pdf.destroy();
+        return;
+      }
+      pdfDocRef.current = pdf;
+      setNumPages(pdf.numPages);
+      setStatus("ready");
+    };
+
+    loadPdf().catch(() => {
+      if (!cancelled) {
+        setStatus("error");
+      }
+    });
 
     return () => {
       cancelled = true;
-      loadingTask.destroy().catch(() => {});
+      if (activeTask) {
+        activeTask.destroy().catch(() => {});
+      }
       if (pdfDocRef.current) {
         pdfDocRef.current.destroy().catch(() => {});
         pdfDocRef.current = null;
@@ -189,7 +203,7 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
             </button>
             <a
               href={url}
-              download="Chandrakant_Chavan_Resume.pdf"
+              download="Chandrakant_Resume.pdf"
               className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 text-gray-700 dark:text-zinc-200"
             >
               Download PDF
@@ -223,7 +237,7 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
  * Responsive in-page Resume Preview Modal rendered via a document.body portal
  * so it sits cleanly above the AI Chatbot and navigation controls on all devices.
  */
-export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf" }) {
+export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant_Resume.pdf" }) {
   const portfolio = usePortfolio();
   const personalInfo = portfolio?.personalInfo || {};
   const projects = portfolio?.projects || fallbackProjects;
@@ -266,7 +280,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
     }));
   }, [skills]);
 
-  const resolvedUrl = personalInfo.resumeUrl || resumeUrl || "/resume.pdf";
+  const resolvedUrl = personalInfo.resumeUrl || resumeUrl || "/Chandrakant_Resume.pdf";
   const email = personalInfo.email || "chandrakant150805@gmail.com";
   const phone = personalInfo.phone || "+91 9373817433";
   const location = personalInfo.location || "Vijayapura, Karnataka, India";
@@ -303,7 +317,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
                 </div>
                 <div className="min-w-0">
                   <h2 className="font-display text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate leading-tight">
-                    Chandrakant_Chavan_Resume.pdf
+                    Chandrakant_Resume.pdf
                   </h2>
                   <p className="text-[11px] font-mono text-gray-500 dark:text-zinc-400 truncate">
                     BCA (7.94 CGPA) · AI/ML &amp; Full-Stack
@@ -353,7 +367,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
 
                 <a
                   href={resolvedUrl}
-                  download="Chandrakant_Chavan_Resume.pdf"
+                  download="Chandrakant_Resume.pdf"
                   className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white shadow-sm shadow-amber-500/25 transition-all"
                 >
                   <Download className="w-3.5 h-3.5" />
