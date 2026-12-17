@@ -11,11 +11,14 @@ import {
   ExternalLink,
   Eye,
   FileText,
+  Globe,
   GraduationCap,
   Layers,
   Mail,
   MapPin,
   Phone,
+  ShieldCheck,
+  Sparkles,
   X,
   ZoomIn,
   ZoomOut,
@@ -303,15 +306,57 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
   }, [isOpen, onClose]);
 
   const skillGroups = useMemo(() => {
-    const categories = ["Programming", "AI/ML", "Frontend", "Backend", "Databases"];
-    return categories.map((cat) => ({
-      category: cat,
-      items: skills
+    const pick = (cat, limit = 8) =>
+      skills
         .filter((s) => s.category === cat)
-        .slice(0, 7)
-        .map((s) => s.name),
-    }));
+        .slice(0, limit)
+        .map((s) => s.name);
+
+    return [
+      {
+        category: "AI & LLM Integration",
+        items: ["OpenAI API", "Prompt Engineering", "YOLOv11", "PyTorch", "ONNX Runtime Web", "Computer Vision", "SAHI", "WebGPU / WASM"],
+      },
+      {
+        category: "Frontend & Product UI",
+        items: pick("Frontend", 7),
+      },
+      {
+        category: "Backend, APIs & Security",
+        items: ["Python FastAPI", "Node.js", "Express.js", "Java Spring Boot", "PHP / Laravel", "RESTful APIs", "RBAC & JWT", "Rate Limiting & CSP"],
+      },
+      {
+        category: "Databases & Cloud",
+        items: ["MySQL", "MongoDB", "Supabase (PostgreSQL)", "Docker", "Vercel", "Render", "Netlify", "Git & CI/CD"],
+      },
+    ];
   }, [skills]);
+
+  const capabilities = useMemo(
+    () => [
+      {
+        icon: Sparkles,
+        title: "AI & LLM Workflow Integration",
+        desc: "Embed OpenAI/LLM automation, intelligent assistants, and real-time computer vision directly into web products to cut manual workflows.",
+      },
+      {
+        icon: Globe,
+        title: "End-to-End SaaS & Web Platforms",
+        desc: "Ship responsive React/Next.js frontends paired with FastAPI, Node.js, or Spring Boot backends built for global production traffic.",
+      },
+      {
+        icon: ShieldCheck,
+        title: "Secure APIs & Data Systems",
+        desc: "Design normalized SQL/NoSQL schemas, role-based access control (RBAC), authentication, and hardened REST APIs.",
+      },
+      {
+        icon: Layers,
+        title: "Performance & Growth Engineering",
+        desc: "Deliver sub-second page loads, technical SEO, clean architecture, and reliable cloud deployments on Vercel, Render & Docker.",
+      },
+    ],
+    []
+  );
 
   const resolvedUrl = personalInfo.resumeUrl || resumeUrl || "/Chandrakant_Resume.pdf";
   const email = personalInfo.email || "chandrakant150805@gmail.com";
@@ -474,11 +519,12 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                             Chandrakant Chavan
                           </h3>
                           <p className="text-sm sm:text-base font-semibold text-amber-600 dark:text-amber-400 mt-0.5">
-                            {personalInfo.roleTitle || "AI/ML Engineer & Full-Stack Software Developer"}
+                            Full-Stack Software Engineer &amp; Applied AI Integration Specialist
                           </p>
                         </div>
-                        <span className="self-start sm:self-auto px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
-                          Available for Opportunities
+                        <span className="self-start sm:self-auto px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span>Global Remote · Full-Time</span>
                         </span>
                       </div>
 
@@ -493,60 +539,120 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                         </a>
                         <span className="inline-flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                          <span>{location}</span>
+                          <span>{location} (IST · Remote Worldwide)</span>
                         </span>
                       </div>
                     </div>
 
-                    {/* Profile Summary */}
+                    {/* Executive Profile Summary */}
                     <div>
                       <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-                        Professional Summary
+                        Executive Summary
                       </h4>
                       <p className="text-xs sm:text-sm leading-relaxed text-gray-700 dark:text-zinc-300">
-                        BCA Graduate (7.94 CGPA, RCUB Belagavi) specializing in real-time Edge AI computer vision
-                        (YOLOv11, PyTorch, ONNX Runtime Web, WebGPU, SAHI) and production full-stack engineering
-                        using React.js, Python FastAPI, Java Spring Boot, Node.js, MySQL, and MongoDB.
+                        Full-Stack Software Engineer and Applied AI Builder (BCA, 7.94 CGPA) experienced in taking products
+                        from architecture to live production. Combines modern React/Next.js interfaces, Python FastAPI &amp;
+                        Java Spring Boot APIs, and practical AI integration (OpenAI workflows, browser/cloud computer vision)
+                        to help startups and engineering teams ship reliable, scalable systems quickly.
                       </p>
                     </div>
 
-                    {/* Education */}
+                    {/* Core Capabilities & Engineering Value */}
                     <div>
                       <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5" />
-                        <span>Education</span>
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Core Engineering Capabilities</span>
                       </h4>
-                      <div className="space-y-3">
-                        <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-bold text-sm text-gray-900 dark:text-white">
-                              Bachelor of Computer Applications (BCA)
-                            </span>
-                            <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
-                              2023 – 2026 · 7.94 CGPA
-                            </span>
-                          </div>
-                          <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">
-                            Bansilal Vithaldas Darbar Degree College, Vijayapura (Rani Channamma University, Belagavi)
-                          </p>
-                        </div>
-                        <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-bold text-sm text-gray-900 dark:text-white">
-                              Pre-University Course (PUC) — Science
-                            </span>
-                            <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
-                              2021 – 2023 · 74.5%
-                            </span>
-                          </div>
-                          <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">
-                            SB Arts &amp; KCP Science College, Vijayapura
-                          </p>
-                        </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {capabilities.map((cap) => {
+                          const CapIcon = cap.icon;
+                          return (
+                            <div
+                              key={cap.title}
+                              className="p-3.5 rounded-xl bg-amber-50/40 dark:bg-amber-500/[0.05] border border-amber-200/60 dark:border-amber-500/20"
+                            >
+                              <div className="flex items-center gap-2 font-bold text-xs sm:text-sm text-gray-900 dark:text-white">
+                                <CapIcon className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                <span>{cap.title}</span>
+                              </div>
+                              <p className="text-[11px] sm:text-xs text-gray-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                                {cap.desc}
+                              </p>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
 
-                    {/* Experience */}
+                    {/* Key Production Projects */}
+                    <div>
+                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5" />
+                        <span>Shipped Systems &amp; Case Studies ({projects.length})</span>
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {projects.map((p) => (
+                          <div
+                            key={p.id}
+                            className="p-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06] flex flex-col justify-between gap-2"
+                          >
+                            <div>
+                              <div className="flex items-start justify-between gap-2">
+                                <span className="font-semibold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-1">
+                                  {p.title}
+                                </span>
+                                {p.demoUrl && p.demoUrl !== "#" && (
+                                  <a
+                                    href={p.demoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-amber-600 dark:text-amber-400 hover:underline shrink-0"
+                                    title={`Open ${p.title}`}
+                                  >
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                  </a>
+                                )}
+                              </div>
+                              <p className="text-[11px] text-gray-600 dark:text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+                                {p.description}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap gap-1">
+                              {(p.technologies || []).slice(0, 4).map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-white/[0.05] border border-gray-200/70 dark:border-white/10 text-gray-600 dark:text-zinc-300"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Technical Skills */}
+                    <div>
+                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center gap-1.5">
+                        <Code2 className="w-3.5 h-3.5" />
+                        <span>Core Technical Stack</span>
+                      </h4>
+                      <div className="space-y-2 text-xs">
+                        {skillGroups.map((grp) => (
+                          <div key={grp.category} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+                            <span className="font-bold text-gray-900 dark:text-white min-w-[165px]">
+                              {grp.category}:
+                            </span>
+                            <span className="text-gray-600 dark:text-zinc-300">
+                              {grp.items.join(" · ")}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Experience & Education */}
                     <div>
                       <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center gap-1.5">
                         <Briefcase className="w-3.5 h-3.5" />
@@ -582,50 +688,43 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                       </div>
                     </div>
 
-                    {/* Key Projects */}
+                    {/* Education */}
                     <div>
                       <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5" />
-                        <span>Featured Projects ({projects.length})</span>
+                        <GraduationCap className="w-3.5 h-3.5" />
+                        <span>Education</span>
                       </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {projects.map((p) => (
-                          <div
-                            key={p.id}
-                            className="p-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]"
-                          >
-                            <div className="font-semibold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-1">
-                              {p.title}
-                            </div>
-                            <p className="text-[11px] text-gray-600 dark:text-zinc-400 mt-1 line-clamp-2">
-                              {p.description}
-                            </p>
+                      <div className="space-y-2.5">
+                        <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-bold text-sm text-gray-900 dark:text-white">
+                              Bachelor of Computer Applications (BCA)
+                            </span>
+                            <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
+                              2023 – 2026 · 7.94 CGPA
+                            </span>
                           </div>
-                        ))}
+                          <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">
+                            Bansilal Vithaldas Darbar Degree College, Vijayapura (Rani Channamma University, Belagavi)
+                          </p>
+                        </div>
+                        <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-bold text-sm text-gray-900 dark:text-white">
+                              Pre-University Course (PUC) — Science
+                            </span>
+                            <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
+                              2021 – 2023 · 74.5%
+                            </span>
+                          </div>
+                          <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">
+                            SB Arts &amp; KCP Science College, Vijayapura
+                          </p>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Technical Skills */}
-                    <div>
-                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center gap-1.5">
-                        <Code2 className="w-3.5 h-3.5" />
-                        <span>Core Technical Stack</span>
-                      </h4>
-                      <div className="space-y-2 text-xs">
-                        {skillGroups.map((grp) => (
-                          <div key={grp.category} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-                            <span className="font-bold text-gray-900 dark:text-white min-w-[105px]">
-                              {grp.category}:
-                            </span>
-                            <span className="text-gray-600 dark:text-zinc-300">
-                              {grp.items.join(" · ")}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Certifications */}
+                    {/* Certifications & Collaboration */}
                     <div>
                       <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2.5 flex items-center gap-1.5">
                         <Award className="w-3.5 h-3.5" />
@@ -641,6 +740,12 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                           </div>
                         ))}
                       </div>
+                    </div>
+
+                    {/* Collaboration Footer */}
+                    <div className="pt-4 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-gray-500 dark:text-zinc-400">
+                      <span>Languages: English · Hindi · Marathi · Kannada</span>
+                      <span>Remote Async · Agile Sprints · Direct Engineering Delivery</span>
                     </div>
                   </div>
                 </div>
