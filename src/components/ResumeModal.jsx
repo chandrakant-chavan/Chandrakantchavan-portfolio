@@ -1,5 +1,8 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import * as pdfjsLib from "pdfjs-dist/build/pdf.mjs";
+import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import {
   Award,
   Briefcase,
@@ -22,27 +25,218 @@ import {
   certifications as fallbackCertifications,
 } from "../data/portfolioData";
 
+if (typeof window !== "undefined") {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+}
+
 /**
- * Responsive in-page Resume Preview Modal supporting native embedded PDF viewing
- * on desktop and a clean structured interactive resume view optimized for mobile & HR.
+ * Renders every page of a PDF onto responsive high-DPI canvases so it displays
+ * crisply across all mobile, tablet, simulator, and desktop browsers without iframe blocks.
  */
-export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf", isMobile = false }) {
+function PdfCanvasViewer({ url, onSwitchToSummary }) {
+  const wrapperRef = useRef(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const [numPages, setNumPages] = useState(0);
+  const [status, setStatus] = useState("loading"); // 'loading' | 'ready' | 'error'
+  const canvasRefs = useRef([]);
+  const pdfDocRef = useRef(null);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+
+    const update = () => {
+      if (el.clientWidth > 0) {
+        setContainerWidth((prev) =>
+          Math.abs(prev - el.clientWidth) > 16 ? el.clientWidth : prev
+        );
+      }
+    };
+    update();
+
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Load PDF document once per URL
+  useEffect(() => {
+    let cancelled = false;
+    setStatus("loading");
+    setNumPages(0);
+
+    const loadingTask = pdfjsLib.getDocument(url);
+    loadingTask.promise
+      .then((pdf) => {
+        if (cancelled) {
+          pdf.destroy();
+          return;
+        }
+        pdfDocRef.current = pdf;
+        setNumPages(pdf.numPages);
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setStatus("error");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      loadingTask.destroy().catch(() => {});
+      if (pdfDocRef.current) {
+        pdfDocRef.current.destroy().catch(() => {});
+        pdfDocRef.current = null;
+      }
+    };
+  }, [url]);
+
+  // Render pages cleanly whenever page count or container width changes
+  useEffect(() => {
+    const pdf = pdfDocRef.current;
+    if (!pdf || status !== "ready" || numPages === 0 || containerWidth === 0) return;
+
+    let cancelled = false;
+    const activeTasks = [];
+
+    const renderPages = async () => {
+      const targetCssWidth = Math.min(containerWidth - 24, 840);
+      if (targetCssWidth <= 100) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      for (let pageNum = 1; pageNum <= numPages; pageNum += 1) {
+        if (cancelled) return;
+        const canvas = canvasRefs.current[pageNum - 1];
+        if (!canvas) continue;
+
+        const page = await pdf.getPage(pageNum);
+        if (cancelled) return;
+
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = targetCssWidth / baseViewport.width;
+        const cssViewport = page.getViewport({ scale });
+        const pixelViewport = page.getViewport({ scale: scale * dpr });
+
+        canvas.width = Math.floor(pixelViewport.width);
+        canvas.height = Math.floor(pixelViewport.height);
+        canvas.style.width = `${Math.floor(cssViewport.width)}px`;
+        canvas.style.height = `${Math.floor(cssViewport.height)}px`;
+
+        const ctx = canvas.getContext("2d", { alpha: false });
+        if (!ctx) continue;
+
+        const renderTask = page.render({
+          canvasContext: ctx,
+          viewport: pixelViewport,
+        });
+        activeTasks.push(renderTask);
+
+        try {
+          await renderTask.promise;
+        } catch (err) {
+          if (err?.name !== "RenderingCancelledException") {
+            throw err;
+          }
+        }
+      }
+    };
+
+    renderPages().catch(() => {
+      if (!cancelled) setStatus("error");
+    });
+
+    return () => {
+      cancelled = true;
+      activeTasks.forEach((task) => {
+        try {
+          task.cancel();
+        } catch {
+          // ignore already finished render
+        }
+      });
+    };
+  }, [status, numPages, containerWidth]);
+
+  return (
+    <div ref={wrapperRef} className="w-full min-h-full px-3 py-4 sm:py-6 flex flex-col items-center gap-4">
+      {status === "loading" && (
+        <div className="flex flex-col items-center justify-center py-24 gap-3">
+          <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-mono text-gray-500 dark:text-zinc-400">
+            Rendering resume PDF…
+          </p>
+        </div>
+      )}
+
+      {status === "error" && (
+        <div className="max-w-md w-full my-12 p-6 rounded-2xl bg-white dark:bg-[#111420] border border-gray-200 dark:border-white/10 text-center space-y-3 shadow-sm">
+          <FileText className="w-9 h-9 text-amber-500 mx-auto" />
+          <h3 className="font-display font-bold text-base text-gray-900 dark:text-white">
+            PDF preview unavailable
+          </h3>
+          <p className="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">
+            You can inspect the formatted resume right here or download the original PDF file directly.
+          </p>
+          <div className="flex items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={onSwitchToSummary}
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 cursor-pointer"
+            >
+              Open Quick View
+            </button>
+            <a
+              href={url}
+              download="Chandrakant_Chavan_Resume.pdf"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 text-gray-700 dark:text-zinc-200"
+            >
+              Download PDF
+            </a>
+          </div>
+        </div>
+      )}
+
+      {status === "ready" &&
+        Array.from({ length: numPages }, (_, idx) => (
+          <div
+            key={idx}
+            className="rounded-xl overflow-hidden bg-white border border-gray-200/80 dark:border-white/10 shadow-md"
+          >
+            <canvas
+              ref={(el) => {
+                canvasRefs.current[idx] = el;
+              }}
+              className="block"
+            />
+            <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-100 text-[10px] font-mono text-gray-400 text-right">
+              Page {idx + 1} of {numPages}
+            </div>
+          </div>
+        ))}
+    </div>
+  );
+}
+
+/**
+ * Responsive in-page Resume Preview Modal rendered via a document.body portal
+ * so it sits cleanly above the AI Chatbot and navigation controls on all devices.
+ */
+export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf" }) {
   const portfolio = usePortfolio();
   const personalInfo = portfolio?.personalInfo || {};
   const projects = portfolio?.projects || fallbackProjects;
   const skills = portfolio?.skills || fallbackSkills;
   const certifications = portfolio?.certifications || fallbackCertifications;
 
-  const [viewMode, setViewMode] = useState(() => (isMobile ? "summary" : "pdf"));
-  const [pdfLoaded, setPdfLoaded] = useState(false);
+  const [viewMode, setViewMode] = useState("pdf");
 
-  // Sync default mode when opened on mobile vs desktop
   useEffect(() => {
     if (isOpen) {
-      setViewMode(isMobile ? "summary" : "pdf");
-      setPdfLoaded(false);
+      setViewMode("pdf");
     }
-  }, [isOpen, isMobile]);
+  }, [isOpen]);
 
   // Lock body scroll & close on Escape
   useEffect(() => {
@@ -77,7 +271,9 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
   const phone = personalInfo.phone || "+91 9373817433";
   const location = personalInfo.location || "Vijayapura, Karnataka, India";
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -86,7 +282,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/75 dark:bg-black/85 backdrop-blur-sm p-2.5 sm:p-5"
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/75 dark:bg-black/85 backdrop-blur-sm p-2.5 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-label="Resume Preview"
@@ -178,35 +374,10 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
             {/* Modal Content Area */}
             <div className="relative flex-1 min-h-0 overflow-y-auto bg-gray-100/80 dark:bg-[#080a10]">
               {viewMode === "pdf" ? (
-                <div className="relative w-full h-full flex flex-col">
-                  {!pdfLoaded && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gray-50 dark:bg-[#0b0d14] z-10 pointer-events-none">
-                      <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
-                      <p className="text-xs font-mono text-gray-500 dark:text-zinc-400">
-                        Loading resume PDF preview…
-                      </p>
-                    </div>
-                  )}
-
-                  <iframe
-                    title="Chandrakant Chavan Resume PDF Preview"
-                    src={`${resolvedUrl}#view=FitH&navpanes=0`}
-                    onLoad={() => setPdfLoaded(true)}
-                    className="w-full flex-1 border-0 bg-white"
-                  />
-
-                  {/* Helpful mobile fallback strip if browser blocks inline PDF embed */}
-                  <div className="sm:hidden px-3.5 py-2.5 bg-amber-50 dark:bg-amber-500/10 border-t border-amber-200/70 dark:border-amber-500/20 flex items-center justify-between gap-2 text-[11px] text-amber-800 dark:text-amber-300">
-                    <span>PDF blank dikhe toh Quick View use karein:</span>
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("summary")}
-                      className="shrink-0 font-bold underline cursor-pointer"
-                    >
-                      Quick View
-                    </button>
-                  </div>
-                </div>
+                <PdfCanvasViewer
+                  url={resolvedUrl}
+                  onSwitchToSummary={() => setViewMode("summary")}
+                />
               ) : (
                 <div className="p-3 sm:p-6 md:p-8">
                   <div className="max-w-3xl mx-auto rounded-2xl bg-white dark:bg-[#111420] border border-gray-200/80 dark:border-white/10 shadow-sm p-5 sm:p-8 space-y-6 text-gray-800 dark:text-zinc-200">
@@ -393,6 +564,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/resume.pdf"
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
