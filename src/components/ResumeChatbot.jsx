@@ -121,10 +121,10 @@ const KNOWLEDGE_BASE = [
   },
   {
     id: 'skills_tech',
-    keywords: ['skill', 'skills', 'tech', 'stack', 'technologies', 'language', 'python', 'react', 'next', 'fastapi', 'java', 'node', 'database', 'sql', 'mongo', 'docker', 'tailwind', 'typescript', 'kya aata'],
+    keywords: ['skill', 'skills', 'tech', 'stack', 'technologies', 'language', 'python', 'react', 'next', 'fastapi', 'java', 'node', 'database', 'sql', 'mongo', 'docker', 'tailwind', 'typescript', 'excel', 'power bi', 'powerbi', 'ms office', 'office', 'word', 'powerpoint', 'google workspace', 'sheets', 'computer skill', 'computer skills', 'spreadsheet', 'analytics', 'bi', 'kya aata'],
     weight: 2,
     response:
-      "Chandrakant's Core Technical Stack:\n\n• AI/ML & LLM Integration: OpenAI API, Prompt Engineering, YOLOv11, PyTorch, ONNX Runtime Web, OpenCV, SAHI, WebGPU / Web Workers\n• Frontend Engineering: React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Framer Motion, Three.js\n• Backend & APIs: Python FastAPI, Java Spring Boot, Node.js, Express.js, PHP / Laravel 10.x, RESTful APIs\n• Databases & Cloud: MySQL, MongoDB, Supabase (PostgreSQL), Docker, Git/GitHub, Vercel, Netlify, Render",
+      "Chandrakant's Core Technical & Productivity Stack:\n\n• AI/ML & LLM Integration: OpenAI API, Prompt Engineering, YOLOv11, PyTorch, ONNX Runtime Web, OpenCV, SAHI, WebGPU / Web Workers\n• Frontend Engineering: React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Framer Motion, Three.js\n• Backend & APIs: Python FastAPI, Java Spring Boot, Node.js, Express.js, PHP / Laravel 10.x, RESTful APIs\n• Databases & Cloud: MySQL, MongoDB, Supabase (PostgreSQL), Docker, Git/GitHub, Vercel, Netlify, Render\n• Data, BI & Office Suite: Power BI (Data Analytics), MS Excel (Pivot & Formulas), Google Workspace (Sheets/Docs), MS Word, MS PowerPoint, Data Reporting",
     suggestions: ['Tell me about NeuralEye 3D', 'What security controls does he use?', 'Show certifications'],
   },
   {

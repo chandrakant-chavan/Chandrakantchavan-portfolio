@@ -329,6 +329,10 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
         category: "Databases & Cloud",
         items: ["MySQL", "MongoDB", "Supabase (PostgreSQL)", "Docker", "Vercel", "Render", "Netlify", "Git & CI/CD"],
       },
+      {
+        category: "Data, BI & Office Suite",
+        items: ["Power BI (Data Analytics)", "MS Excel (Pivot & Formulas)", "Google Workspace (Sheets/Docs)", "MS Word", "MS PowerPoint", "Data Reporting", "Postman", "VS Code"],
+      },
     ];
   }, [skills]);
 
@@ -641,7 +645,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                       <div className="space-y-2 text-xs">
                         {skillGroups.map((grp) => (
                           <div key={grp.category} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-                            <span className="font-bold text-gray-900 dark:text-white min-w-[165px]">
+                            <span className="font-bold text-gray-900 dark:text-white sm:min-w-[180px] shrink-0">
                               {grp.category}:
                             </span>
                             <span className="text-gray-600 dark:text-zinc-300">

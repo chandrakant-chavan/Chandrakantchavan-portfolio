@@ -153,6 +153,8 @@ const iconMap = {
   "VS Code": VscVscode,
   Composer: SiComposer,
   npm: SiNpm,
+  "Power BI": BarChart3,
+  "Google Workspace": Layers,
   "MS Excel": FaFileExcel,
   "Microsoft Excel": FaFileExcel,
   Excel: FaFileExcel,
