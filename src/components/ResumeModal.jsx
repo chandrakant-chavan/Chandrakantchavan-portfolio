@@ -17,8 +17,6 @@ import {
   MapPin,
   Phone,
   X,
-  ZoomIn,
-  ZoomOut,
 } from "lucide-react";
 import { usePortfolio } from "../context/PortfolioContext";
 import {
@@ -40,7 +38,6 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
   const [containerWidth, setContainerWidth] = useState(0);
   const [numPages, setNumPages] = useState(0);
   const [status, setStatus] = useState("loading"); // 'loading' | 'ready' | 'error'
-  const [zoom, setZoom] = useState(1);
   const [pageMeta, setPageMeta] = useState([]);
   const canvasRefs = useRef([]);
   const pdfDocRef = useRef(null);
@@ -195,107 +192,67 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
     };
   }, [status, numPages, containerWidth]);
 
-  const zoomOut = () => setZoom((z) => Math.max(1, Number((z - 0.35).toFixed(2))));
-  const zoomIn = () => setZoom((z) => Math.min(2.05, Number((z + 0.35).toFixed(2))));
-
   return (
-    <div ref={wrapperRef} className="w-full min-h-full flex flex-col">
-      {status === "ready" && (
-        <div className="sticky top-2 z-20 self-center mt-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/95 dark:bg-[#161a29]/95 backdrop-blur-md border border-gray-200/85 dark:border-white/15 shadow-md">
-          <button
-            type="button"
-            onClick={zoomOut}
-            disabled={zoom <= 1}
-            aria-label="Zoom out PDF"
-            className="p-1.5 rounded-full text-gray-700 dark:text-zinc-200 hover:bg-amber-50 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default transition-colors"
-          >
-            <ZoomOut className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoom(1)}
-            className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold text-gray-800 dark:text-zinc-200 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
-            title="Reset zoom to Fit Width"
-          >
-            {zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`}
-          </button>
-          <button
-            type="button"
-            onClick={zoomIn}
-            disabled={zoom >= 2.05}
-            aria-label="Zoom in PDF"
-            className="p-1.5 rounded-full text-gray-700 dark:text-zinc-200 hover:bg-amber-50 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default transition-colors"
-          >
-            <ZoomIn className="w-3.5 h-3.5" />
-          </button>
+    <div ref={wrapperRef} className="w-full min-h-full px-3 py-4 sm:py-6 flex flex-col gap-4">
+      {status === "loading" && (
+        <div className="mx-auto flex flex-col items-center justify-center py-24 gap-3">
+          <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-mono text-gray-500 dark:text-zinc-400">
+            Rendering resume PDF…
+          </p>
         </div>
       )}
 
-      <div className="w-full overflow-x-auto px-3 py-3 sm:py-5 flex flex-col gap-4">
-        {status === "loading" && (
-          <div className="mx-auto flex flex-col items-center justify-center py-24 gap-3">
-            <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
-            <p className="text-xs font-mono text-gray-500 dark:text-zinc-400">
-              Rendering resume PDF…
-            </p>
+      {status === "error" && (
+        <div className="mx-auto max-w-md w-full my-12 p-6 rounded-2xl bg-white dark:bg-[#111420] border border-gray-200 dark:border-white/10 text-center space-y-3 shadow-sm">
+          <FileText className="w-9 h-9 text-amber-500 mx-auto" />
+          <h3 className="font-display font-bold text-base text-gray-900 dark:text-white">
+            PDF preview unavailable
+          </h3>
+          <p className="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">
+            You can inspect the formatted resume right here or download the original PDF file directly.
+          </p>
+          <div className="flex items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={onSwitchToSummary}
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 cursor-pointer"
+            >
+              Open Quick View
+            </button>
+            <a
+              href={url}
+              download="Chandrakant_Resume.pdf"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 text-gray-700 dark:text-zinc-200"
+            >
+              Download PDF
+            </a>
           </div>
-        )}
+        </div>
+      )}
 
-        {status === "error" && (
-          <div className="mx-auto max-w-md w-full my-12 p-6 rounded-2xl bg-white dark:bg-[#111420] border border-gray-200 dark:border-white/10 text-center space-y-3 shadow-sm">
-            <FileText className="w-9 h-9 text-amber-500 mx-auto" />
-            <h3 className="font-display font-bold text-base text-gray-900 dark:text-white">
-              PDF preview unavailable
-            </h3>
-            <p className="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">
-              You can inspect the formatted resume right here or download the original PDF file directly.
-            </p>
-            <div className="flex items-center justify-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={onSwitchToSummary}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 cursor-pointer"
-              >
-                Open Quick View
-              </button>
-              <a
-                href={url}
-                download="Chandrakant_Resume.pdf"
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 text-gray-700 dark:text-zinc-200"
-              >
-                Download PDF
-              </a>
-            </div>
-          </div>
-        )}
-
-        {status === "ready" &&
-          Array.from({ length: numPages }, (_, idx) => {
-            const meta = pageMeta[idx];
-            const displayW = meta ? Math.round(meta.baseW * zoom) : undefined;
-            const displayH = meta ? Math.round(meta.baseH * zoom) : undefined;
-            return (
-              <div
-                key={idx}
-                className="mx-auto shrink-0 rounded-xl overflow-hidden bg-white border border-gray-200/80 dark:border-white/10 shadow-md transition-[width] duration-150 ease-out"
-                style={displayW ? { width: displayW } : undefined}
-              >
-                <canvas
-                  ref={(el) => {
-                    canvasRefs.current[idx] = el;
-                  }}
-                  onClick={() => setZoom((z) => (z === 1 ? 1.35 : 1))}
-                  className="block w-full cursor-zoom-in"
-                  style={displayW && displayH ? { width: displayW, height: displayH } : undefined}
-                />
-                <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-100 text-[10px] font-mono text-gray-400 flex items-center justify-between">
-                  <span>Tap page to zoom</span>
-                  <span>Page {idx + 1} of {numPages}</span>
-                </div>
+      {status === "ready" &&
+        Array.from({ length: numPages }, (_, idx) => {
+          const meta = pageMeta[idx];
+          return (
+            <div
+              key={idx}
+              className="mx-auto rounded-xl overflow-hidden bg-white border border-gray-200/80 dark:border-white/10 shadow-md"
+              style={meta ? { width: meta.baseW } : undefined}
+            >
+              <canvas
+                ref={(el) => {
+                  canvasRefs.current[idx] = el;
+                }}
+                className="block w-full"
+                style={meta ? { width: meta.baseW, height: meta.baseH } : undefined}
+              />
+              <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-100 text-[10px] font-mono text-gray-400 text-right">
+                Page {idx + 1} of {numPages}
               </div>
-            );
-          })}
-      </div>
+            </div>
+          );
+        })}
     </div>
   );
 }
