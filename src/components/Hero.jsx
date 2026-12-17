@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import Sparkles from './Sparkles';
 import Typewriter from './Typewriter';
@@ -20,6 +20,7 @@ export default function Hero() {
   const showHeroBadges = portfolio?.showHeroBadges ?? false;
   const [resumeOpen, setResumeOpen] = useState(false);
   const [hasOpenedResume, setHasOpenedResume] = useState(false);
+  const handleCloseResume = useCallback(() => setResumeOpen(false), []);
 
   const personalInfo = portfolio?.personalInfo || {
     name: "CHANDRAKANT",
@@ -274,7 +275,7 @@ export default function Hero() {
       {hasOpenedResume && (
         <ResumeModal
           isOpen={resumeOpen}
-          onClose={() => setResumeOpen(false)}
+          onClose={handleCloseResume}
           resumeUrl={personalInfo.resumeUrl || "/Chandrakant_Resume.pdf"}
           isMobile={isMobile}
         />

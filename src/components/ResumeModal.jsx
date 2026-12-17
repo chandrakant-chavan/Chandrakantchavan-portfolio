@@ -80,7 +80,9 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
       });
       const pdf = await activeTask.promise;
       if (cancelled) {
-        pdf.destroy();
+        if (typeof activeTask?.destroy === "function") {
+          Promise.resolve(activeTask.destroy()).catch(() => {});
+        }
         return;
       }
       pdfDocRef.current = pdf;
@@ -96,13 +98,18 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
 
     return () => {
       cancelled = true;
-      if (activeTask) {
-        activeTask.destroy().catch(() => {});
+      try {
+        if (activeTask && typeof activeTask.destroy === "function") {
+          Promise.resolve(activeTask.destroy()).catch(() => {});
+        } else if (pdfDocRef.current?.loadingTask && typeof pdfDocRef.current.loadingTask.destroy === "function") {
+          Promise.resolve(pdfDocRef.current.loadingTask.destroy()).catch(() => {});
+        } else if (pdfDocRef.current && typeof pdfDocRef.current.destroy === "function") {
+          Promise.resolve(pdfDocRef.current.destroy()).catch(() => {});
+        }
+      } catch {
+        // ignore cleanup errors on unmount
       }
-      if (pdfDocRef.current) {
-        pdfDocRef.current.destroy().catch(() => {});
-        pdfDocRef.current = null;
-      }
+      pdfDocRef.current = null;
     };
   }, [url]);
 
