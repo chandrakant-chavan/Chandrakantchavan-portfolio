@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://chandrakantchavan-portfolio.vercel.app/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://chandrakantchavan-portfolio.vercel.app/profile.webp</image:loc>
-      <image:title>Chandrakant Chavan - AI/ML Engineer &amp; Full-Stack Developer</image:title>
-      <image:caption>Official portrait of Chandrakant Chavan, Full-Stack Developer and AI/ML Engineer based in Vijayapura, Karnataka, India.</image:caption>
+      <image:title>Chandrakant Chavan (c_4_crazyboy) - AI/ML Engineer &amp; Full-Stack Software Developer Portfolio</image:title>
+      <image:caption>Official portrait of Chandrakant Chavan (chandrakantchavan / crazyboy), AI/ML Engineer and Full-Stack Software Developer from Vijayapura, Karnataka, India.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://chandrakantchavan-portfolio.vercel.app/Projects/NeuralEye%203D%20Intelligence%20%E2%80%94%20Real-Time%20Edge%20AI%20%26%20Computer%20Vision%20Platform.webp</image:loc>

@@ -112,7 +112,7 @@ export default function Hero() {
               <source type="image/webp" srcSet={personalInfo.profileImage || "/profile.webp"} />
               <img
                 src={personalInfo.profileImage || "/profile.webp"}
-                alt={`${personalInfo.name} ${personalInfo.lastName} - Full Stack Developer`}
+                alt="Chandrakant Chavan (c_4_crazyboy) — AI/ML Engineer & Full-Stack Software Developer Portfolio, Karnataka, India"
                 loading="eager"
                 fetchPriority="high"
                 decoding="sync"
