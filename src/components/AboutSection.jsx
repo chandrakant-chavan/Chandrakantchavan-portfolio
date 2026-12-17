@@ -49,7 +49,7 @@ function Brain({ size = 22, ...props }) {
 }
 
 const techChipBase =
-  "font-mono px-2 py-0.5 rounded-md text-xs font-semibold inline-block border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm cursor-default";
+  "font-mono px-2 py-[1px] my-0.5 leading-tight rounded-md text-xs font-semibold inline-block border align-baseline transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm cursor-default";
 
 const coreValues = [
   {
@@ -143,7 +143,7 @@ export default function AboutSection() {
               My Journey
             </h3>
             <div className="space-y-5 text-gray-700 dark:text-zinc-300 font-sans text-sm md:text-base">
-              <p className="leading-relaxed">
+              <p className="leading-[1.85] sm:leading-relaxed">
                 <span className="font-display bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-400 dark:to-yellow-400 bg-clip-text text-transparent font-bold text-lg">
                   Hi, I'm Chandrakant Chavan
                 </span>{" "}
@@ -181,7 +181,7 @@ export default function AboutSection() {
                 (affiliated with Rani Channamma University, Belagavi, RCUB, Karnataka) with an academic aggregate of{" "}
                 <span className="font-bold text-amber-600 dark:text-amber-400">7.94 CGPA</span>. My core foundation includes Data Structures & Algorithms, DBMS, Web Technologies, Software Engineering, OOP, and AI.
               </p>
-              <p className="leading-relaxed">
+              <p className="leading-[1.85] sm:leading-relaxed">
                 Completed an internship as a{" "}
                 <span className="font-bold text-amber-600 dark:text-amber-400">
                   Java Full Stack Intern at MTD, Mysuru
