@@ -135,7 +135,7 @@ export default function AboutSection() {
         >
           {/* Card: My Journey */}
           <div className="bg-white dark:bg-[#111420] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-white/[0.08] shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] relative overflow-hidden transition-colors duration-300">
-            <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600" />
+            <div className="hidden md:block absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 via-yellow-500 to-amber-600" />
             <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
               My Journey
             </h3>
