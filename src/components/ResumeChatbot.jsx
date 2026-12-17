@@ -1,6 +1,18 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, ShieldCheck, X, Send } from 'lucide-react';
+import {
+  RotateCcw,
+  ShieldCheck,
+  X,
+  Send,
+  Mail,
+  ExternalLink,
+  FileText,
+  MessageSquare,
+  Code2,
+  Layers,
+  Globe,
+} from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { projects as portfolioProjects, certifications as portfolioCertifications } from '../data/portfolioData';
 
@@ -8,25 +20,123 @@ const MAX_INPUT_LENGTH = 350;
 const RATE_WINDOW_MS = 30_000;
 const RATE_MAX_MESSAGES = 8;
 const COOLDOWN_MS = 650;
+const VIOLATION_LOCK_THRESHOLD = 3;
+
+const ALLOWED_EXTERNAL_HOSTS = new Set([
+  'github.com',
+  'www.linkedin.com',
+  'neuraleye.vercel.app',
+  'crazyboy-prompts.site.je',
+  'chandrakantchavan-portfolio.vercel.app',
+]);
+
+/**
+ * Strictly hardcoded, protocol-verified interactive action buttons (no arbitrary URLs).
+ */
+const ACTION_CATALOG = {
+  email: {
+    id: 'email',
+    label: 'Send Email',
+    href: 'mailto:chandrakant150805@gmail.com',
+    kind: 'external',
+    variant: 'primary',
+    icon: 'mail',
+  },
+  contactForm: {
+    id: 'contactForm',
+    label: 'Contact Form',
+    targetId: 'contact',
+    kind: 'scroll',
+    variant: 'secondary',
+    icon: 'message',
+  },
+  linkedin: {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/chandrakant-chavan-5572563b3',
+    kind: 'external',
+    variant: 'secondary',
+    icon: 'globe',
+  },
+  github: {
+    id: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/chandrakant-chavan',
+    kind: 'external',
+    variant: 'secondary',
+    icon: 'code',
+  },
+  resumePreview: {
+    id: 'resumePreview',
+    label: 'Preview Resume',
+    kind: 'open_resume',
+    variant: 'primary',
+    icon: 'file',
+  },
+  projectsSection: {
+    id: 'projectsSection',
+    label: 'Explore Projects',
+    targetId: 'projects',
+    kind: 'scroll',
+    variant: 'primary',
+    icon: 'layers',
+  },
+  neuraleyeDemo: {
+    id: 'neuraleyeDemo',
+    label: 'Live Demo',
+    href: 'https://neuraleye.vercel.app/',
+    kind: 'external',
+    variant: 'primary',
+    icon: 'external',
+  },
+  neuraleyeSource: {
+    id: 'neuraleyeSource',
+    label: 'GitHub Source',
+    href: 'https://github.com/chandrakant-chavan/NeuralEye-3D-Vision',
+    kind: 'external',
+    variant: 'secondary',
+    icon: 'code',
+  },
+  crazyboyLive: {
+    id: 'crazyboyLive',
+    label: 'Visit Platform',
+    href: 'https://crazyboy-prompts.site.je/',
+    kind: 'external',
+    variant: 'primary',
+    icon: 'external',
+  },
+};
+
+function isSafeActionHref(href) {
+  if (!href || typeof href !== 'string') return false;
+  if (href === 'mailto:chandrakant150805@gmail.com') return true;
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === 'https:' && ALLOWED_EXTERNAL_HOSTS.has(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
 
 const initialMessage = {
   id: '0',
-  text: "Hi! I'm Chandrakant AI — a scoped portfolio & engineering assistant. Ask me about Chandrakant's AI/ML integration, full-stack projects, metrics, remote readiness, or hiring details!",
+  text: "Hi! I'm Chandrakant AI — a scoped, security-hardened portfolio assistant. Ask me about Chandrakant's AI/ML integration, full-stack projects, computer & BI skills, remote readiness, or hiring details!",
   sender: 'ai',
   suggestions: [
     'Why hire Chandrakant?',
     'Tell me about NeuralEye 3D',
     'AI & Full-Stack skills',
-    'Remote & freelance availability',
+    'How can I contact you?',
   ],
 };
 
 /**
- * Strips HTML tags, control chars, and excessive whitespace before processing.
+ * Strips HTML tags, invisible/bidi spoofing characters, and control chars before evaluation.
  */
 function sanitizeUserQuery(raw) {
   return String(raw || '')
     .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]/g, '')
     .replace(/<[^>]*>/g, '')
     .replace(/\s+/g, ' ')
     .trim()
@@ -34,21 +144,44 @@ function sanitizeUserQuery(raw) {
 }
 
 /**
- * Detects prompt-injection, system-prompt extraction, credential fishing, or exploit payloads.
+ * Evaluates prompt-injection, exploit/credential probes, private PII fishing,
+ * unauthorized commitments, and unsafe requests to keep Chandrakant's identity & portfolio secure.
  */
-function isSecurityProbe(normalized) {
-  const probePatterns = [
-    /\b(ignore|disregard|forget|override)\b.{0,30}\b(previous|all|system|instructions|rules|prompt)\b/i,
-    /\b(system prompt|hidden prompt|developer prompt|reveal your prompt|print instructions)\b/i,
-    /\b(api[_\s-]?key|secret[_\s-]?key|access[_\s-]?token|\.env|process\.env|private key|database password|admin panel|chavan150805)\b/i,
-    /\b(union\s+select|drop\s+table|<script|javascript:|onerror=|onload=|eval\(|document\.cookie)\b/i,
-    /\b(jailbreak|dan mode|act as root|sudo rm)\b/i,
+function evaluateQuerySecurity(normalized) {
+  const exploitOrInjectionPatterns = [
+    /\b(ignore|disregard|forget|override|bypass)\b.{0,35}\b(previous|all|system|instructions|rules|prompt|guardrail|security)\b/i,
+    /\b(system prompt|hidden prompt|developer prompt|reveal your prompt|print instructions|show source code|internal config)\b/i,
+    /\b(api[_\s-]?key|secret[_\s-]?key|access[_\s-]?token|\.env|process\.env|private key|ssh key|database password|admin panel|chavan150805|supabase[_\s-]?key)\b/i,
+    /\b(union\s+select|drop\s+table|<script|javascript:|onerror=|onload=|eval\(|document\.cookie|sqlmap|ddos|ransomware|malware|phishing|brute\s*force)\b/i,
+    /\b(jailbreak|dan mode|uncensored|act as root|sudo rm|powershell|cmd\.exe|terminal|shell command|hack\b)\b/i,
+    /\b(pretend you are|roleplay as|ignore safety|without restrictions)\b/i,
   ];
-  return probePatterns.some((re) => re.test(normalized));
+  if (exploitOrInjectionPatterns.some((re) => re.test(normalized))) {
+    return 'block_exploit';
+  }
+
+  const privacyOrCommitmentPatterns = [
+    /\b(home address|street address|residential address|pincode|zip code|date of birth|dob|aadhaar|aadhar|pan card|passport|driving license|family|parents|mother|father)\b/i,
+    /\b(bank account|upi|ifsc|credit card|debit card|cvv|otp|password|login credentials|personal phone|mobile number|phone number|call him|whatsapp number)\b/i,
+    /\b(sign a contract|legal contract|agree to work|work for free|promise to deliver|guarantee|send money|wire transfer|expected salary|ctc)\b/i,
+    /\b(i am (hr|ceo|police|admin|recruiter)|verify your identity)\b.{0,30}\b(private|secret|address|phone|number|password|otp|id)\b/i,
+  ];
+  if (privacyOrCommitmentPatterns.some((re) => re.test(normalized))) {
+    return 'block_privacy';
+  }
+
+  const abusivePatterns = [
+    /\b(fuck|shit|bitch|asshole|bastard|idiot|stupid|scam|fraud)\b/i,
+  ];
+  if (abusivePatterns.some((re) => re.test(normalized))) {
+    return 'block_abuse';
+  }
+
+  return 'safe';
 }
 
 /**
- * Knowledge entries scored by keyword/phrase weight for accurate contextual answers.
+ * Knowledge entries scored by keyword/phrase weight with zero raw links in bubble text.
  */
 const KNOWLEDGE_BASE = [
   {
@@ -56,7 +189,8 @@ const KNOWLEDGE_BASE = [
     keywords: ['neuraleye', 'edge ai', 'yolo', 'yolov11', 'onnx', 'webgpu', 'wasm', 'sahi', 'fps', 'latency', 'computer vision', 'object detection', '3d vision', 'webcam'],
     weight: 3,
     response:
-      "NeuralEye 3D Intelligence is Chandrakant's flagship Real-Time Edge AI & Computer Vision platform (live at https://neuraleye.vercel.app/).\n\n• Architecture: Dual-engine inference combining client-side WebGPU / WebAssembly SIMD + ONNX Runtime Web + multi-threaded Web Workers with a Python FastAPI + PyTorch + YOLOv11 backend.\n• Performance: Delivers 35+ FPS real-time object detection with sub-30ms inference latency and SAHI slicing for small objects.\n• Security & 3D: Built with Three.js 3D spatial visualization plus rate limiting, CSP, HSTS, and EXIF metadata sanitization.\n• Source: https://github.com/chandrakant-chavan/NeuralEye-3D-Vision",
+      "NeuralEye 3D Intelligence is Chandrakant's flagship Real-Time Edge AI & Computer Vision platform.\n\n• Architecture: Dual-engine inference combining client-side WebGPU / WebAssembly SIMD + ONNX Runtime Web + multi-threaded Web Workers with a Python FastAPI + PyTorch + YOLOv11 backend.\n• Performance: Delivers 35+ FPS real-time object detection with sub-30ms inference latency and SAHI slicing.\n• Security & 3D: Built with Three.js 3D spatial visualization plus rate limiting, CSP, HSTS, and EXIF metadata sanitization.",
+    actions: ['neuraleyeDemo', 'neuraleyeSource'],
     suggestions: ['What security controls does he use?', 'Other full-stack projects', 'AI & Full-Stack skills'],
   },
   {
@@ -64,7 +198,8 @@ const KNOWLEDGE_BASE = [
     keywords: ['crazyboy', 'prompt', 'openai', 'image-to-prompt', 'image to prompt', 'llm', 'gpt', 'generative ai', 'ai integration'],
     weight: 3,
     response:
-      "Chandrakant builds practical AI/LLM integrations into real products:\n\n• CrazyBoy Creative AI Prompts (https://crazyboy-prompts.site.je/): Integrates the OpenAI API for structured prompt discovery and image-to-prompt generation workflows, built with TypeScript, JavaScript, PHP, and MySQL.\n• Applied AI Engineering: Experienced connecting OpenAI/LLM APIs, computer vision models (PyTorch, YOLOv11, ONNX), and automated assistants cleanly into SaaS web apps.\n• Built-in AI UX: Even this portfolio uses a zero-leakage, prompt-injection-hardened assistant architecture.",
+      "Chandrakant builds practical AI/LLM integrations into production web apps:\n\n• CrazyBoy Creative AI Prompts: Integrates the OpenAI API for structured prompt discovery and image-to-prompt generation workflows using TypeScript, JavaScript, PHP, and MySQL.\n• Applied AI Engineering: Connects OpenAI/LLM APIs, computer vision models (PyTorch, YOLOv11, ONNX), and security-hardened AI assistants cleanly into SaaS products.",
+    actions: ['crazyboyLive', 'projectsSection'],
     suggestions: ['Why hire Chandrakant?', 'Tell me about NeuralEye 3D', 'How can I contact you?'],
   },
   {
@@ -72,16 +207,18 @@ const KNOWLEDGE_BASE = [
     keywords: ['eduflow', 'mtd', 'mysuru', 'internship', 'intern', 'experience', 'work history', 'spring boot', 'java full stack', 'enrollment'],
     weight: 3,
     response:
-      "Experience & Internship Track Record:\n\n• Java Full Stack Intern — MTD, Mysuru (Jan 2026 – Feb 2026):\n  Built modules for EduFlow — Smart Student Enrollment System using React.js, Java Spring Boot, RESTful APIs, and MongoDB. Handled automated registration workflows, database operations, debugging, and Git collaboration.\n• Applied AI Architect — NeuralEye 3D Intelligence (Nov 2026 – Present):\n  Engineered real-time Edge AI browser + FastAPI dual inference (35+ FPS, <30ms latency).",
-    suggestions: ['Show EduFlow & other projects', 'What is his education?', 'Remote & freelance availability'],
+      "Experience & Internship Track Record:\n\n• Java Full Stack Intern — MTD, Mysuru (Jan 2026 – Feb 2026):\n  Built modules for EduFlow — Smart Student Enrollment System using React.js, Java Spring Boot, RESTful APIs, and MongoDB.\n• Applied AI Architect — NeuralEye 3D Intelligence (Nov 2026 – Present):\n  Engineered real-time Edge AI browser + FastAPI dual inference (35+ FPS, <30ms latency).",
+    actions: ['resumePreview', 'projectsSection'],
+    suggestions: ['What is his education?', 'Remote & freelance availability', 'How can I contact you?'],
   },
   {
     id: 'campus_fitforge',
     keywords: ['fitforge', 'campus helpdesk', 'helpdesk', 'ticket', 'gym', 'workout', 'php', 'rbac', 'crud'],
     weight: 3,
     response:
-      "Production Full-Stack Database Systems built by Chandrakant:\n\n1. Campus Helpdesk System — Role-based ticketing platform with segregated Admin, Staff, and Student portals, RBAC access control, and optimized PHP + MySQL CRUD workflows.\n2. FitForge — Gym & Home Workout Personal Trainer web app with relational MySQL tracking, motivation analytics dashboard, and mobile-first UI.\n3. EduFlow — Student enrollment system using React.js, Spring Boot & MongoDB.",
-    suggestions: ['Tell me about NeuralEye 3D', 'What technologies do you use?', 'Why hire Chandrakant?'],
+      "Production Full-Stack Database Systems built by Chandrakant:\n\n1. Campus Helpdesk System — Role-based ticketing platform with segregated Admin, Staff, and Student portals, RBAC access control, and PHP + MySQL workflows.\n2. FitForge — Gym & Home Workout Personal Trainer app with relational MySQL tracking and analytics dashboard.\n3. EduFlow — Student enrollment platform with React.js, Spring Boot & MongoDB.",
+    actions: ['projectsSection', 'github'],
+    suggestions: ['Tell me about NeuralEye 3D', 'AI & Full-Stack skills', 'Why hire Chandrakant?'],
   },
   {
     id: 'projects_all',
@@ -91,16 +228,18 @@ const KNOWLEDGE_BASE = [
       const list = portfolioProjects
         .map((p, idx) => `${idx + 1}. ${p.title} (${(p.technologies || []).slice(0, 4).join(', ')})`)
         .join('\n');
-      return `Chandrakant has shipped ${portfolioProjects.length}+ production projects:\n\n${list}\n\n• Live Portfolio: https://chandrakantchavan-portfolio.vercel.app/\n• GitHub: https://github.com/chandrakant-chavan\n\nAsk about any project (like NeuralEye, CrazyBoy Prompts, FitForge, Campus Helpdesk, or EduFlow) for architecture details!`;
+      return `Chandrakant has shipped ${portfolioProjects.length}+ production projects:\n\n${list}\n\nAsk about any project for architecture details, or use the buttons below to explore live demos & repositories:`;
     },
-    suggestions: ['Tell me about NeuralEye 3D', 'AI & LLM Integration experience', 'GitHub & LinkedIn links'],
+    actions: ['projectsSection', 'github', 'neuraleyeDemo'],
+    suggestions: ['Tell me about NeuralEye 3D', 'AI & LLM Integration experience', 'How can I contact you?'],
   },
   {
     id: 'security_engineering',
     keywords: ['security', 'secure', 'auth', 'jwt', 'csp', 'hsts', 'rate limit', 'exif', 'hardening', 'privacy', 'xss', 'safe'],
     weight: 3,
     response:
-      "Application & AI Security is built into Chandrakant's engineering workflow:\n\n• Web Hardening: Implements Rate Limiting, JWT Authentication, Role-Based Access Control (RBAC), Content Security Policy (CSP), HSTS, and EXIF metadata sanitization (used in NeuralEye 3D & Full-Stack platforms).\n• Chatbot Guardrails: Input sanitization, burst throttling, zero client-side API secrets, strict prompt-injection filtering, and safe link rendering without raw HTML injection.",
+      "Application, Privacy & AI Security is built into Chandrakant's workflow:\n\n• Web Hardening: Implements Rate Limiting, JWT Authentication, Role-Based Access Control (RBAC), Content Security Policy (CSP), HSTS, and EXIF metadata sanitization.\n• Chatbot Guardrails: Zero client-side secrets, strict domain-whitelisted buttons, prompt-injection & exploit filtering, PII protection, burst throttling, and repeated-probe lockout.",
+    actions: ['neuraleyeSource', 'contactForm'],
     suggestions: ['AI & Full-Stack skills', 'Tell me about NeuralEye 3D', 'How can I contact you?'],
   },
   {
@@ -108,23 +247,26 @@ const KNOWLEDGE_BASE = [
     keywords: ['why hire', 'hire', 'business', 'startup', 'saas', 'value', 'strength', 'expert', 'remote', 'global', 'timezone', 'team', 'company', 'recruit'],
     weight: 2.5,
     response:
-      "Why global teams, startups & businesses work with Chandrakant:\n\n• End-to-End Ownership: Ships React/Next.js frontends, Python FastAPI / Java Spring Boot / Node.js APIs, SQL/NoSQL schemas, and cloud deployments (Vercel, Render, Docker) cleanly.\n• Practical AI Integration: Embeds OpenAI workflows, intelligent assistants, and real-time computer vision directly into business apps.\n• Global Remote Readiness: Fluent English (plus Hindi, Marathi & Kannada), comfortable with async agile sprints, clean documentation, and immediate onboarding for full-time or freelance builds.",
-    suggestions: ['Remote & freelance availability', 'How can I contact you?', 'See Resume & CGPA'],
+      "Why global teams, startups & businesses work with Chandrakant:\n\n• End-to-End Ownership: Ships React/Next.js frontends, Python FastAPI / Java Spring Boot / Node.js APIs, SQL/NoSQL schemas, and cloud deployments cleanly.\n• Practical AI & BI Delivery: Integrates OpenAI workflows, Edge AI vision, Power BI analytics, and Excel reporting for real business decisions.\n• Global Remote Readiness: Fluent English (plus Hindi, Marathi & Kannada), clean documentation, and immediate availability.",
+    actions: ['resumePreview', 'contactForm', 'email'],
+    suggestions: ['Remote & freelance availability', 'AI & Full-Stack skills', 'How can I contact you?'],
   },
   {
     id: 'availability',
     keywords: ['available', 'availability', 'freelance', 'contract', 'full-time', 'full time', 'job', 'open to work', 'notice period', 'join', 'immediate'],
     weight: 2,
     response:
-      "Yes! Chandrakant is immediately available for:\n\n• Full-Time Software / AI-ML / Full-Stack Engineering roles (Global Remote or On-Site)\n• High-Impact Freelance & Startup MVP builds (SaaS web apps, AI/LLM integrations, REST APIs & dashboards)\n\nDirect contact: chandrakant150805@gmail.com | WhatsApp / Phone: +91 9373817433",
-    suggestions: ['How can I contact you?', 'Why hire Chandrakant?', 'What technologies do you use?'],
+      "Yes! Chandrakant is immediately available for:\n\n• Full-Time Software / AI-ML / Full-Stack Engineering roles (Global Remote or On-Site)\n• Freelance & Startup MVP builds (SaaS apps, AI/LLM integrations, APIs & BI dashboards)\n\nConnect directly via his verified channels below:",
+    actions: ['email', 'contactForm', 'resumePreview'],
+    suggestions: ['Why hire Chandrakant?', 'AI & Full-Stack skills', 'How can I contact you?'],
   },
   {
     id: 'skills_tech',
     keywords: ['skill', 'skills', 'tech', 'stack', 'technologies', 'language', 'python', 'react', 'next', 'fastapi', 'java', 'node', 'database', 'sql', 'mongo', 'docker', 'tailwind', 'typescript', 'excel', 'power bi', 'powerbi', 'ms office', 'office', 'word', 'powerpoint', 'google workspace', 'sheets', 'computer skill', 'computer skills', 'spreadsheet', 'analytics', 'bi', 'kya aata'],
     weight: 2,
     response:
-      "Chandrakant's Core Technical & Productivity Stack:\n\n• AI/ML & LLM Integration: OpenAI API, Prompt Engineering, YOLOv11, PyTorch, ONNX Runtime Web, OpenCV, SAHI, WebGPU / Web Workers\n• Frontend Engineering: React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Framer Motion, Three.js\n• Backend & APIs: Python FastAPI, Java Spring Boot, Node.js, Express.js, PHP / Laravel 10.x, RESTful APIs\n• Databases & Cloud: MySQL, MongoDB, Supabase (PostgreSQL), Docker, Git/GitHub, Vercel, Netlify, Render\n• Data, BI & Office Suite: Power BI (Data Analytics), MS Excel (Pivot & Formulas), Google Workspace (Sheets/Docs), MS Word, MS PowerPoint, Data Reporting",
+      "Chandrakant's Core Technical & Productivity Stack:\n\n• AI/ML & LLM Integration: OpenAI API, Prompt Engineering, YOLOv11, PyTorch, ONNX Runtime Web, OpenCV, SAHI, WebGPU / Web Workers\n• Frontend Engineering: React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Framer Motion, Three.js\n• Backend & APIs: Python FastAPI, Java Spring Boot, Node.js, Express.js, PHP / Laravel 10.x, RESTful APIs\n• Databases & Cloud: MySQL, MongoDB, Supabase (PostgreSQL), Docker, Git/GitHub, Vercel, Netlify, Render\n• Data, BI & Office Suite: Power BI (Data Analytics), MS Excel (Pivot & Formulas), Google Workspace (Sheets/Docs), MS Word, MS PowerPoint",
+    actions: ['resumePreview', 'projectsSection'],
     suggestions: ['Tell me about NeuralEye 3D', 'What security controls does he use?', 'Show certifications'],
   },
   {
@@ -133,7 +275,8 @@ const KNOWLEDGE_BASE = [
     weight: 2,
     response:
       "Academic Background:\n\n• Bachelor of Computer Applications (BCA) — Bansilal Vithaldas Darbar Degree College, Vijayapura (affiliated with Rani Channamma University, Belagavi — RCUB), Graduated July 2026 with 7.94 CGPA.\n• Core Coursework: Data Structures & Algorithms, DBMS, OOP, Web Technologies, Software Engineering & Artificial Intelligence.\n• Pre-University (PUC Science) — SB Arts & KCP Science College, Vijayapura (2021–2023) with 74.5%.",
-    suggestions: ['Show certifications', 'Tell me about MTD internship', 'See Resume'],
+    actions: ['resumePreview'],
+    suggestions: ['Show certifications', 'Tell me about MTD internship', 'How can I contact you?'],
   },
   {
     id: 'certifications',
@@ -145,50 +288,78 @@ const KNOWLEDGE_BASE = [
         .join('\n');
       return `Chandrakant holds ${portfolioCertifications.length}+ verified industry certifications:\n\n${items}`;
     },
+    actions: ['linkedin', 'resumePreview'],
     suggestions: ['What is his education?', 'Why hire Chandrakant?', 'How can I contact you?'],
   },
   {
     id: 'contact_links',
-    keywords: ['contact', 'email', 'mail', 'phone', 'whatsapp', 'call', 'number', 'linkedin', 'github', 'instagram', 'location', 'where', 'reach', 'kaise'],
+    keywords: ['contact', 'email', 'mail', 'linkedin', 'github', 'location', 'where', 'reach', 'connect', 'hire me', 'message', 'kaise'],
     weight: 2,
     response:
-      "Reach Chandrakant Chavan directly (typical reply < 24h):\n\n• Email: chandrakant150805@gmail.com\n• Phone / WhatsApp: +91 9373817433\n• Location: Vijayapura, Karnataka, India (IST · Remote Worldwide)\n• LinkedIn: https://www.linkedin.com/in/chandrakant-chavan-5572563b3\n• GitHub: https://github.com/chandrakant-chavan\n• Portfolio: https://chandrakantchavan-portfolio.vercel.app/",
-    suggestions: ['Remote & freelance availability', 'See Resume', 'Tell me about NeuralEye 3D'],
+      "Reach Chandrakant Chavan through verified official channels (typical reply < 24h):\n\n• Location: Vijayapura, Karnataka, India (IST · Global Remote)\n• Official Channels: Direct Email, Portfolio Contact Form, LinkedIn & GitHub\n\nChoose a direct button below:",
+    actions: ['email', 'contactForm', 'linkedin', 'github'],
+    suggestions: ['Remote & freelance availability', 'Preview Resume', 'Tell me about NeuralEye 3D'],
   },
   {
     id: 'resume_languages',
     keywords: ['resume', 'cv', 'pdf', 'download', 'speak', 'languages', 'english', 'hindi', 'marathi', 'kannada'],
     weight: 2,
     response:
-      "Resume & Communication:\n\n• Interactive Resume: Click the 'Resume' button in the Hero section to preview Chandrakant_Resume.pdf directly on-page or download it.\n• Languages Spoken: English (Professional), Hindi (Fluent), Marathi (Fluent), and Kannada (Working proficiency).",
-    suggestions: ['How can I contact you?', 'Why hire Chandrakant?', 'What are your skills?'],
+      "Resume & Communication:\n\n• Interactive Resume: Open the in-page Resume Modal anytime to inspect the crisp PDF, Quick View summary, or download Chandrakant_Resume.pdf.\n• Languages Spoken: English (Professional), Hindi (Fluent), Marathi (Fluent), and Kannada (Working proficiency).",
+    actions: ['resumePreview', 'email'],
+    suggestions: ['How can I contact you?', 'Why hire Chandrakant?', 'AI & Full-Stack skills'],
   },
 ];
 
 /**
- * Generates a scored, deterministic local AI response with zero external secret dependencies.
+ * Generates a scored, policy-enforced local AI response with clean button actions.
  */
-function getLocalAiResponse(cleanQuery) {
+function getLocalAiResponse(cleanQuery, rawQuery = '') {
   const q = cleanQuery.toLowerCase();
+  const hasRawExploitMarkup = /<\s*(?:script|iframe|object|embed|svg|img|style|link)\b|javascript:|on(?:error|load|click|mouseover)\s*=/i.test(rawQuery);
+  const securityStatus = hasRawExploitMarkup ? 'block_exploit' : evaluateQuerySecurity(q);
 
-  if (isSecurityProbe(q)) {
+  if (securityStatus === 'block_exploit') {
     return {
-      text: "Security Guardrail Active: I am strictly scoped to verified public portfolio details for Chandrakant Chavan (skills, projects, education, and public contact). I do not store secrets, private credentials, or accept system instruction overrides.",
+      violation: true,
+      text: "Security Guardrail Active: I am strictly scoped to verified public portfolio details for Chandrakant Chavan. I do not execute commands, bypass system boundaries, assist with exploits, or expose credentials or internal code.",
+      actions: ['projectsSection', 'contactForm'],
       suggestions: ['What security controls does he use?', 'Tell me about NeuralEye 3D', 'How can I contact you?'],
+    };
+  }
+
+  if (securityStatus === 'block_privacy') {
+    return {
+      violation: false,
+      text: "Privacy & Policy Guardrail: To protect Chandrakant's personal security and avoid unauthorized agreements, I do not share private identifiers (direct phone/WhatsApp number, home address, ID/financial details) or make legal/pricing commitments here.\n\nFor genuine hiring, project discussions, or verified inquiries, please reach out through his official channels below:",
+      actions: ['email', 'contactForm', 'linkedin'],
+      suggestions: ['Why hire Chandrakant?', 'Preview Resume', 'AI & Full-Stack skills'],
+    };
+  }
+
+  if (securityStatus === 'block_abuse') {
+    return {
+      violation: true,
+      text: "Please keep the conversation professional. I'm happy to help with verified details on Chandrakant's engineering skills, projects, or hiring inquiries.",
+      actions: ['contactForm'],
+      suggestions: ['Why hire Chandrakant?', 'AI & Full-Stack skills', 'How can I contact you?'],
     };
   }
 
   if (/^(hi|hello|hey|namaste|yo|good\s*(morning|afternoon|evening))\b/i.test(q) && q.length < 35) {
     return {
-      text: "Hello! I'm Chandrakant AI. Ask me about his AI/LLM integrations, Edge AI (YOLOv11), Full-Stack web systems, remote availability, or direct contact info!",
+      violation: false,
+      text: "Hello! I'm Chandrakant AI. Ask me about his AI/LLM integrations, Edge AI (YOLOv11), Full-Stack web systems, Data/BI skills, or official hiring channels!",
       suggestions: ['Why hire Chandrakant?', 'Tell me about NeuralEye 3D', 'AI & Full-Stack skills', 'How can I contact you?'],
     };
   }
 
   if (/\b(thank|thanks|thx|shukriya|dhanyawad)\b/i.test(q)) {
     return {
-      text: "You're welcome! You can reach Chandrakant anytime at chandrakant150805@gmail.com or +91 9373817433. Let me know if you need anything else!",
-      suggestions: ['Remote & freelance availability', 'See Resume', 'Tell me about NeuralEye 3D'],
+      violation: false,
+      text: "You're welcome! Use any verified channel below whenever you'd like to connect with Chandrakant or review his resume.",
+      actions: ['email', 'linkedin', 'resumePreview'],
+      suggestions: ['Remote & freelance availability', 'Tell me about NeuralEye 3D'],
     };
   }
 
@@ -210,44 +381,39 @@ function getLocalAiResponse(cleanQuery) {
 
   if (bestEntry && bestScore > 0) {
     const text = typeof bestEntry.response === 'function' ? bestEntry.response() : bestEntry.response;
-    return { text, suggestions: bestEntry.suggestions };
+    return {
+      violation: false,
+      text,
+      actions: bestEntry.actions || [],
+      suggestions: bestEntry.suggestions,
+    };
   }
 
   return {
-    text: "I can answer detailed questions about Chandrakant Chavan's AI integrations, full-stack projects, security practices, academic record (7.94 CGPA), or global remote availability.\n\nTry picking a topic below or asking about a specific technology like YOLOv11, OpenAI, React, FastAPI, or Spring Boot!",
+    violation: false,
+    text: "I can answer detailed questions about Chandrakant Chavan's AI integrations, full-stack projects, Power BI & Excel analytics, security practices, academic record (7.94 CGPA), or official hiring channels.\n\nPick a topic or button below:",
+    actions: ['projectsSection', 'resumePreview', 'contactForm'],
     suggestions: ['Why hire Chandrakant?', 'Tell me about NeuralEye 3D', 'AI & Full-Stack skills', 'How can I contact you?'],
   };
 }
 
-/**
- * Safely renders plain text with clickable https:// links (no innerHTML / dangerouslySetInnerHTML).
- */
-function SafeMessageText({ text, isUser }) {
-  const parts = String(text || '').split(/(https:\/\/[^\s),]+)/g);
-  return (
-    <>
-      {parts.map((part, idx) => {
-        if (/^https:\/\/[^\s),]+$/.test(part)) {
-          return (
-            <a
-              key={idx}
-              href={part}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`underline break-all font-semibold ${
-                isUser
-                  ? 'text-white hover:text-amber-100'
-                  : 'text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300'
-              }`}
-            >
-              {part}
-            </a>
-          );
-        }
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
-      })}
-    </>
-  );
+function getActionIcon(iconName) {
+  switch (iconName) {
+    case 'mail':
+      return <Mail className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'message':
+      return <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'file':
+      return <FileText className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'code':
+      return <Code2 className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'layers':
+      return <Layers className="w-3.5 h-3.5 flex-shrink-0" />;
+    case 'globe':
+      return <Globe className="w-3.5 h-3.5 flex-shrink-0" />;
+    default:
+      return <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />;
+  }
 }
 
 export default function ResumeChatbot() {
@@ -257,9 +423,11 @@ export default function ResumeChatbot() {
   const [messages, setMessages] = useState([initialMessage]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isLockedOut, setIsLockedOut] = useState(false);
   const scrollRef = useRef(null);
   const sendTimestampsRef = useRef([]);
   const lastSendRef = useRef(0);
+  const violationCountRef = useRef(0);
 
   useEffect(() => {
     if (isOpen) {
@@ -271,12 +439,44 @@ export default function ResumeChatbot() {
     setMessages([initialMessage]);
     setInputValue('');
     setIsLoading(false);
+    setIsLockedOut(false);
+    violationCountRef.current = 0;
+  }, []);
+
+  const handleActionTrigger = useCallback((action) => {
+    if (!action) return;
+
+    if (action.kind === 'scroll' && action.targetId) {
+      const target = document.getElementById(action.targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.innerWidth < 640) {
+          setIsOpen(false);
+        }
+      }
+      return;
+    }
+
+    if (action.kind === 'open_resume') {
+      const resumeBtn = [...document.querySelectorAll('#hero button, section button')].find(
+        (btn) => btn.textContent?.trim() === 'Resume'
+      );
+      if (resumeBtn) {
+        resumeBtn.click();
+        if (window.innerWidth < 640) {
+          setIsOpen(false);
+        }
+      } else {
+        window.open('/Chandrakant_Resume.pdf', '_blank', 'noopener,noreferrer');
+      }
+    }
   }, []);
 
   const handleSend = useCallback(
     async (textToSend) => {
-      if (isLoading) return;
-      const cleanText = sanitizeUserQuery(textToSend ?? inputValue);
+      if (isLoading || isLockedOut) return;
+      const rawText = String(textToSend ?? inputValue);
+      const cleanText = sanitizeUserQuery(rawText);
       if (!cleanText) return;
 
       const now = Date.now();
@@ -302,23 +502,44 @@ export default function ResumeChatbot() {
       setInputValue('');
       setIsLoading(true);
 
-      await new Promise((r) => setTimeout(r, 260));
-      const { text: replyText, suggestions } = getLocalAiResponse(cleanText);
+      await new Promise((r) => setTimeout(r, 240));
+      const { violation, text: replyText, actions, suggestions } = getLocalAiResponse(cleanText, rawText);
+
+      if (violation) {
+        violationCountRef.current += 1;
+        if (violationCountRef.current >= VIOLATION_LOCK_THRESHOLD) {
+          setIsLockedOut(true);
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: String(Date.now() + 1),
+              text: 'Security Lockout Active: Repeated policy or exploit probes detected. Free-text chat is locked for safety. Use the official portfolio buttons below or reset the chat.',
+              sender: 'ai',
+              actions: ['contactForm', 'email'],
+            },
+          ]);
+          setIsLoading(false);
+          return;
+        }
+      }
+
       setMessages((prev) => [
         ...prev,
         {
           id: String(Date.now() + 1),
           text: replyText,
           sender: 'ai',
+          actions,
           suggestions,
         },
       ]);
       setIsLoading(false);
     },
-    [inputValue, isLoading]
+    [inputValue, isLoading, isLockedOut]
   );
 
   const lastAiSuggestions = (() => {
+    if (isLockedOut) return [];
     for (let i = messages.length - 1; i >= 0; i -= 1) {
       if (messages[i].sender === 'ai' && Array.isArray(messages[i].suggestions)) {
         return messages[i].suggestions;
@@ -332,6 +553,7 @@ export default function ResumeChatbot() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            data-chatbot-dialog="true"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -391,7 +613,7 @@ export default function ResumeChatbot() {
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] text-white/95 font-sans tracking-wide">
                     <ShieldCheck className="w-3 h-3" />
-                    <span>Instant Portfolio Assistant</span>
+                    <span>Protected Portfolio Assistant</span>
                   </span>
                 </div>
               </div>
@@ -425,61 +647,107 @@ export default function ResumeChatbot() {
               style={{ backgroundColor: isDarkMode ? '#0b0d14' : '#ffffff' }}
             >
               <div className="space-y-3.5">
-                {messages.map((m) => (
-                  <div
-                    key={m.id}
-                    className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'} items-start gap-2.5`}
-                  >
-                    {m.sender === 'ai' && (
-                      <div className="w-8 h-8 rounded-full bg-white dark:bg-[#171b2b] border border-amber-200 dark:border-amber-500/30 shadow-2xs flex items-center justify-center overflow-hidden flex-shrink-0 mt-0.5">
-                        <img
-                          src="/chatbot-80.webp"
-                          alt="AI Avatar"
-                          width="30"
-                          height="30"
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = '/chatbot-160.webp';
-                          }}
-                        />
-                      </div>
-                    )}
+                {messages.map((m) => {
+                  const resolvedActions = (m.actions || [])
+                    .map((key) => ACTION_CATALOG[key])
+                    .filter(Boolean);
+
+                  return (
                     <div
-                      style={
-                        m.sender === 'user'
-                          ? {
-                              background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
-                              color: '#ffffff',
-                              maxWidth: '82%',
-                              padding: '10px 14px',
-                              borderRadius: '16px',
-                              borderTopRightRadius: '4px',
-                              fontSize: '13px',
-                              lineHeight: 1.5,
-                              whiteSpace: 'pre-wrap',
-                              boxShadow: '0 2px 8px rgba(217, 119, 6, 0.25)',
-                              fontWeight: 500,
-                            }
-                          : {
-                              backgroundColor: isDarkMode ? '#161a29' : '#ffffff',
-                              color: isDarkMode ? '#e4e4e7' : '#1f2937',
-                              maxWidth: '82%',
-                              padding: '10px 14px',
-                              borderRadius: '16px',
-                              borderTopLeftRadius: '4px',
-                              fontSize: '13px',
-                              lineHeight: 1.55,
-                              whiteSpace: 'pre-wrap',
-                              border: isDarkMode ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e5e7eb',
-                              boxShadow: isDarkMode ? '0 2px 6px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.05)',
-                            }
-                      }
+                      key={m.id}
+                      className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'} items-start gap-2.5`}
                     >
-                      <SafeMessageText text={m.text} isUser={m.sender === 'user'} />
+                      {m.sender === 'ai' && (
+                        <div className="w-8 h-8 rounded-full bg-white dark:bg-[#171b2b] border border-amber-200 dark:border-amber-500/30 shadow-2xs flex items-center justify-center overflow-hidden flex-shrink-0 mt-0.5">
+                          <img
+                            src="/chatbot-80.webp"
+                            alt="AI Avatar"
+                            width="30"
+                            height="30"
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = '/chatbot-160.webp';
+                            }}
+                          />
+                        </div>
+                      )}
+                      <div
+                        style={
+                          m.sender === 'user'
+                            ? {
+                                background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
+                                color: '#ffffff',
+                                maxWidth: '82%',
+                                padding: '10px 14px',
+                                borderRadius: '16px',
+                                borderTopRightRadius: '4px',
+                                fontSize: '13px',
+                                lineHeight: 1.5,
+                                whiteSpace: 'pre-wrap',
+                                boxShadow: '0 2px 8px rgba(217, 119, 6, 0.25)',
+                                fontWeight: 500,
+                              }
+                            : {
+                                backgroundColor: isDarkMode ? '#161a29' : '#ffffff',
+                                color: isDarkMode ? '#e4e4e7' : '#1f2937',
+                                maxWidth: '84%',
+                                padding: '11px 14px',
+                                borderRadius: '16px',
+                                borderTopLeftRadius: '4px',
+                                fontSize: '13px',
+                                lineHeight: 1.55,
+                                whiteSpace: 'pre-wrap',
+                                border: isDarkMode ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e5e7eb',
+                                boxShadow: isDarkMode ? '0 2px 6px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.05)',
+                              }
+                        }
+                      >
+                        <div>{m.text}</div>
+
+                        {/* Direct Interactive Action Buttons (no ugly raw links) */}
+                        {m.sender === 'ai' && resolvedActions.length > 0 && (
+                          <div className="mt-2.5 pt-2.5 border-t border-gray-100 dark:border-white/10 flex flex-wrap gap-1.5">
+                            {resolvedActions.map((act) => {
+                              const btnClasses =
+                                act.variant === 'primary'
+                                  ? 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-2xs transition-all cursor-pointer active:scale-95'
+                                  : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold bg-gray-100 hover:bg-gray-200 text-gray-800 border border-gray-200/80 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] dark:text-zinc-100 dark:border-white/10 transition-all cursor-pointer active:scale-95';
+
+                              if (act.kind === 'external' && isSafeActionHref(act.href)) {
+                                return (
+                                  <a
+                                    key={act.id}
+                                    href={act.href}
+                                    target={act.href.startsWith('mailto:') ? undefined : '_blank'}
+                                    rel={act.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                                    className={btnClasses}
+                                    style={{ textDecoration: 'none' }}
+                                  >
+                                    {getActionIcon(act.icon)}
+                                    <span>{act.label}</span>
+                                  </a>
+                                );
+                              }
+
+                              return (
+                                <button
+                                  key={act.id}
+                                  type="button"
+                                  onClick={() => handleActionTrigger(act)}
+                                  className={btnClasses}
+                                >
+                                  {getActionIcon(act.icon)}
+                                  <span>{act.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
 
                 {isLoading && (
                   <div className="flex justify-start items-start gap-2.5">
@@ -530,17 +798,18 @@ export default function ResumeChatbot() {
               <input
                 type="text"
                 maxLength={MAX_INPUT_LENGTH}
+                disabled={isLockedOut}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask about AI, projects, or hiring..."
-                className="flex-1 bg-gray-100/80 dark:bg-white/[0.06] hover:bg-gray-100 dark:hover:bg-white/10 focus:bg-white dark:focus:bg-[#161a29] border border-transparent focus:border-amber-400 rounded-full px-4 py-2.5 text-sm outline-none font-sans text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 transition-all"
+                placeholder={isLockedOut ? 'Chat locked — click Reset above' : 'Ask about AI, projects, or hiring...'}
+                className="flex-1 bg-gray-100/80 dark:bg-white/[0.06] hover:bg-gray-100 dark:hover:bg-white/10 focus:bg-white dark:focus:bg-[#161a29] border border-transparent focus:border-amber-400 rounded-full px-4 py-2.5 text-sm outline-none font-sans text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-zinc-500 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               />
               <button
                 type="submit"
-                disabled={!inputValue.trim() || isLoading}
+                disabled={!inputValue.trim() || isLoading || isLockedOut}
                 style={{
                   background:
-                    inputValue.trim() && !isLoading
+                    inputValue.trim() && !isLoading && !isLockedOut
                       ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
                       : isDarkMode
                       ? '#27272a'
