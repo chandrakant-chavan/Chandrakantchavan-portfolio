@@ -254,8 +254,8 @@ export default function Timeline3D() {
 
         {/* Bottom Controls + Stage Inspector */}
         <div className="p-4 sm:p-6 space-y-4">
-          {/* Quick Stage Selector Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          {/* Quick Stage Tabs (wraps cleanly across rows on mobile like reference) */}
+          <div className="flex flex-wrap items-center gap-2">
             {CAREER_NODES.map((node, index) => {
               const active = node.id === selectedId;
               const numLabel = String(index + 1).padStart(2, "0");
@@ -265,17 +265,17 @@ export default function Timeline3D() {
                   key={node.id}
                   type="button"
                   onClick={() => setSelectedId(node.id)}
-                  className={`shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border ${
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer border ${
                     active
-                      ? "bg-amber-500 border-amber-500 text-white shadow-md shadow-amber-500/25"
-                      : "bg-white dark:bg-[#161a29] border-gray-200 dark:border-white/10 text-gray-600 dark:text-zinc-300 hover:border-amber-300 dark:hover:border-amber-500/35 hover:text-gray-900 dark:hover:text-white"
+                      ? "bg-gradient-to-r from-amber-500 to-yellow-500 border-amber-500 text-white shadow-md shadow-amber-500/20"
+                      : "bg-gray-50/80 dark:bg-[#161a29] border-gray-200/80 dark:border-white/10 text-gray-700 dark:text-zinc-300 hover:bg-amber-50/70 dark:hover:bg-amber-500/10 hover:border-amber-200 dark:hover:border-amber-500/35 hover:text-amber-800 dark:hover:text-white"
                   }`}
                 >
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
                       active
-                        ? "bg-white/20 text-white"
-                        : "bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-zinc-400"
+                        ? "bg-white/25 text-white"
+                        : "bg-white dark:bg-white/[0.06] border border-gray-200/70 dark:border-white/10 text-gray-500 dark:text-zinc-400"
                     }`}
                   >
                     {numLabel}

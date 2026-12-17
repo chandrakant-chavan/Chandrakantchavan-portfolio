@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import Timeline3D from './Timeline3D';
+import CountUp from './CountUp';
 
 const experiences = [
   {
@@ -282,22 +283,22 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* 4 Colorful Metric Cards matching exact user design */}
+          {/* 4 Colorful Metric Cards matching reference CountUp & spring animation */}
           <div className="grid grid-cols-2 gap-4">
             {statsData.map((stat, idx) => (
               <motion.div
                 key={stat.label + idx}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 * idx }}
-                className="relative overflow-hidden bg-white dark:bg-[#111420] rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_6px_16px_rgba(0,0,0,0.08)] dark:hover:border-amber-500/35 hover:-translate-y-1 text-center transition-all duration-300 group before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-400 before:to-yellow-500 before:opacity-0 group-hover:before:opacity-100 before:transition-opacity"
+                initial={{ opacity: 0, scale: 0.9, y: 16 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: idx * 0.07 }}
+                className="shimmer-hover-trigger relative overflow-hidden bg-white dark:bg-[#111420] rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_10px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.12)] dark:hover:border-amber-500/35 hover:-translate-y-1 text-center transition-all duration-300 group before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-400 before:to-yellow-500 before:scale-x-0 group-hover:before:scale-x-100 before:transition-transform before:duration-300"
               >
                 <div
                   className={`text-3xl md:text-4xl font-display font-extrabold tracking-tight mb-1.5 group-hover:scale-105 transition-transform duration-300 ${stat.statClass}`}
                   style={{ color: stat.color }}
                 >
-                  {stat.number}
+                  <CountUp value={stat.number} />
                 </div>
                 <div className="caption text-gray-600 dark:text-zinc-400 font-semibold tracking-wide uppercase text-xs sm:text-[11px] font-sans">
                   {stat.label}
