@@ -1,6 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import Sparkles from './Sparkles';
 import Typewriter from './Typewriter';
+import CountUp from './CountUp';
 import useIsMobile from '../hooks/useIsMobile';
 import { usePortfolio } from '../context/PortfolioContext';
 import {
@@ -236,18 +238,20 @@ export default function Hero() {
               { number: "BCA", label: "Graduate 2023–2026" },
               { number: "8+", label: "Certifications" }
             ]).map((stat, sIdx) => (
-              <div
+              <motion.div
                 key={stat.label || sIdx}
-                className="group relative p-2.5 min-[380px]:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 dark:bg-[#111420]/90 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.12)] dark:hover:shadow-[0_10px_24px_rgba(245,158,11,0.14)] dark:hover:border-amber-500/35 hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 text-center lg:text-left overflow-hidden cursor-default"
+                initial={{ opacity: 0, scale: 0.9, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.15 + sIdx * 0.07 }}
+                className="shimmer-hover-trigger group relative p-2.5 min-[380px]:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/95 dark:bg-[#111420]/90 border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.12)] dark:hover:shadow-[0_10px_24px_rgba(245,158,11,0.14)] dark:hover:border-amber-500/35 hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 text-center lg:text-left overflow-hidden cursor-default before:absolute before:top-0 before:left-0 before:right-0 before:h-0.5 before:bg-gradient-to-r before:from-amber-400 before:to-yellow-500 before:scale-x-0 group-hover:before:scale-x-100 before:transition-transform before:duration-300"
               >
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500 to-yellow-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="text-xl min-[380px]:text-2xl sm:text-3xl md:text-3xl font-black bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-400 bg-clip-text text-transparent mb-0.5 sm:mb-1 font-display tracking-tight group-hover:scale-105 transition-transform duration-300 origin-left">
-                  {stat.number}
+                  <CountUp value={stat.number} />
                 </div>
                 <div className="text-[10px] min-[380px]:text-[11px] sm:text-xs text-gray-600 dark:text-zinc-400 font-semibold leading-tight font-sans">
                   {stat.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

@@ -41,7 +41,7 @@ export default function CountUp({ value, duration = 1400 }) {
         };
         raf = requestAnimationFrame(tick);
       },
-      { threshold: 0.6 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
