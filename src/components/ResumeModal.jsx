@@ -17,6 +17,8 @@ import {
   MapPin,
   Phone,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { usePortfolio } from "../context/PortfolioContext";
 import {
@@ -33,7 +35,7 @@ if (typeof window !== "undefined") {
  * Renders every page of a PDF onto responsive high-DPI canvases so it displays
  * crisply across all mobile, tablet, simulator, and desktop browsers without iframe blocks.
  */
-function PdfCanvasViewer({ url, onSwitchToSummary }) {
+function PdfCanvasViewer({ url, zoom = 1, onSwitchToSummary }) {
   const wrapperRef = useRef(null);
   const [containerWidth, setContainerWidth] = useState(0);
   const [numPages, setNumPages] = useState(0);
@@ -193,7 +195,7 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
   }, [status, numPages, containerWidth]);
 
   return (
-    <div ref={wrapperRef} className="w-full min-h-full px-3 py-4 sm:py-6 flex flex-col gap-4">
+    <div ref={wrapperRef} className="w-full min-h-full overflow-x-auto px-3 py-4 sm:py-6 flex flex-col gap-4">
       {status === "loading" && (
         <div className="mx-auto flex flex-col items-center justify-center py-24 gap-3">
           <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
@@ -234,18 +236,20 @@ function PdfCanvasViewer({ url, onSwitchToSummary }) {
       {status === "ready" &&
         Array.from({ length: numPages }, (_, idx) => {
           const meta = pageMeta[idx];
+          const displayW = meta ? Math.round(meta.baseW * zoom) : undefined;
+          const displayH = meta ? Math.round(meta.baseH * zoom) : undefined;
           return (
             <div
               key={idx}
-              className="mx-auto rounded-xl overflow-hidden bg-white border border-gray-200/80 dark:border-white/10 shadow-md"
-              style={meta ? { width: meta.baseW } : undefined}
+              className="mx-auto shrink-0 rounded-xl overflow-hidden bg-white border border-gray-200/80 dark:border-white/10 shadow-md transition-[width] duration-150 ease-out"
+              style={displayW ? { width: displayW } : undefined}
             >
               <canvas
                 ref={(el) => {
                   canvasRefs.current[idx] = el;
                 }}
                 className="block w-full"
-                style={meta ? { width: meta.baseW, height: meta.baseH } : undefined}
+                style={displayW && displayH ? { width: displayW, height: displayH } : undefined}
               />
               <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-100 text-[10px] font-mono text-gray-400 text-right">
                 Page {idx + 1} of {numPages}
@@ -269,12 +273,17 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
   const certifications = portfolio?.certifications || fallbackCertifications;
 
   const [viewMode, setViewMode] = useState("pdf");
+  const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
     if (isOpen) {
       setViewMode("pdf");
+      setZoom(1);
     }
   }, [isOpen]);
+
+  const zoomOut = () => setZoom((z) => Math.max(1, Number((z - 0.35).toFixed(2))));
+  const zoomIn = () => setZoom((z) => Math.min(2.05, Number((z + 0.35).toFixed(2))));
 
   // Lock body scroll & close on Escape
   useEffect(() => {
@@ -333,9 +342,10 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-5xl h-[92vh] max-h-[880px] flex flex-col rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0d101a] border border-gray-200/85 dark:border-white/10 shadow-2xl overflow-hidden"
           >
-            {/* Top Toolbar */}
-            <div className="px-3.5 sm:px-6 py-3 sm:py-3.5 border-b border-gray-200/80 dark:border-white/[0.08] bg-gray-50/90 dark:bg-[#111420] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
+            {/* Top Toolbar (order utilities keep Close pinned top-right on mobile and Zoom inside header, zero overlap over PDF) */}
+            <div className="px-3.5 sm:px-6 py-3 sm:py-3.5 border-b border-gray-200/80 dark:border-white/[0.08] bg-gray-50/90 dark:bg-[#111420] shrink-0 flex flex-wrap items-center justify-between gap-2.5">
+              {/* Row 1 Left: Title */}
+              <div className="order-1 flex items-center gap-2.5 min-w-0 flex-1 md:flex-initial">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-amber-500/25">
                   <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -349,8 +359,42 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap ml-auto">
-                {/* View Toggle Pill */}
+              {/* Row 1 Right (Desktop rightmost): Open Tab, Download & Close */}
+              <div className="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <a
+                  href={resolvedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 bg-white dark:bg-[#161a29] text-gray-700 dark:text-zinc-200 hover:border-amber-400/70 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                  title="Open PDF in new browser tab"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open Tab</span>
+                </a>
+
+                <a
+                  href={resolvedUrl}
+                  download="Chandrakant_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white shadow-sm shadow-amber-500/25 transition-all"
+                  title="Download Chandrakant_Resume.pdf"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span className="hidden min-[380px]:inline">Download</span>
+                  <span className="hidden sm:inline">PDF</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close resume preview"
+                  className="p-1.5 sm:p-2 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#161a29] text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-white/25 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Row 2 on Mobile / Center on Desktop: View Switch + Non-overlapping Zoom Badge */}
+              <div className="order-3 md:order-2 flex items-center justify-between md:justify-end gap-2 w-full md:w-auto md:ml-auto pt-2 md:pt-0 border-t md:border-t-0 border-gray-200/70 dark:border-white/[0.06]">
                 <div className="inline-flex items-center p-0.5 rounded-xl bg-gray-200/75 dark:bg-white/[0.06] border border-gray-200/70 dark:border-white/10">
                   <button
                     type="button"
@@ -378,34 +422,36 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
                   </button>
                 </div>
 
-                <a
-                  href={resolvedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 bg-white dark:bg-[#161a29] text-gray-700 dark:text-zinc-200 hover:border-amber-400/70 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
-                  title="Open PDF in new browser tab"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Open Tab</span>
-                </a>
-
-                <a
-                  href={resolvedUrl}
-                  download="Chandrakant_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white shadow-sm shadow-amber-500/25 transition-all"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close resume preview"
-                  className="p-1.5 sm:p-2 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#161a29] text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-white/25 transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                {viewMode === "pdf" && (
+                  <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-white dark:bg-[#161a29] border border-gray-200 dark:border-white/10 shadow-2xs">
+                    <button
+                      type="button"
+                      onClick={zoomOut}
+                      disabled={zoom <= 1}
+                      aria-label="Zoom out PDF"
+                      className="p-1.5 rounded-lg text-gray-600 dark:text-zinc-300 hover:bg-amber-50 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default transition-colors"
+                    >
+                      <ZoomOut className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setZoom(1)}
+                      className="px-2 py-0.5 text-[11px] font-mono font-bold text-gray-700 dark:text-zinc-200 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+                      title="Reset zoom to Fit Width"
+                    >
+                      {zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={zoomIn}
+                      disabled={zoom >= 2.05}
+                      aria-label="Zoom in PDF"
+                      className="p-1.5 rounded-lg text-gray-600 dark:text-zinc-300 hover:bg-amber-50 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default transition-colors"
+                    >
+                      <ZoomIn className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -414,6 +460,7 @@ export default function ResumeModal({ isOpen, onClose, resumeUrl = "/Chandrakant
               {viewMode === "pdf" ? (
                 <PdfCanvasViewer
                   url={resolvedUrl}
+                  zoom={zoom}
                   onSwitchToSummary={() => setViewMode("summary")}
                 />
               ) : (
