@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { motion } from 'framer-motion';
 import Sparkles from './Sparkles';
 import Typewriter from './Typewriter';
@@ -9,13 +9,17 @@ import {
   Code2,
   Layers,
   ChevronRight,
-  Download
+  FileText
 } from 'lucide-react';
+
+const ResumeModal = lazy(() => import('./ResumeModal'));
 
 export default function Hero() {
   const isMobile = useIsMobile();
   const portfolio = usePortfolio();
   const showHeroBadges = portfolio?.showHeroBadges ?? false;
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [hasOpenedResume, setHasOpenedResume] = useState(false);
 
   const personalInfo = portfolio?.personalInfo || {
     name: "CHANDRAKANT",
@@ -223,14 +227,17 @@ export default function Hero() {
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <a
-              href={personalInfo.resumeUrl || "/resume.pdf"}
-              download="Chandrakant_Chavan_Resume.pdf"
+            <button
+              type="button"
+              onClick={() => {
+                setHasOpenedResume(true);
+                setResumeOpen(true);
+              }}
               className="group px-5 min-[380px]:px-6 sm:px-8 py-3 sm:py-3.5 md:py-4 border-2 border-gray-200/80 dark:border-white/15 bg-white/95 dark:bg-[#111420]/90 backdrop-blur-sm text-gray-900 dark:text-zinc-100 rounded-xl sm:rounded-2xl font-bold font-display tracking-tight text-xs min-[380px]:text-sm sm:text-base flex items-center justify-center gap-2 sm:gap-3 hover:border-amber-400 dark:hover:border-amber-400/60 hover:bg-white dark:hover:bg-[#161a29] hover:text-amber-600 dark:hover:text-amber-400 hover:scale-[1.03] active:scale-[0.96] shadow-sm dark:shadow-[0_4px_16px_rgba(0,0,0,0.35)] hover:shadow-md transition-all duration-300 cursor-pointer w-full min-[400px]:w-auto"
             >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 group-hover:translate-y-0.5 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-all" />
+              <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 group-hover:scale-110 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-all" />
               <span>Resume</span>
-            </a>
+            </button>
           </div>
 
           {/* Stats Bar */}
@@ -262,17 +269,36 @@ export default function Hero() {
     </section>
   );
 
+  const modalEl = (
+    <Suspense fallback={null}>
+      {hasOpenedResume && (
+        <ResumeModal
+          isOpen={resumeOpen}
+          onClose={() => setResumeOpen(false)}
+          resumeUrl={personalInfo.resumeUrl || "/resume.pdf"}
+          isMobile={isMobile}
+        />
+      )}
+    </Suspense>
+  );
+
   return isMobile ? (
-    heroContent
-  ) : (
-    <Sparkles
-      sparkColor="#f59e0b"
-      sparkSize={12}
-      sparkRadius={25}
-      sparkCount={12}
-      duration={600}
-    >
+    <>
       {heroContent}
-    </Sparkles>
+      {modalEl}
+    </>
+  ) : (
+    <>
+      <Sparkles
+        sparkColor="#f59e0b"
+        sparkSize={12}
+        sparkRadius={25}
+        sparkCount={12}
+        duration={600}
+      >
+        {heroContent}
+      </Sparkles>
+      {modalEl}
+    </>
   );
 }
