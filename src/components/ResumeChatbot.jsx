@@ -415,28 +415,29 @@ function getLocalAiResponse(cleanQuery, rawQuery = '') {
   };
 }
 
-function getActionIcon(iconName) {
+function getActionIcon(iconName, variant = 'secondary') {
+  const isPrimary = variant === 'primary';
   switch (iconName) {
     case 'mail':
-      return <Mail className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <Mail className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />;
     case 'message':
-      return <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <MessageSquare className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />;
     case 'file':
-      return <FileText className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <FileText className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />;
     case 'code':
-      return <Code2 className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <Code2 className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-sky-600 dark:text-sky-400'}`} />;
     case 'layers':
-      return <Layers className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <Layers className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-indigo-600 dark:text-indigo-400'}`} />;
     case 'globe':
-      return <Globe className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <Globe className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-sky-600 dark:text-sky-400'}`} />;
     case 'linkedin':
-      return <FaLinkedin className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <FaLinkedin className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-[#0A66C2] dark:text-[#38bdf8]'}`} />;
     case 'github':
-      return <FaGithub className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <FaGithub className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-[#181717] dark:text-white'}`} />;
     case 'instagram':
-      return <FaInstagram className="w-3.5 h-3.5 flex-shrink-0" />;
+      return <FaInstagram className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-[#E4405F] dark:text-[#f472b6]'}`} />;
     case 'whatsapp':
-      return <FaWhatsapp className="w-3.5 h-3.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />;
+      return <FaWhatsapp className={`w-3.5 h-3.5 flex-shrink-0 ${isPrimary ? 'text-white' : 'text-[#25D366] dark:text-[#4ade80]'}`} />;
     default:
       return <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />;
   }
@@ -747,8 +748,8 @@ export default function ResumeChatbot() {
                             {resolvedActions.map((act) => {
                               const btnClasses =
                                 act.variant === 'primary'
-                                  ? 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-2xs transition-all cursor-pointer active:scale-95'
-                                  : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold bg-gray-100 hover:bg-gray-200 text-gray-800 border border-gray-200/80 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] dark:text-zinc-100 dark:border-white/10 transition-all cursor-pointer active:scale-95';
+                                  ? 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-2xs transition-all cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70'
+                                  : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold bg-gray-100 hover:bg-gray-200 text-gray-800 border border-gray-200/80 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] dark:text-zinc-100 dark:border-white/10 transition-all cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60';
 
                               if (act.kind === 'external' && isSafeActionHref(act.href)) {
                                 return (
@@ -760,7 +761,7 @@ export default function ResumeChatbot() {
                                     className={btnClasses}
                                     style={{ textDecoration: 'none' }}
                                   >
-                                    {getActionIcon(act.icon)}
+                                    {getActionIcon(act.icon, act.variant)}
                                     <span>{act.label}</span>
                                   </a>
                                 );
@@ -773,7 +774,7 @@ export default function ResumeChatbot() {
                                   onClick={() => handleActionTrigger(act)}
                                   className={btnClasses}
                                 >
-                                  {getActionIcon(act.icon)}
+                                  {getActionIcon(act.icon, act.variant)}
                                   <span>{act.label}</span>
                                 </button>
                               );
