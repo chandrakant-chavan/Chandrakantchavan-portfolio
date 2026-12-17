@@ -125,7 +125,10 @@ export default function Hero() {
                   transform: "translateZ(0)"
                 }}
                 onError={(e) => {
-                  e.target.src = "/profile.png";
+                  if (!e.currentTarget.dataset.fallback) {
+                    e.currentTarget.dataset.fallback = 'true';
+                    e.currentTarget.src = "/profile.png";
+                  }
                 }}
               />
             </picture>

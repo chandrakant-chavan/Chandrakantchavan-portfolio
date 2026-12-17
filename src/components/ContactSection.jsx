@@ -221,9 +221,10 @@ export default function ContactSection() {
                 return (
                   <motion.div
                     key={contact.id}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -16 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: idx * 0.1 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
                     className="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-gray-50/70 dark:bg-white/[0.03] border border-gray-100/90 dark:border-white/[0.06] hover:border-amber-200/80 dark:hover:border-amber-500/35 hover:bg-amber-50/30 dark:hover:bg-amber-500/[0.06] transition-all duration-300 group"
                   >
                     <a href={contact.href} className="flex items-center gap-3.5 flex-1 min-w-0">
@@ -295,9 +296,10 @@ export default function ContactSection() {
                     rel={soc.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     aria-label={soc.label}
                     title={soc.label}
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, scale: 0.85 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4, delay: sIdx * 0.08 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.4, delay: sIdx * 0.07 }}
                     className={`flex items-center justify-center w-12 h-12 rounded-2xl bg-white dark:bg-[#171b2b] border border-gray-200/80 dark:border-white/10 text-gray-600 dark:text-zinc-300 shadow-[-2px_-2px_6px_rgba(255,255,255,1),2px_3px_8px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-300 ${soc.hoverClass} ${soc.label === "GitHub" ? "dark:hover:text-white dark:hover:border-white/40" : ""}`}
                     whileHover={{ scale: 1.12, y: -3 }}
                     whileTap={{ scale: 0.94 }}

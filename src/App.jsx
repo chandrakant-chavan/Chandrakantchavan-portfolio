@@ -2,13 +2,6 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import AboutSection from './components/AboutSection';
-import ProjectShowcase from './components/ProjectShowcase';
-import SkillsVisualization from './components/SkillsVisualization';
-import CertificationsSection from './components/CertificationsSection';
-import ServicesSection from './components/ServicesSection';
-import ContactSection from './components/ContactSection';
-import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import RainEffect from './components/RainEffect';
 import SectionDivider from './components/SectionDivider';
@@ -22,6 +15,15 @@ import {
   Layers,
   Mail
 } from 'lucide-react';
+
+// Below-the-fold sections lazy loaded so Hero paints instantaneously
+const AboutSection = lazy(() => import('./components/AboutSection'));
+const ProjectShowcase = lazy(() => import('./components/ProjectShowcase'));
+const SkillsVisualization = lazy(() => import('./components/SkillsVisualization'));
+const CertificationsSection = lazy(() => import('./components/CertificationsSection'));
+const ServicesSection = lazy(() => import('./components/ServicesSection'));
+const ContactSection = lazy(() => import('./components/ContactSection'));
+const Footer = lazy(() => import('./components/Footer'));
 
 // Secondary background enhancements (Loaded with idle delay)
 const MouseFollower = lazy(() => import('./components/MouseFollower'));
@@ -87,30 +89,67 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Silently preload & decode HD project and certificate images once the browser is idle after Hero renders
+  // Prefetch lazy section chunks and batch-decode HD images calmly after Hero renders
   useEffect(() => {
-    const preloadAssets = () => {
+    let cancelled = false;
+
+    const loadBatch = async (urls, batchSize = 3) => {
+      for (let i = 0; i < urls.length; i += batchSize) {
+        if (cancelled) return;
+        const chunk = urls.slice(i, i + batchSize);
+        await Promise.all(
+          chunk.map(
+            (src) =>
+              new Promise((resolve) => {
+                const img = new Image();
+                img.decoding = 'async';
+                img.onload = () => {
+                  if (typeof img.decode === 'function') {
+                    img.decode().catch(() => {}).finally(resolve);
+                  } else {
+                    resolve();
+                  }
+                };
+                img.onerror = resolve;
+                img.src = src;
+              })
+          )
+        );
+      }
+    };
+
+    const warmUp = () => {
+      if (cancelled) return;
+      // Warm lazy component chunks in scroll order
+      Promise.allSettled([
+        import('./components/AboutSection'),
+        import('./components/ProjectShowcase'),
+        import('./components/SkillsVisualization'),
+        import('./components/CertificationsSection'),
+        import('./components/ServicesSection'),
+        import('./components/ContactSection'),
+        import('./components/Footer'),
+      ]).catch(() => {});
+
       const urls = [
         ...initialProjects.map((p) => p.image),
-        ...initialCertifications.map((c) => c.image)
+        ...initialCertifications.map((c) => c.image),
       ].filter(Boolean);
-
-      urls.forEach((src) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = src;
-        if (typeof img.decode === 'function') {
-          img.decode().catch(() => {});
-        }
-      });
+      loadBatch(urls, 3);
     };
 
     if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(preloadAssets, { timeout: 600 });
-      return () => window.cancelIdleCallback(id);
+      const id = window.requestIdleCallback(warmUp, { timeout: 600 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
     }
-    const timer = setTimeout(preloadAssets, 200);
-    return () => clearTimeout(timer);
+    const timer = setTimeout(warmUp, 220);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, []);
 
   const scrollTo = (id) => {
@@ -163,7 +202,9 @@ export default function App() {
       {/* About Section */}
       <SectionWrapper id="about" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <AboutSection />
+          <Suspense fallback={<div className="min-h-[360px]" />}>
+            <AboutSection />
+          </Suspense>
         </div>
       </SectionWrapper>
 
@@ -187,7 +228,9 @@ export default function App() {
               A curated selection of production-grade systems showcasing my expertise in web engineering, AI architectures, and interactive 3D experiences.
             </p>
           </div>
-          <ProjectShowcase />
+          <Suspense fallback={<div className="min-h-[320px]" />}>
+            <ProjectShowcase />
+          </Suspense>
         </div>
       </SectionWrapper>
 
@@ -196,7 +239,9 @@ export default function App() {
       {/* Skills Section */}
       <SectionWrapper id="skills" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <SkillsVisualization />
+          <Suspense fallback={<div className="min-h-[320px]" />}>
+            <SkillsVisualization />
+          </Suspense>
         </div>
       </SectionWrapper>
 
@@ -205,7 +250,9 @@ export default function App() {
       {/* Certifications Section */}
       <SectionWrapper id="certifications" className="py-10 md:py-16 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <CertificationsSection />
+          <Suspense fallback={<div className="min-h-[320px]" />}>
+            <CertificationsSection />
+          </Suspense>
         </div>
       </SectionWrapper>
 
@@ -214,7 +261,9 @@ export default function App() {
       {/* Services Section */}
       <SectionWrapper id="services" className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 dark:bg-[#07080d] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <ServicesSection />
+          <Suspense fallback={<div className="min-h-[280px]" />}>
+            <ServicesSection />
+          </Suspense>
         </div>
       </SectionWrapper>
 
@@ -223,7 +272,9 @@ export default function App() {
       {/* Contact Section */}
       <SectionWrapper id="contact" className="py-10 md:py-16 px-4 sm:px-6 bg-white dark:bg-[#0b0d14] relative transition-colors duration-300">
         <div className="max-w-5xl mx-auto">
-          <ContactSection />
+          <Suspense fallback={<div className="min-h-[320px]" />}>
+            <ContactSection />
+          </Suspense>
         </div>
       </SectionWrapper>
 
@@ -255,7 +306,9 @@ export default function App() {
       </div>
 
       {/* Footer */}
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
 
       {/* Floating AI Resume Chatbot */}
       <DelayedMount delay={2500}>

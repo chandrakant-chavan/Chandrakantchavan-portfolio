@@ -193,7 +193,7 @@ export default function ProjectShowcase() {
                       <img
                         src={proj.image}
                         alt={`${proj.title} - ${proj.description.substring(0, 100)}`}
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         width="400"
                         height="225"

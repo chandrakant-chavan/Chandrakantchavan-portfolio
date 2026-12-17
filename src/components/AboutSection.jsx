@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import {
   User,
@@ -11,8 +11,9 @@ import {
   Languages
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-import Timeline3D from './Timeline3D';
 import CountUp from './CountUp';
+
+const Timeline3D = lazy(() => import('./Timeline3D'));
 
 const experiences = [
   {
@@ -129,9 +130,10 @@ export default function AboutSection() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start overflow-x-clip">
         {/* Left Column: My Journey & Values */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-6"
         >
           {/* Card: My Journey */}
@@ -215,9 +217,10 @@ export default function AboutSection() {
               return (
                 <motion.div
                   key={val.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
                   whileHover={{ y: -3, scale: 1.01 }}
                   className="flex items-start gap-4 p-4 sm:p-5 bg-white dark:bg-[#111420] rounded-2xl border border-gray-100 dark:border-white/[0.08] shadow-[-3px_-3px_8px_rgba(255,255,255,1),3px_4px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[-4px_-4px_12px_rgba(255,255,255,1),4px_8px_20px_rgba(245,158,11,0.08)] dark:hover:border-amber-500/35 transition-all duration-300 group cursor-default"
                 >
@@ -347,8 +350,10 @@ export default function AboutSection() {
         </motion.div>
       </div>
 
-      {/* 3D Timeline Section */}
-      <Timeline3D />
+      {/* Interactive Career Pipeline Timeline */}
+      <Suspense fallback={<div className="min-h-[260px]" />}>
+        <Timeline3D />
+      </Suspense>
     </div>
   );
 }

@@ -60,10 +60,10 @@ export default function CertificationsSection() {
         {certifications.map((cert, idx) => (
           <motion.div
             key={cert.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.08 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.5, delay: Math.min(idx, 5) * 0.07 }}
             className="h-full"
           >
             <TiltCard
@@ -83,7 +83,7 @@ export default function CertificationsSection() {
                         height="280"
                         decoding="async"
                         className="w-full h-36 md:h-44 object-contain object-center rounded-xl group-hover:scale-105 transition-transform duration-700 bg-white transform-gpu"
-                        loading="eager"
+                        loading="lazy"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
                         }}
