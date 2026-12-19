@@ -144,14 +144,15 @@ export default function AboutSection() {
             </h3>
             <div className="space-y-5 text-gray-700 dark:text-zinc-300 font-sans text-sm md:text-base">
               <p className="leading-[1.85] sm:leading-relaxed">
-                <span className="font-display bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-400 dark:to-yellow-400 bg-clip-text text-transparent font-bold text-lg">
-                  Hi, I'm Chandrakant Chavan
-                </span>{" "}
+                Hi, I'm{" "}
+                <strong className="font-display bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-400 dark:to-yellow-400 bg-clip-text text-transparent font-bold text-lg">
+                  Chandrakant Chavan
+                </strong>{" "}
                 — a results-oriented{" "}
                 <span className="font-semibold text-amber-700 dark:text-amber-300">
-                  BCA graduate (2026)
+                  BCA graduate
                 </span>{" "}
-                with verified expertise across full-stack web engineering, AI/ML pipelines (
+                with verified expertise across full-stack web engineering, AI/ML pipelines, and database systems, specializing in{" "}
                 <span className={`${techChipBase} text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/35`}>
                   YOLOv11
                 </span>
@@ -163,11 +164,11 @@ export default function AboutSection() {
                 <span className={`${techChipBase} text-yellow-800 dark:text-yellow-300 bg-yellow-50/90 dark:bg-yellow-500/15 border-yellow-200/70 dark:border-yellow-500/35`}>
                   ONNX Runtime Web
                 </span>
-                , SAHI,{" "}
+                , SAHI, and{" "}
                 <span className={`${techChipBase} text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/35`}>
                   Python / FastAPI
                 </span>
-                ), and database systems.
+                .
               </p>
               <p className="leading-relaxed">
                 Graduated with a{" "}
