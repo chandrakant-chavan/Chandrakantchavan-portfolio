@@ -1,13 +1,34 @@
-# 🚀 Chandrakant Chavan - Interactive Portfolio
+<div align="center">
+  <img src="https://chandrakantchavan-portfolio.vercel.app/profile.webp" alt="Chandrakant Chavan — AI/ML Engineer & Full-Stack Software Developer" width="160" />
 
-**Live Portfolio:** [https://chandrakantchavan-portfolio.vercel.app/](https://chandrakantchavan-portfolio.vercel.app/)
+  <h1>Chandrakant Chavan | Full-Stack &amp; AI Developer Portfolio</h1>
 
-A modern, interactive portfolio website showcasing my skills, projects, certifications, and experience as an **AI/ML Engineer** and **Full-Stack Software Developer**. Built with cutting-edge web technologies and featuring smooth animations, 3D visual effects, Light/Dark mode, responsive design, and an interactive AI assistant.
+  <p>
+    Hi, I'm <strong>Chandrakant Chavan</strong> — a results-oriented BCA graduate with verified expertise across full-stack web engineering, AI/ML pipelines, and database systems.
+  </p>
+
+  <p>
+    <a href="https://chandrakantchavan-portfolio.vercel.app/"><strong>Live Portfolio</strong></a> •
+    <a href="https://github.com/chandrakant-chavan"><strong>GitHub</strong></a> •
+    <a href="https://www.linkedin.com/in/chandrakant-chavan-5572563b3"><strong>LinkedIn</strong></a> •
+    <a href="https://www.instagram.com/c_4_crazyboy"><strong>Instagram</strong></a>
+  </p>
+</div>
 
 ![Portfolio Preview](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)
 ![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-6.1.0-646CFF?style=for-the-badge&logo=vite)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38B2AC?style=for-the-badge&logo=tailwind-css)
+
+## 💼 About Me
+
+Hi, I'm **Chandrakant Chavan** — a results-oriented BCA graduate with verified expertise across full-stack web engineering, AI/ML pipelines, and database systems. Graduated from **Bansilal Vithaldas Darbar Degree College, Vijayapura** (Rani Channamma University, Belagavi — **7.94 CGPA**, 2023–2026) and completed a **Java Full Stack Internship at MTD, Mysuru**.
+
+- **Programming**: Python, Java, C++, C, R, JavaScript (ES6+), TypeScript, PHP, SQL
+- **AI/ML & Computer Vision**: OpenAI API, YOLOv11, PyTorch, OpenCV, ONNX Runtime Web, SAHI, Pandas, NumPy, WebGPU / Web Workers
+- **Frontend**: React.js, Next.js, Three.js, Tailwind CSS, Framer Motion, HTML5, CSS3
+- **Backend & Security**: FastAPI, Spring Boot, Node.js, Express.js, Laravel, RESTful APIs, JWT, RBAC, Rate Limiting, CSP
+- **Databases, BI & Tools**: MySQL, MongoDB, Supabase (PostgreSQL), Power BI, MS Excel, Docker, Git & GitHub, Vercel, Netlify, Render
 
 ## ✨ Features
 
@@ -109,19 +130,6 @@ The optimized production build will be generated in the `dist` folder.
 4. **CrazyBoy Creative AI Prompts** - AI-powered prompt discovery and OpenAI image-to-prompt platform
 5. **FitForge** - Gym & Home Workout Personal Trainer web app with MySQL analytics
 6. **EduFlow** - Smart Student Enrollment System built during Java Full Stack Internship at MTD, Mysuru
-
-## 💼 About Me
-
-I'm **Chandrakant Chavan**, an AI/ML Engineer, Full-Stack Software Developer, and **BCA Graduate (2023–2026, 7.94 CGPA)** from **Bansilal Vithaldas Darbar Degree College, Vijayapura** (Rani Channamma University, Belagavi), with hands-on experience in:
-
-- **Programming**: Python, Java, C++, C, R, JavaScript (ES6+), TypeScript, PHP, SQL
-- **AI/ML & Computer Vision**: YOLOv11, PyTorch, OpenCV, ONNX Runtime Web, SAHI, Pandas, NumPy, WebGPU / Web Workers
-- **Frontend**: React.js, Next.js, Three.js, Tailwind CSS, Framer Motion, HTML5, CSS3
-- **Backend**: FastAPI, Spring Boot, Node.js, Express.js, Laravel, RESTful APIs
-- **Databases**: MySQL, MongoDB, Supabase (PostgreSQL)
-- **Tools & Cloud**: Git & GitHub, Docker, Vite, Postman, Vercel, Netlify, Render
-
-Completed a **Java Full Stack Internship at MTD, Mysuru** (`Jan 2026 – Feb 2026`) and built **6+ deployed projects** with **8+ industry certifications**. Actively seeking opportunities as an **AI/ML Engineer**, **Full-Stack Software Developer**, or **Web Developer**.
 
 ## 📫 Contact
 
