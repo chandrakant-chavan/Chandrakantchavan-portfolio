@@ -152,7 +152,7 @@ export default function AboutSection() {
                 <span className="font-semibold text-amber-700 dark:text-amber-300">
                   BCA graduate
                 </span>{" "}
-                with verified expertise across full-stack web engineering, AI/ML pipelines, and database systems, specializing in{" "}
+                with verified expertise across full-stack web engineering, AI/ML pipelines, and database systems. Specializing in{" "}
                 <span className={`${techChipBase} text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/35`}>
                   YOLOv11
                 </span>
